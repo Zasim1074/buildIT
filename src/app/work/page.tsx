@@ -21,7 +21,7 @@ export default function WorkPage() {
       <PageHero
         eyebrow="Selected work"
         title="Evidence over theatre."
-        copy="A growing selection of independent products and technical explorations. We clearly label the nature of every project and never invent business results."
+        copy="Client work, independent products and concept studies, with the nature of each project clearly labelled."
         breadcrumbs={breadcrumbs}
       />
       <section className="section">

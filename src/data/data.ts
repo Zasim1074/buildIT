@@ -32,9 +32,9 @@ export const navigation = [
 
 export const hero = {
   eyebrow: "Calystr Studio · Delhi, India",
-  heading: "Engineering beyond expectations.",
-  description: "We design and build high-performance websites, custom applications and AI-powered systems—with senior ownership from first decision to production.",
-  primaryCta: "Discuss your project", secondaryCta: "Explore our work",
+  heading: "Good ideas deserve a better digital home.",
+  description: "We design and build websites and useful digital tools for growing businesses. Thoughtful work, clear scope, and a direct line to the people building it.",
+  primaryCta: "Discuss your project", secondaryCta: "View our work",
 };
 
 export const services: Service[] = [
@@ -49,7 +49,7 @@ export const services: Service[] = [
     deliverables: ["Content and information architecture", "Responsive interface design and development", "Technical SEO, analytics and production deployment"],
     technologies: ["Next.js", "React", "TypeScript", "CMS"],
     deliverySteps: ["Clarify audience, offer and conversion goals", "Plan page structure and content priorities", "Design and build the responsive site", "Validate accessibility, performance and launch readiness"],
-    relatedProjectSlugs: ["hotel-sanwariya"],
+    relatedProjectSlugs: ["hotel-sanwariya", "blue-ribbon-bakery"],
     faqs: [
       { question: "Can you improve an existing website instead of replacing it?", answer: "Yes. We can review the current site and recommend focused improvements when they are a better fit than a rebuild." },
       { question: "What do you need before website development begins?", answer: "We start by understanding your audience, offer, content, integrations and the action visitors should take. The scope can then be shaped around what is known and what still needs discovery." },
@@ -66,7 +66,7 @@ export const services: Service[] = [
     deliverables: ["Workflow discovery and product specification", "System architecture and interface design", "Full-stack implementation, testing and deployment"],
     technologies: ["Next.js", "FastAPI", "PostgreSQL", "Docker"],
     deliverySteps: ["Map the workflow, users and constraints", "Define product scope, data and system boundaries", "Build and validate in focused increments", "Prepare deployment and document the system"],
-    relatedProjectSlugs: ["trackhire"],
+    relatedProjectSlugs: [],
     faqs: [
       { question: "When is custom software worth considering?", answer: "It is worth evaluating when important workflows are held back by disconnected tools or repeated manual work. Discovery should compare a custom build with process changes and integrations before committing." },
       { question: "Do requirements need to be fully documented before a project starts?", answer: "No. We can begin by mapping the current workflow, users and constraints, then turn the findings into a clear scope and delivery plan." },
@@ -83,7 +83,7 @@ export const services: Service[] = [
     deliverables: ["Product discovery and technical architecture", "Accessible, responsive product interfaces", "Secure backend, testing and deployment"],
     technologies: ["React", "Next.js", "FastAPI", "PostgreSQL"],
     deliverySteps: ["Understand users, workflows and product constraints", "Define the first useful release and technical architecture", "Build the interface, application logic and integrations", "Test core journeys and prepare a maintainable release"],
-    relatedProjectSlugs: ["trackhire"],
+    relatedProjectSlugs: [],
     faqs: [
       { question: "Can you help define the first version of a web application?", answer: "Yes. We can prioritize the users, workflows and capabilities that belong in an initial release, then document what should follow." },
       { question: "Can a web application connect to existing business systems?", answer: "Integration needs are part of discovery and architecture. The approach depends on the systems, available interfaces and data access requirements." },
@@ -117,7 +117,7 @@ export const services: Service[] = [
     deliverables: ["Use-case validation and solution architecture", "LLM, RAG and tool integration", "Evaluation, observability and human review"],
     technologies: ["Python", "LLMs", "RAG", "Evaluations"],
     deliverySteps: ["Validate the use case, data and risk boundaries", "Design retrieval, model and application integrations", "Evaluate representative cases and failure modes", "Deploy with monitoring and appropriate human review"],
-    relatedProjectSlugs: ["llm-reliability-lab"],
+    relatedProjectSlugs: [],
     faqs: [
       { question: "Can AI use information from our existing documents or systems?", answer: "Retrieval and application integrations can be evaluated when the data is accessible and its permissions, quality and handling requirements are understood." },
       { question: "How do you assess whether an AI feature is reliable enough?", answer: "We define representative evaluation cases, inspect failure modes and decide where human review or fallback behavior is needed before release." },
@@ -151,7 +151,7 @@ export const services: Service[] = [
     deliverables: ["API and data model design", "Authentication, testing and documentation", "Containerized deployment and monitoring"],
     technologies: ["FastAPI", "PostgreSQL", "REST", "Docker"],
     deliverySteps: ["Map consumers, integrations and data ownership", "Design contracts, authentication and data models", "Implement APIs with validation and automated tests", "Document, deploy and monitor the service"],
-    relatedProjectSlugs: ["trackhire"],
+    relatedProjectSlugs: [],
     faqs: [
       { question: "Can you integrate an API with systems we already use?", answer: "Yes, when the existing system exposes a suitable interface and the required access is available. Integration constraints are reviewed during discovery." },
       { question: "Can you improve a backend without replacing the whole product?", answer: "Yes. The current system can be assessed first, then improved in focused steps where that is safer and more practical than a rewrite." },
@@ -192,6 +192,18 @@ export const industries = [
 
 export const projects: Project[] = [
   {
+    slug: "blue-ribbon-bakery", title: "Blue Ribbon Bakery", type: "Bakery storefront", status: "Concept study",
+    summary: "A custom-cake-led storefront concept for a neighborhood bakery.",
+    problem: "A bakery needs a welcoming digital storefront that makes its cakes and custom orders easy to explore.",
+    challenge: "Translate the warmth of a local bakery into a clear shopping and enquiry experience.",
+    solution: "A responsive storefront concept with a cake catalogue, product details, a cart and a custom cake enquiry flow.",
+    architecture: "A Next.js storefront with reusable components and a central catalogue.",
+    features: ["Cake catalogue and product details", "Shopping cart and simulated checkout", "Custom cake enquiry experience"],
+    implementation: ["Responsive storefront and product browsing", "Interactive cart with simulated checkout", "Custom cake enquiry flow"],
+    technologies: ["Next.js", "React", "Responsive design"], theme: "gold",
+    image: "/projects/blue-ribbon-bakery.webp", imageAlt: "Blue Ribbon Bakery storefront concept imagery", imageWidth: 2940, imageHeight: 1620,
+  },
+  {
     slug: "hotel-sanwariya",
     title: "Hotel Sanwariya",
     type: "Hospitality website",
@@ -210,36 +222,6 @@ export const projects: Project[] = [
     imageWidth: 1440,
     imageHeight: 900,
     liveUrl: "https://sanwariyahotel.com/",
-  },
-  {
-    slug: "trackhire",
-    title: "TrackHire",
-    type: "Full-stack product",
-    status: "Independent project",
-    summary: "A focused workspace for organizing job applications and recruitment activity.",
-    problem: "Job search and hiring activity becomes difficult to follow across inboxes, notes and disconnected tools.",
-    challenge: "Create a useful workflow without turning a simple tracking need into a heavy enterprise system.",
-    solution: "A structured product experience that brings roles, applications, stages and next actions into one legible workspace.",
-    architecture: "A React and TypeScript application connected to FastAPI services and a PostgreSQL relational data model.",
-    features: ["Application and role tracking", "Stage and next-action organization", "Responsive workflow views"],
-    implementation: ["Responsive workflow views for desktop and mobile", "Typed client-to-API contracts", "Relational data model designed around application history"],
-    technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL"],
-    theme: "ember",
-  },
-  {
-    slug: "llm-reliability-lab",
-    title: "LLM Reliability Lab",
-    type: "AI engineering",
-    status: "Concept study",
-    summary: "An evaluation workspace for understanding how AI applications behave before release.",
-    problem: "Language-model outputs can look convincing while failing silently on the cases that matter.",
-    challenge: "Make evaluation evidence readable for both engineering and product decisions.",
-    solution: "A technical environment for organizing test cases, comparing runs and making reliability work visible.",
-    architecture: "A Python-based evaluation workflow organized around reusable cases and run-by-run response comparison.",
-    features: ["Reusable evaluation suites and test cases", "Response comparison and pass/fail evidence", "Run-level quality signals and failure inspection"],
-    implementation: ["Reusable evaluation suites and test cases", "Response comparison and pass/fail evidence", "Run-level quality signals and failure inspection"],
-    technologies: ["Python", "LLMs", "Evaluations", "APIs"],
-    theme: "cyan",
   },
 ];
 
@@ -268,3 +250,18 @@ export const inquiry = {
   heading:"Let’s build the right thing, properly.",
   description:"Tell us what needs to change. We’ll respond with candid questions and a practical next step.",
 };
+
+export const homeContent = {
+  intro: { eyebrow: "A small studio for big ideas", title: "Made with care. Built to work.", description: "From the first conversation to the final handover, we turn your business needs into a digital experience people want to use." },
+  services: { eyebrow: "What we do", title: "The right tools for what comes next.", description: "Whether you are starting fresh or improving what you have, we begin with the problem and build around your goals." },
+  work: { eyebrow: "Selected work", title: "Ideas, made real.", description: "A selection of client work, independent projects and concepts. Each is clearly labelled." },
+  process: { eyebrow: "How we work", title: "A clear path from idea to launch.", description: "Direct communication, thoughtful decisions and a scope you can understand." },
+  budget: { eyebrow: "Working together", title: "A good fit starts with a conversation.", description: "We work with growing businesses on focused projects, including budgets up to ₹1 lakh. Scope, timing and costs are agreed before work begins." },
+} as const;
+
+export const homeServices = [
+  { title: "Business websites & landing pages", description: "A clear, thoughtful website that helps people understand your business and get in touch.", detail: "Responsive design · enquiries · SEO basics", href: "/services/website-development" },
+  { title: "Redesigns & improvements", description: "Improve an existing website, keeping what works and addressing what holds it back.", detail: "Design updates · usability · performance", href: "/services/maintenance-deployment" },
+  { title: "Bookings, catalogues & enquiries", description: "Help customers discover your services, explore your products and enquire with confidence.", detail: "Product catalogues · booking enquiries", href: "/services/web-applications" },
+  { title: "Focused tools & automation", description: "Practical digital tools for repetitive work, from simple dashboards to connected workflows.", detail: "Dashboards · integrations · automation", href: "/services/agentic-ai-automation" },
+] as const;

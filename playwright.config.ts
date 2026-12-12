@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = 3000;
+const port = 3101;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -23,10 +23,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run dev -- --hostname localhost --port ${port}`,
+    command: `npm run start -- --hostname localhost --port ${port}`,
     url: `http://localhost:${port}`,
     env: { ...process.env, VERCEL_ENV: "production" },
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 });

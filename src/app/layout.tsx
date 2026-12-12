@@ -10,6 +10,7 @@ import "./tailwind.css";
 import "./globals.css";
 import "./navigation.css";
 import "./seo.css";
+import "./revamp.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 export const metadata: Metadata = createRootMetadata(pageSeo.home);

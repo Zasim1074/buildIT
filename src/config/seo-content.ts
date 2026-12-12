@@ -14,7 +14,7 @@ export const pageSeo = {
   },
   work: {
     title: "Selected Web, Software & AI Projects",
-    description: "Explore Calystr Studio client work, independent products and technical studies across hospitality, recruitment software and reliable AI systems.",
+    description: "Explore Calystr Studio client work and concept studies for hospitality and bakery businesses.",
   },
   about: {
     title: "About Our Technology Studio",

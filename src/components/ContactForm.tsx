@@ -105,15 +105,14 @@ export function ContactForm() {
         className="submit-button"
         type="submit"
       >
-        Prepare WhatsApp messages
+        Prepare WhatsApp message
         <ArrowUpRight size={18} />
       </button>
       {preparedLinks && (
         <div className="whatsapp-result">
           <p className="form-status" role="status">
             <CheckCircle2 size={18} aria-hidden="true" />
-            Your inquiry is ready. Open both chats below and press Send in each.
-            WhatsApp does not let websites send messages automatically.
+            Your inquiry is ready. Choose who you would like to contact and press Send in WhatsApp.
           </p>
           <div className="whatsapp-actions">
             {preparedLinks.map((link) => (

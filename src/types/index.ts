@@ -8,7 +8,7 @@ export type ServiceSlug =
   | "api-backend-development"
   | "maintenance-deployment";
 
-export type ProjectSlug = "hotel-sanwariya" | "trackhire" | "llm-reliability-lab";
+export type ProjectSlug = "blue-ribbon-bakery" | "hotel-sanwariya";
 
 export type ServiceFaq = { question: string; answer: string };
 

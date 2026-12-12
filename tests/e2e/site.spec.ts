@@ -16,8 +16,7 @@ const publicRoutes = [
   "/services/api-backend-development",
   "/services/maintenance-deployment",
   "/work/hotel-sanwariya",
-  "/work/trackhire",
-  "/work/llm-reliability-lab",
+  "/work/blue-ribbon-bakery",
 ];
 
 type JsonLdNode = Record<string, unknown>;
@@ -43,10 +42,17 @@ test("home page exposes its primary content and navigation", async ({ page }) =>
   });
   await page.goto("/");
   await expect(page).toHaveTitle(/CALYSTR/i);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Engineering beyond expectations");
-  await expect(page.getByRole("link", { name: "Discuss your project" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Good ideas deserve a better digital home");
+  await expect(page.locator(".hero").getByRole("link", { name: "Discuss your project", exact: true })).toBeVisible();
   await expect(page.locator("main")).toHaveAttribute("id", "main");
   expect(consoleErrors).toEqual([]);
+});
+
+test("hero provides a reduced-motion fallback", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".visual-fallback")).toBeVisible();
+  await expect(page.locator(".abstract-visual canvas")).toHaveCount(0);
 });
 
 test("header logo returns to the top of the homepage", async ({ page }) => {
@@ -54,7 +60,7 @@ test("header logo returns to the top of the homepage", async ({ page }) => {
   await page.goto("/contact");
   await logo.click();
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Engineering beyond expectations");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Good ideas deserve a better digital home");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
   await page.goto("/#work");
@@ -89,7 +95,7 @@ test("compact navigation opens with an opaque panel and scrolls to a section", a
   await page.getByRole("button", { name: "Open navigation" }).click();
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(navigation).toBeVisible();
-  await expect(navigation).toHaveCSS("background-color", "rgb(3, 4, 7)");
+  await expect(navigation).toHaveCSS("background-color", "rgb(244, 241, 234)");
   await navigation.getByRole("link", { name: /Services/ }).click();
   await expect(page).toHaveURL(/\/#services$/);
   await expect(page.locator("#services")).toBeInViewport();
@@ -99,11 +105,18 @@ test("compact navigation opens with an opaque panel and scrolls to a section", a
 test("Hotel Sanwariya appears in work and has a case-study route", async ({ page }) => {
   await page.goto("/#work");
   await expect(page.getByRole("heading", { name: "Hotel Sanwariya" })).toBeVisible();
-  await page.getByRole("link", { name: "Read the case study" }).first().click();
+  await page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Hotel Sanwariya" }) }).getByRole("link", { name: "Read the case study" }).click();
   await expect(page).toHaveURL(/\/work\/hotel-sanwariya$/);
   await expect(page.getByRole("heading", { level: 1, name: "Hotel Sanwariya" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Hotel Sanwariya website preview" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Visit live website/ })).toHaveAttribute("href", "https://sanwariyahotel.com/");
+});
+
+test("bakery concept is clearly labelled and has a case study", async ({ page }) => {
+  await page.goto("/work/blue-ribbon-bakery");
+  await expect(page.getByRole("heading", { level: 1, name: "Blue Ribbon Bakery" })).toBeVisible();
+  await expect(page.getByText("Concept study", { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole("img", { name: "Blue Ribbon Bakery storefront concept imagery" })).toBeVisible();
 });
 
 test("founder profiles show portraits and contact links", async ({ page }) => {
@@ -164,10 +177,10 @@ test("contact form has accessible labels and validates required input", async ({
   await expect(page.getByRole("group", { name: "Services" })).toBeVisible();
   await expect(page.locator('textarea[name="description"]')).not.toHaveAttribute("required");
   await expect(page.getByLabel("Estimated budget")).toHaveCount(0);
-  await page.getByRole("button", { name: /Prepare WhatsApp messages/ }).click();
+  await page.getByRole("button", { name: /Prepare WhatsApp message/ }).click();
   await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
   await page.getByLabel("Name", { exact: true }).fill("Alex Example");
-  await page.getByRole("button", { name: /Prepare WhatsApp messages/ }).click();
+  await page.getByRole("button", { name: /Prepare WhatsApp message/ }).click();
   await expect(page.getByLabel("Mobile number", { exact: true })).toBeFocused();
 });
 
@@ -175,7 +188,7 @@ test("name and phone alone can prepare a WhatsApp inquiry", async ({ page }) => 
   await page.goto("/contact");
   await page.getByLabel("Name", { exact: true }).fill("Alex Example");
   await page.getByLabel("Mobile number", { exact: true }).fill("+91 9876543210");
-  await page.getByRole("button", { name: "Prepare WhatsApp messages" }).click();
+  await page.getByRole("button", { name: "Prepare WhatsApp message" }).click();
 
   const href = await page.locator(".whatsapp-actions a").first().getAttribute("href");
   const text = new URL(href ?? "").searchParams.get("text") ?? "";
@@ -197,9 +210,9 @@ test("contact form prepares the same WhatsApp inquiry for both founders", async 
   await page.getByLabel("Project description", { exact: true }).fill(
     "We need a responsive website to explain our service and help customers contact us.",
   );
-  await page.getByRole("button", { name: "Prepare WhatsApp messages" }).click();
+  await page.getByRole("button", { name: "Prepare WhatsApp message" }).click();
 
-  await expect(page.getByRole("status")).toContainText("press Send in each");
+  await expect(page.getByRole("status")).toContainText("press Send in WhatsApp");
   const links = page.locator(".whatsapp-actions a");
   await expect(links).toHaveCount(2);
   const hrefs = await links.evaluateAll((elements) =>
@@ -264,7 +277,7 @@ test("public routes have unique metadata, valid schema, and crawlable links", as
 
     const imagePath = route === "/work/hotel-sanwariya"
       ? "/projects/hotel-sanwariya.png"
-      : "/og-card.png";
+      : route === "/work/blue-ribbon-bakery" ? "/projects/blue-ribbon-bakery.webp" : "/og-card.png";
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", `${productionOrigin}${imagePath}`);
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", `${productionOrigin}${imagePath}`);
 
