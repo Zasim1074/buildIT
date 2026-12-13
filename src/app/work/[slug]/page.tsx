@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
-import { ContactBlock } from "@/components/sections/ContactBlock";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
@@ -18,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
-  if (!project) return createNoIndexMetadata("Project not found | Calystr Studio");
+  if (!project) return createNoIndexMetadata("Project not found | Build IT");
 
   return createPageMetadata({
     title: `${project.title} — ${project.type}`,
@@ -81,7 +80,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="case-note">No verified commercial or performance figures are published for this project.</p>
         </Container>
       </section>
-      <ContactBlock/>
       <JsonLd
         data={[
           projectSchema(project),

@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { createNoIndexMetadata } from "@/lib/seo";
 
-export const metadata = createNoIndexMetadata("Page not found | Calystr Studio");
+export const metadata = createNoIndexMetadata("Page not found | Build IT");
 
 export default function NotFound() {
   return (

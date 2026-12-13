@@ -3,8 +3,6 @@ export type ServiceSlug =
   | "custom-software"
   | "web-applications"
   | "mobile-applications"
-  | "ai-integration"
-  | "agentic-ai-automation"
   | "api-backend-development"
   | "maintenance-deployment";
 
@@ -21,7 +19,6 @@ export type Service = {
   value: string;
   problems: string[];
   deliverables: string[];
-  technologies: string[];
   deliverySteps: string[];
   relatedProjectSlugs: ProjectSlug[];
   faqs: ServiceFaq[];

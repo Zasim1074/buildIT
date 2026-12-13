@@ -4,7 +4,7 @@ import { seoConfig } from "@/config/seo";
 export const site = {
   name: seoConfig.shortName,
   displayName: seoConfig.siteName,
-  pronunciation: "Cal-iss-tr",
+  pronunciation: "Build it",
   legalName: seoConfig.legalName,
   url: seoConfig.siteUrl,
   location: { city: "Delhi", region: "Delhi", country: "India" },
@@ -14,7 +14,7 @@ export const site = {
 
 export const brand = {
   concept: "Sharp, modern and technical—built to feel like a premium software engineering company.",
-  logo: { symbol: "Geometric C", wordmark: "CALYSTR", clearSpace: "One symbol width" },
+  logo: { symbol: "Geometric B", wordmark: "Build IT", clearSpace: "One symbol width" },
   colorRatio: { signalRed: 60, electricBlue: 30, warmWhite: 10 },
   colors: {
     warmWhite: "#F2F0EA",
@@ -26,15 +26,16 @@ export const brand = {
 } as const;
 
 export const navigation = [
-  { label: "Services", href: "#services" }, { label: "Work", href: "#work" },
-  { label: "About", href: "#about" }, { label: "Contact", href: "#contact" },
+  { label: "About", href: "#about" }, { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" }, { label: "Contact us", href: "#contact" },
 ];
 
 export const hero = {
-  eyebrow: "Calystr Studio · Delhi, India",
-  heading: "Good ideas deserve a better digital home.",
-  description: "We design and build websites and useful digital tools for growing businesses. Thoughtful work, clear scope, and a direct line to the people building it.",
-  primaryCta: "Discuss your project", secondaryCta: "View our work",
+  eyebrow: "Build IT · Delhi, India",
+  heading: "You imagine it.",
+  headingEmphasis: "We build IT.",
+  description: "We build websites and digital products designed to help your business reach more customers, work smarter and grow. Clear scope, thoughtful delivery and a direct line to the people building it.",
+  primaryCta: "Discuss your product", secondaryCta: "View our work",
 };
 
 export const services: Service[] = [
@@ -47,7 +48,6 @@ export const services: Service[] = [
     value: "A credible, fast digital presence designed to create trust and support measurable demand.",
     problems: ["Unclear positioning and weak conversion paths", "Slow, inaccessible or difficult-to-manage websites", "A visual presence that undermines trust"],
     deliverables: ["Content and information architecture", "Responsive interface design and development", "Technical SEO, analytics and production deployment"],
-    technologies: ["Next.js", "React", "TypeScript", "CMS"],
     deliverySteps: ["Clarify audience, offer and conversion goals", "Plan page structure and content priorities", "Design and build the responsive site", "Validate accessibility, performance and launch readiness"],
     relatedProjectSlugs: ["hotel-sanwariya", "blue-ribbon-bakery"],
     faqs: [
@@ -64,7 +64,6 @@ export const services: Service[] = [
     value: "A maintainable system shaped around your operation, reducing repetitive work and giving the business greater control.",
     problems: ["Core workflows split across disconnected tools", "Important operational knowledge living in spreadsheets", "Off-the-shelf software forcing inefficient processes"],
     deliverables: ["Workflow discovery and product specification", "System architecture and interface design", "Full-stack implementation, testing and deployment"],
-    technologies: ["Next.js", "FastAPI", "PostgreSQL", "Docker"],
     deliverySteps: ["Map the workflow, users and constraints", "Define product scope, data and system boundaries", "Build and validate in focused increments", "Prepare deployment and document the system"],
     relatedProjectSlugs: [],
     faqs: [
@@ -81,7 +80,6 @@ export const services: Service[] = [
     value: "A responsive, secure product foundation that can evolve as users and business requirements change.",
     problems: ["Manual workflows and repeated data entry", "Disconnected systems and limited visibility", "Products that cannot adapt to the business"],
     deliverables: ["Product discovery and technical architecture", "Accessible, responsive product interfaces", "Secure backend, testing and deployment"],
-    technologies: ["React", "Next.js", "FastAPI", "PostgreSQL"],
     deliverySteps: ["Understand users, workflows and product constraints", "Define the first useful release and technical architecture", "Build the interface, application logic and integrations", "Test core journeys and prepare a maintainable release"],
     relatedProjectSlugs: [],
     faqs: [
@@ -98,46 +96,11 @@ export const services: Service[] = [
     value: "One coherent cross-platform experience with a codebase designed for efficient iteration and support.",
     problems: ["Fragmented cross-device journeys", "Field workflows tied to a desktop", "Duplicate native development effort"],
     deliverables: ["Product flows and interface system", "Cross-platform application development", "API integration, testing and release support"],
-    technologies: ["Flutter", "REST APIs", "PostgreSQL", "Docker"],
     deliverySteps: ["Define mobile users, tasks and platform requirements", "Plan product flows and shared interface foundations", "Build the application and connect required APIs", "Test on target devices and prepare store releases"],
     relatedProjectSlugs: [],
     faqs: [
       { question: "Can one mobile app support both iOS and Android?", answer: "A cross-platform approach can support both platforms from a shared codebase when the product requirements and device capabilities make that a suitable choice." },
       { question: "Do you have a published mobile app case study?", answer: "There is no directly relevant mobile app case study published in the current portfolio. We will discuss fit and scope transparently before recommending an approach." },
-    ],
-  },
-  {
-    slug: "ai-integration",
-    title: "AI Integration",
-    shortTitle: "AI integration",
-    summary: "Useful AI capabilities integrated with the systems, data and guardrails your team already depends on.",
-    audience: "Teams with a defined workflow where language models can improve speed or decision support.",
-    value: "Practical intelligence embedded into real work, with evaluation and human control designed in from the start.",
-    problems: ["Unstructured information at operational scale", "Slow knowledge discovery and repetitive drafting", "AI prototypes that fail outside a demo"],
-    deliverables: ["Use-case validation and solution architecture", "LLM, RAG and tool integration", "Evaluation, observability and human review"],
-    technologies: ["Python", "LLMs", "RAG", "Evaluations"],
-    deliverySteps: ["Validate the use case, data and risk boundaries", "Design retrieval, model and application integrations", "Evaluate representative cases and failure modes", "Deploy with monitoring and appropriate human review"],
-    relatedProjectSlugs: [],
-    faqs: [
-      { question: "Can AI use information from our existing documents or systems?", answer: "Retrieval and application integrations can be evaluated when the data is accessible and its permissions, quality and handling requirements are understood." },
-      { question: "How do you assess whether an AI feature is reliable enough?", answer: "We define representative evaluation cases, inspect failure modes and decide where human review or fallback behavior is needed before release." },
-    ],
-  },
-  {
-    slug: "agentic-ai-automation",
-    title: "Agentic AI & Business Automation",
-    shortTitle: "Agentic automation",
-    summary: "Supervised agents and connected workflows that handle multi-step work without hiding control from people.",
-    audience: "Operations teams spending valuable time moving information between tools and queues.",
-    value: "Faster operational throughput with explicit approvals, monitoring and recovery paths where risk matters.",
-    problems: ["Repetitive multi-step coordination", "Slow handoffs and overloaded operational queues", "Automation with poor visibility or control"],
-    deliverables: ["Workflow and risk mapping", "Agent tools, approvals and integrations", "Monitoring, fallback paths and documentation"],
-    technologies: ["Python", "Agents", "APIs", "Automation"],
-    deliverySteps: ["Choose a bounded workflow and map its risks", "Define tool permissions and human approval points", "Test normal paths, failures and escalation behavior", "Release with monitoring and recovery procedures"],
-    relatedProjectSlugs: [],
-    faqs: [
-      { question: "Do AI agents act without human approval?", answer: "Approval points are defined around the consequences of each action. Workflows can keep consequential steps under human control rather than granting an agent unrestricted authority." },
-      { question: "What happens when an automation cannot complete a step?", answer: "Failure handling, escalation and recovery paths are part of the design so that blocked work is visible and can be reviewed or resumed safely." },
     ],
   },
   {
@@ -149,7 +112,6 @@ export const services: Service[] = [
     value: "A stable technical core that makes integrations, new product channels and future development safer.",
     problems: ["Unreliable integrations and slow endpoints", "Inconsistent data and unclear service boundaries", "Scaling and deployment constraints"],
     deliverables: ["API and data model design", "Authentication, testing and documentation", "Containerized deployment and monitoring"],
-    technologies: ["FastAPI", "PostgreSQL", "REST", "Docker"],
     deliverySteps: ["Map consumers, integrations and data ownership", "Design contracts, authentication and data models", "Implement APIs with validation and automated tests", "Document, deploy and monitor the service"],
     relatedProjectSlugs: [],
     faqs: [
@@ -166,7 +128,6 @@ export const services: Service[] = [
     value: "Continuity after launch, fewer release surprises and a technical partner who already understands the system.",
     problems: ["Risky releases and neglected dependencies", "Unclear ownership when incidents happen", "Performance and reliability drift"],
     deliverables: ["Deployment pipeline and environment review", "Updates, monitoring and issue response", "Planned performance and security improvements"],
-    technologies: ["CI/CD", "Docker", "Monitoring", "Cloud"],
     deliverySteps: ["Review the application, dependencies and release process", "Prioritize reliability, performance and maintenance risks", "Apply and validate changes through controlled releases", "Document follow-up work and support needs"],
     relatedProjectSlugs: ["hotel-sanwariya"],
     faqs: [
@@ -187,7 +148,6 @@ export const industries = [
   { name:"Hospitality", need:"Booking journeys, operational tools and high-trust digital experiences." },
   { name:"Recruitment", need:"Candidate workflows, hiring operations and structured decision support." },
   { name:"Professional services", need:"Lead generation, client portals and internal delivery systems." },
-  { name:"AI-enabled operations", need:"Knowledge systems, evaluation workflows and supervised automation." },
 ];
 
 export const projects: Project[] = [
@@ -256,12 +216,12 @@ export const homeContent = {
   services: { eyebrow: "What we do", title: "The right tools for what comes next.", description: "Whether you are starting fresh or improving what you have, we begin with the problem and build around your goals." },
   work: { eyebrow: "Selected work", title: "Ideas, made real.", description: "A selection of client work, independent projects and concepts. Each is clearly labelled." },
   process: { eyebrow: "How we work", title: "A clear path from idea to launch.", description: "Direct communication, thoughtful decisions and a scope you can understand." },
-  budget: { eyebrow: "Working together", title: "A good fit starts with a conversation.", description: "We work with growing businesses on focused projects, including budgets up to ₹1 lakh. Scope, timing and costs are agreed before work begins." },
+  budget: { eyebrow: "Working together", title: "A good fit starts with a conversation.", description: "We work with growing businesses to define a suitable scope. Timing and costs are agreed before work begins." },
 } as const;
+
+
 
 export const homeServices = [
   { title: "Business websites & landing pages", description: "A clear, thoughtful website that helps people understand your business and get in touch.", detail: "Responsive design · enquiries · SEO basics", href: "/services/website-development" },
   { title: "Redesigns & improvements", description: "Improve an existing website, keeping what works and addressing what holds it back.", detail: "Design updates · usability · performance", href: "/services/maintenance-deployment" },
-  { title: "Bookings, catalogues & enquiries", description: "Help customers discover your services, explore your products and enquire with confidence.", detail: "Product catalogues · booking enquiries", href: "/services/web-applications" },
-  { title: "Focused tools & automation", description: "Practical digital tools for repetitive work, from simple dashboards to connected workflows.", detail: "Dashboards · integrations · automation", href: "/services/agentic-ai-automation" },
 ] as const;

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContactBlock } from "@/components/sections/ContactBlock";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
@@ -26,7 +25,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
-  if (!service) return createNoIndexMetadata("Service not found | Calystr Studio");
+  if (!service) return createNoIndexMetadata("Service not found | Build IT");
 
   const seo = serviceSeo[service.slug];
   return createPageMetadata({
@@ -85,13 +84,7 @@ export default async function ServicePage({
               <ul>{service.deliverables.map((deliverable) => <li key={deliverable}>{deliverable}</li>)}</ul>
             </article>
           </div>
-          <div className="technology-band">
-            <span className="eyebrow">Technical capabilities</span>
-            <div className="chips">
-              {service.technologies.map((technology) => <span key={technology}>{technology}</span>)}
-            </div>
-            <ButtonLink href="/contact">Start with a requirements call</ButtonLink>
-          </div>
+          <ButtonLink href="/contact">Start with a requirements call</ButtonLink>
         </Container>
       </section>
       <section className="section process-section">
@@ -152,7 +145,6 @@ export default async function ServicePage({
           </div>
         </Container>
       </section>
-      <ContactBlock />
       <JsonLd
         data={[
           serviceSchema(service),

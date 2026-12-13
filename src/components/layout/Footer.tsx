@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { founders, navigation, services, site } from "@/data/data";
 import { Container } from "@/components/ui/Container";
+import { CurrentYear } from "@/components/ui/CurrentYear";
 import { seoConfig } from "@/config/seo";
 import { Logo } from "./Logo";
 
@@ -10,7 +11,8 @@ export function Footer() {
       <Container className="footer-grid">
         <div className="footer-lead">
           <Logo />
-          <p>{site.tagline}</p>
+          <p>Thoughtful websites and digital products for growing businesses.</p>
+          <Link className="footer-cta" href="/contact">Let’s talk <span aria-hidden="true">↗</span></Link>
         </div>
         <div>
           <span className="footer-label">Navigate</span>
@@ -36,7 +38,7 @@ export function Footer() {
               href={`tel:${founder.phone.replace(/\s/g, "")}`}
               aria-label={`Call ${founder.name} at ${founder.phone}`}
             >
-              {founder.phone}
+              <span>{founder.phone}</span>
             </a>
           ))}
           {seoConfig.publicContact.email && (
@@ -49,7 +51,7 @@ export function Footer() {
           </p>
         </div>
         <small>
-          © {new Date().getFullYear()} {site.name}. All rights reserved.
+          © <CurrentYear fallback={new Date().getFullYear()} /> {site.name}. All rights reserved.
         </small>
       </Container>
     </footer>

@@ -4,10 +4,10 @@ const isProductionDeployment = process.env.VERCEL_ENV
   : process.env.NODE_ENV === "production";
 
 export const seoConfig = {
-  siteName: "Calystr Studio",
-  shortName: "CALYSTR",
-  legalName: "Calystr Studio",
-  tagline: "Engineering beyond expectations.",
+  siteName: "Build IT",
+  shortName: "Build IT",
+  legalName: "Build IT",
+  tagline: "You imagine it. We build IT.",
   siteUrl: productionSiteUrl,
   logoPath: "/favicon.svg",
   defaultOgImage: "/og-card.png",
@@ -16,16 +16,16 @@ export const seoConfig = {
   isIndexable: isProductionDeployment,
   language: "en",
   locale: "en_IN",
-  titleTemplate: "%s | Calystr Studio",
-  defaultTitle: "Calystr Studio | Web, Software & AI Development",
-  defaultDescription: "Calystr Studio designs and engineers high-performance websites, custom software, mobile applications and AI-powered business systems for businesses in India.",
+  titleTemplate: "%s | Build IT",
+  defaultTitle: "Build IT | Web & Software Development",
+  defaultDescription: "Build IT designs and engineers high-performance websites, custom software, and mobile applications for businesses in India.",
   twitterCard: "summary_large_image" as const,
   publicContact: {
     email: null,
     telephone: null,
   },
   organization: {
-    description: "A two-person technology studio designing and engineering websites, applications and AI-powered business systems for businesses in India.",
+    description: "A two-person technology studio designing and engineering websites and applications for businesses in India.",
   },
 } as const;
 

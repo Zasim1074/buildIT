@@ -5,24 +5,24 @@ type SeoEntry = { title: string; description: string };
 
 export const pageSeo = {
   home: {
-    title: "Web, Software & AI Development Studio",
+    title: "Web & Software Development Studio",
     description: seoConfig.defaultDescription,
   },
   services: {
-    title: "Website, Software & AI Development Services",
-    description: "Explore Calystr Studio's website, application, software, mobile, backend and AI engineering services for businesses in India.",
+    title: "Website & Software Development Services",
+    description: "Explore Build IT's website, application, software, mobile, and backend engineering services for businesses in India.",
   },
   work: {
-    title: "Selected Web, Software & AI Projects",
-    description: "Explore Calystr Studio client work and concept studies for hospitality and bakery businesses.",
+    title: "Selected Web & Software Projects",
+    description: "Explore Build IT client work and concept studies for hospitality and bakery businesses.",
   },
   about: {
     title: "About Our Technology Studio",
-    description: "Meet the two-person founding team behind Calystr Studio and learn how we approach product design, software engineering, AI integration and delivery.",
+    description: "Meet the two-person founding team behind Build IT and learn how we approach product design, software engineering and delivery.",
   },
   contact: {
     title: "Discuss Your Software Project",
-    description: "Tell Calystr Studio about your website, custom software, mobile application or AI project and receive a practical next step from the founding team.",
+    description: "Tell Build IT about your website, custom software, or mobile application project and receive a practical next step from the founding team.",
   },
 } satisfies Record<"home" | "services" | "work" | "about" | "contact", SeoEntry>;
 
@@ -42,14 +42,6 @@ export const serviceSeo = {
   "mobile-applications": {
     title: "Mobile App Development",
     description: "Plan and build focused iOS and Android applications for customer or operational workflows, with API integration and release support.",
-  },
-  "ai-integration": {
-    title: "AI Integration for Business Applications",
-    description: "Add language-model and retrieval capabilities to business workflows with evaluation, human oversight and practical operational safeguards.",
-  },
-  "agentic-ai-automation": {
-    title: "Agentic AI & Workflow Automation",
-    description: "Automate multi-step operational work with supervised AI agents, explicit approval points, monitoring and recovery paths.",
   },
   "api-backend-development": {
     title: "API & Backend Development",

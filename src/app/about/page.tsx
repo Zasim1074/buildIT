@@ -1,7 +1,6 @@
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
 import { FounderProfiles } from "@/components/FounderProfiles";
-import { ContactBlock } from "@/components/sections/ContactBlock";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageSeo } from "@/config/seo-content";
 import { processSteps } from "@/data/data";
@@ -19,13 +18,14 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Calystr"
+        eyebrow="About the studio"
         title="Small by design. Serious about the work."
         copy="A two-person founding team built around direct communication, senior technical ownership and decisions that remain understandable long after launch."
         breadcrumbs={breadcrumbs}
       />
       <section className="section">
         <Container>
+          <div className="section-heading"><span className="eyebrow">Your direct team</span><h2>You talk to us. Only us.</h2></div>
           <FounderProfiles large />
         </Container>
       </section>
@@ -47,7 +47,6 @@ export default function AboutPage() {
           </ol>
         </Container>
       </section>
-      <ContactBlock />
       <JsonLd
         data={[
           aboutPageSchema("/about", pageSeo.about.title, pageSeo.about.description),

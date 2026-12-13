@@ -1,73 +1,96 @@
 "use client";
 
 import { ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { founders, services } from "@/data/data";
 
-type PreparedLink = {
-  id: (typeof founders)[number]["id"];
-  name: (typeof founders)[number]["name"];
-  href: string;
-};
-
 export function ContactForm() {
-  const [preparedLinks, setPreparedLinks] = useState<PreparedLink[] | null>(
-    null,
-  );
+  const [whatsappLink, setWhatsappLink] = useState<string | null>(null);
+  const [emailStatus, setEmailStatus] = useState<"sent" | "failed" | null>(null);
+  const [sending, setSending] = useState(false);
+  const [noticeOpen, setNoticeOpen] = useState(false);
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  const [requirementError, setRequirementError] = useState(false);
+
+  useEffect(() => {
+    if (!noticeOpen || emailStatus !== "sent") return;
+    const timer = window.setTimeout(() => setNoticeOpen(false), 10_000);
+    return () => window.clearTimeout(timer);
+  }, [noticeOpen, emailStatus]);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const value = (name: string) => String(formData.get(name) ?? "").trim();
     const business = value("business");
     const phone = value("phone");
     const email = value("email");
+    const budget = value("budget");
     const selectedServices = formData
       .getAll("services")
       .map((service) => String(service).trim())
       .filter(Boolean);
     const description = value("description");
+    if (!selectedServices.length && description.length < 30) {
+      setRequirementError(true);
+      return;
+    }
+    setRequirementError(false);
     const message = [
-      "New project inquiry via the Calystr website",
+      "New product inquiry via the Build IT website",
       `Name: ${value("name")}`,
       ...(business ? [`Business: ${business}`] : []),
       ...(email ? [`Email: ${email}`] : []),
       `Phone: ${phone}`,
+      ...(budget ? [`Estimated budget: ${budget}`] : []),
       ...(selectedServices.length
         ? [`Services: ${selectedServices.join(", ")}`]
         : []),
-      ...(description ? ["", "Project description:", description] : []),
+      ...(description ? ["", "Product description:", description] : []),
     ].join("\n");
 
-    setPreparedLinks(
-      founders.map((founder) => ({
-        id: founder.id,
-        name: founder.name,
-        href: `https://wa.me/${founder.whatsapp}?${new URLSearchParams({ text: message })}`,
-      })),
-    );
+    const dhruv = founders.find((founder) => founder.id === "dhruv");
+    if (!dhruv) return;
+    const link = `https://wa.me/${dhruv.whatsapp}?${new URLSearchParams({ text: message })}`;
+    setSending(true);
+    setEmailStatus(null);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: value("name"), phone, business, email, budget, services: selectedServices, description }),
+      });
+      setEmailStatus(response.ok ? "sent" : "failed");
+    } catch {
+      setEmailStatus("failed");
+    } finally {
+      setWhatsappLink(link);
+      setNoticeOpen(true);
+      setSending(false);
+    }
   }
 
   return (
     <form
       className="contact-form"
       onSubmit={submit}
-      onChange={() => setPreparedLinks(null)}
+      onChange={() => { setWhatsappLink(null); setNoticeOpen(false); setEmailStatus(null); setRequirementError(false); }}
     >
+      <div className="form-intro"><span className="form-kicker">PRODUCT ENQUIRY</span><h3>Tell us what you need.</h3><p>Share your problem and requirements. We’ll work with you to deliver a reliable solution you can trust. Choose a service or describe your product in at least 30 characters.</p></div>
       <div className="field-row">
         <label>
           Name
           <input name="name" required minLength={2} autoComplete="name" />
         </label>
         <label>
-          Business name
-          <input name="business" autoComplete="organization" />
+          Business name <span className="field-optional" aria-hidden="true">Optional</span>
+          <input aria-label="Business name" name="business" autoComplete="organization" />
         </label>
       </div>
       <div className="field-row">
         <label>
-          Email
-          <input type="email" name="email" autoComplete="email" />
+          Email <span className="field-optional" aria-hidden="true">Optional</span>
+          <input aria-label="Email" type="email" name="email" autoComplete="email" />
         </label>
         <label>
           Mobile number
@@ -80,9 +103,13 @@ export function ContactForm() {
           />
         </label>
       </div>
+      <label>
+        Estimated budget <span className="field-optional" aria-hidden="true">Optional</span>
+        <input aria-label="Estimated budget" name="budget" maxLength={120} placeholder="For example, a range or an approximate amount" />
+      </label>
       <fieldset className="service-selection">
         <legend>Services</legend>
-        <p>Select all that apply. This is optional.</p>
+        <p>Choose at least one service, or describe your product below in at least 30 characters.</p>
         <div className="service-options">
           {services.map((s) => (
             <label key={s.slug}>
@@ -93,42 +120,38 @@ export function ContactForm() {
         </div>
       </fieldset>
       <label>
-        Project description
+        Product description
         <textarea
+          aria-label="Product description"
           name="description"
+          aria-invalid={requirementError || undefined}
+          aria-describedby={requirementError ? "requirement-error" : undefined}
           maxLength={5000}
           rows={3}
           placeholder="What are you building, who is it for, and what needs to change?"
         />
       </label>
+      {requirementError && <p id="requirement-error" className="requirement-error" role="alert">Choose at least one service or enter a product description of at least 30 characters.</p>}
       <button
         className="submit-button"
         type="submit"
+        disabled={sending}
       >
-        Prepare WhatsApp message
+        {sending ? "Sending enquiry…" : "Send enquiry"}
         <ArrowUpRight size={18} />
       </button>
-      {preparedLinks && (
-        <div className="whatsapp-result">
+      <p className="form-note">We’ll email your enquiry to our team, then you can send it on WhatsApp.</p>
+      {noticeOpen && (
+        <div className={`whatsapp-result ${emailStatus === "sent" ? "is-success" : "is-error"}`}>
+          {emailStatus === "sent" && <span className="result-progress" aria-hidden="true" />}
+          <button type="button" className="result-close" aria-label="Close notification" onClick={() => setNoticeOpen(false)}>×</button>
           <p className="form-status" role="status">
             <CheckCircle2 size={18} aria-hidden="true" />
-            Your inquiry is ready. Choose who you would like to contact and press Send in WhatsApp.
+            {emailStatus === "sent" ? "Thank you! Your enquiry was emailed. We’ll contact you as soon as possible. You can also share it on WhatsApp." : "We couldn’t send your enquiry by email. Please open WhatsApp and press Send so we can get back to you."}
           </p>
-          <div className="whatsapp-actions">
-            {preparedLinks.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle size={17} aria-hidden="true" />
-                <span>Send to {link.name}</span>
-              </a>
-            ))}
-          </div>
         </div>
       )}
+      {whatsappLink && <div className="whatsapp-actions"><a href={whatsappLink} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /><span>Continue to WhatsApp</span></a></div>}
     </form>
   );
 }

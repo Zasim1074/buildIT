@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container } from "@/components/ui/Container";
-import { ContactBlock } from "@/components/sections/ContactBlock";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { services } from "@/data/data";
@@ -29,7 +28,7 @@ export default function ServicesPage() {
       <section className="section services-catalog">
         <Container>
           <div className="catalog-intro">
-            <span className="eyebrow">Eight connected capabilities</span>
+            <span className="eyebrow">{services.length} connected capabilities</span>
             <p>Engage us for one focused requirement or for the full path from product definition to deployment and ongoing care.</p>
           </div>
           <div className="service-grid">
@@ -48,16 +47,12 @@ export default function ServicesPage() {
                   <div><b>Value</b><span>{service.value}</span></div>
                   <div><b>Includes</b><span>{service.deliverables.slice(0, 2).join(" · ")}</span></div>
                 </div>
-                <div className="chips">
-                  {service.technologies.map((technology) => <span key={technology}>{technology}</span>)}
-                </div>
                 <ButtonLink href={`/services/${service.slug}`} variant="ghost">Explore this service</ButtonLink>
               </article>
             ))}
           </div>
         </Container>
       </section>
-      <ContactBlock />
       <JsonLd
         data={[
           webPageSchema({

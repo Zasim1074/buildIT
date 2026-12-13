@@ -20,7 +20,7 @@ export default function WorkPage() {
     <>
       <PageHero
         eyebrow="Selected work"
-        title="Evidence over theatre."
+        title="Work made for real business needs."
         copy="Client work, independent products and concept studies, with the nature of each project clearly labelled."
         breadcrumbs={breadcrumbs}
       />
