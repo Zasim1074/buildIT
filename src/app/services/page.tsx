@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -35,10 +34,7 @@ export default function ServicesPage() {
             {services.map((service, index) => (
               <article className={`service-card service-card-${(index % 4) + 1}`} key={service.slug}>
                 <div className="service-card-head">
-                  <span>0{index + 1}</span>
-                  <Link href={`/services/${service.slug}`} aria-label={`Explore ${service.title}`}>
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
+                  <ServiceIcon slug={service.slug} />
                 </div>
                 <h2>{service.title}</h2>
                 <p>{service.summary}</p>
@@ -47,7 +43,7 @@ export default function ServicesPage() {
                   <div><b>Value</b><span>{service.value}</span></div>
                   <div><b>Includes</b><span>{service.deliverables.slice(0, 2).join(" · ")}</span></div>
                 </div>
-                <ButtonLink href={`/services/${service.slug}`} variant="ghost">Explore this service</ButtonLink>
+                <ButtonLink href="/#contact" variant="ghost">Discuss this service</ButtonLink>
               </article>
             ))}
           </div>

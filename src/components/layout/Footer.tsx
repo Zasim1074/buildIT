@@ -12,7 +12,7 @@ export function Footer() {
         <div className="footer-lead">
           <Logo />
           <p>Thoughtful websites and digital products for growing businesses.</p>
-          <Link className="footer-cta" href="/contact">Let’s talk <span aria-hidden="true">↗</span></Link>
+          <Link className="footer-cta" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></Link>
         </div>
         <div>
           <span className="footer-label">Navigate</span>
@@ -25,7 +25,7 @@ export function Footer() {
         <div>
           <span className="footer-label">Capabilities</span>
           {services.slice(0, 4).map((service) => (
-            <Link key={service.slug} href={`/services/${service.slug}`}>
+            <Link key={service.slug} href="/services">
               {service.shortTitle}
             </Link>
           ))}

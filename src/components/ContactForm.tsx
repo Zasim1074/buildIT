@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, ChevronDown, MessageCircle } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { founders, services } from "@/data/data";
 
@@ -11,6 +11,8 @@ export function ContactForm() {
   const [noticeOpen, setNoticeOpen] = useState(false);
 
   const [requirementError, setRequirementError] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [selectedServiceCount, setSelectedServiceCount] = useState(0);
 
   useEffect(() => {
     if (!noticeOpen || emailStatus !== "sent") return;
@@ -76,7 +78,7 @@ export function ContactForm() {
       onSubmit={submit}
       onChange={() => { setWhatsappLink(null); setNoticeOpen(false); setEmailStatus(null); setRequirementError(false); }}
     >
-      <div className="form-intro"><span className="form-kicker">PRODUCT ENQUIRY</span><h3>Tell us what you need.</h3><p>Share your problem and requirements. We’ll work with you to deliver a reliable solution you can trust. Choose a service or describe your product in at least 30 characters.</p></div>
+      <span className="form-kicker">PRODUCT ENQUIRY</span>
       <div className="field-row">
         <label>
           Name
@@ -107,10 +109,23 @@ export function ContactForm() {
         Estimated budget <span className="field-optional" aria-hidden="true">Optional</span>
         <input aria-label="Estimated budget" name="budget" maxLength={120} placeholder="For example, a range or an approximate amount" />
       </label>
-      <fieldset className="service-selection">
+      <fieldset
+        className="service-selection"
+        onChange={(event) => setSelectedServiceCount(event.currentTarget.querySelectorAll('input:checked').length)}
+      >
         <legend>Services</legend>
         <p>Choose at least one service, or describe your product below in at least 30 characters.</p>
-        <div className="service-options">
+        <button
+          type="button"
+          className="service-picker"
+          aria-controls="contact-service-options"
+          aria-expanded={servicesOpen}
+          onClick={() => setServicesOpen((open) => !open)}
+        >
+          {selectedServiceCount ? `${selectedServiceCount} selected` : "Select services"}
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+        <div className="service-options" id="contact-service-options">
           {services.map((s) => (
             <label key={s.slug}>
               <input type="checkbox" name="services" value={s.title} />
@@ -140,7 +155,6 @@ export function ContactForm() {
         {sending ? "Sending enquiry…" : "Send enquiry"}
         <ArrowUpRight size={18} />
       </button>
-      <p className="form-note">We’ll email your enquiry to our team, then you can send it on WhatsApp.</p>
       {noticeOpen && (
         <div className={`whatsapp-result ${emailStatus === "sent" ? "is-success" : "is-error"}`}>
           {emailStatus === "sent" && <span className="result-progress" aria-hidden="true" />}

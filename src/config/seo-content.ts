@@ -27,6 +27,8 @@ export const pageSeo = {
 } satisfies Record<"home" | "services" | "work" | "about" | "contact", SeoEntry>;
 
 export const serviceSeo = {
+  "business-websites": { title: "Business Websites & Landing Pages", description: "Business websites and landing pages designed to connect with customers." },
+  "redesigns": { title: "Website Redesigns & Improvements", description: "Improve an existing website with focused design, usability and performance updates." },
   "website-development": {
     title: "Website Development Services",
     description: "Plan and build a fast, accessible business website that explains your offer clearly and gives visitors a straightforward next step.",

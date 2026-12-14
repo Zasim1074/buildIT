@@ -38,7 +38,7 @@ export const hero = {
   primaryCta: "Discuss your product", secondaryCta: "View our work",
 };
 
-export const services: Service[] = [
+const legacyServices: Service[] = [
   {
     slug: "website-development",
     title: "Website Development",
@@ -152,8 +152,35 @@ export const industries = [
 
 export const projects: Project[] = [
   {
+    slug: "trackhire", title: "TrackHire", type: "Hiring platform", status: "Independent project",
+    summary: "A hiring platform connecting candidate applications with recruiter workflows.",
+    mobileSummary: "A hiring platform for applicants and recruiters.",
+    problem: "Candidates and recruiters need clear ways to manage applications and hiring activity.",
+    challenge: "Bring candidate and recruiter workflows together in one application.",
+    solution: "A platform for finding jobs, tracking applications and managing applicants and interviews.",
+    architecture: "A React frontend backed by a FastAPI and PostgreSQL API.",
+    features: ["Candidate and recruiter workflows", "Application and interview tracking", "Role-based access"],
+    implementation: ["Job discovery and application tracking", "Recruiter tools for jobs and applicants", "Private resume access and authentication"],
+    technologies: ["React", "FastAPI", "PostgreSQL"], theme: "ember",
+    image: "/projects/trackhire-jobs.png", imageAlt: "TrackHire job search interface", liveUrl: "https://track-hire-jq.vercel.app/",
+  },
+  {
+    slug: "llm-reliability-lab", title: "LLM Reliability Lab", type: "AI engineering workspace", status: "Independent project",
+    summary: "A local-first workspace for investigating the reliability of LLM applications.",
+    mobileSummary: "Tools for testing LLM reliability.",
+    problem: "Teams need ways to explore model behavior, performance and adversarial inputs.",
+    challenge: "Bring evaluation and diagnostic tools into one accessible workspace.",
+    solution: "A workspace for cache benchmarks, model evaluation, bias diagnostics and prompt-injection tests.",
+    architecture: "A Next.js interface with a Python and FastAPI backend.",
+    features: ["Cache benchmarks", "Model evaluation", "Prompt-injection diagnostics"],
+    implementation: ["Experiment history and reports", "Clearly labelled demo evaluation scores", "Pattern-based prompt-injection tests"],
+    technologies: ["Next.js", "Python", "FastAPI"], theme: "cyan",
+    image: "/projects/llm-lab.png", imageAlt: "LLM Reliability Lab interface",
+  },
+  {
     slug: "blue-ribbon-bakery", title: "Blue Ribbon Bakery", type: "Bakery storefront", status: "Concept study",
     summary: "A custom-cake-led storefront concept for a neighborhood bakery.",
+    mobileSummary: "A storefront concept for custom cakes.",
     problem: "A bakery needs a welcoming digital storefront that makes its cakes and custom orders easy to explore.",
     challenge: "Translate the warmth of a local bakery into a clear shopping and enquiry experience.",
     solution: "A responsive storefront concept with a cake catalogue, product details, a cart and a custom cake enquiry flow.",
@@ -169,6 +196,7 @@ export const projects: Project[] = [
     type: "Hospitality website",
     status: "Client project",
     summary: "A clear, responsive hotel website designed to present the property, rooms and guest essentials while making booking enquiries easy to start.",
+    mobileSummary: "A hotel website for browsing rooms and making enquiries.",
     problem: "Prospective guests need a trustworthy way to understand the stay, compare room options and contact the hotel without relying on fragmented listing information.",
     challenge: "Bring atmosphere, practical details and a direct enquiry path together in a fast experience that works well on mobile.",
     solution: "A focused hospitality website with structured room information, property highlights, location context and prominent booking actions.",
@@ -222,6 +250,14 @@ export const homeContent = {
 
 
 export const homeServices = [
-  { title: "Business websites & landing pages", description: "A clear, thoughtful website that helps people understand your business and get in touch.", detail: "Responsive design · enquiries · SEO basics", href: "/services/website-development" },
-  { title: "Redesigns & improvements", description: "Improve an existing website, keeping what works and addressing what holds it back.", detail: "Design updates · usability · performance", href: "/services/maintenance-deployment" },
+  { title: "Business websites & landing pages", description: "A clear, thoughtful website that helps people understand your business and get in touch.", detail: "Responsive design · enquiries · SEO basics", href: "/services/business-websites" },
+  { title: "Redesigns & improvements", description: "Improve an existing website, keeping what works and addressing what holds it back.", detail: "Design updates · usability · performance", href: "/services/redesigns" },
 ] as const;
+
+export const homeServiceDetails: Service[] = [
+  { ...legacyServices[0], slug: "business-websites", title: "Business websites & landing pages", shortTitle: "Business websites", summary: homeServices[0].description },
+  { ...legacyServices[0], slug: "redesigns", title: "Redesigns & improvements", shortTitle: "Redesigns", summary: homeServices[1].description, audience: "Businesses looking to improve an existing website.", value: "A clearer, more effective website that builds on what already works.", problems: ["Outdated design and unclear messaging", "Difficult navigation or poor mobile experience", "Slow or hard-to-maintain pages"], deliverables: ["Existing website review", "Design and usability improvements", "Responsive implementation and validation"], deliverySteps: ["Review the current website", "Agree on priorities and scope", "Design and implement improvements", "Validate the updated experience"] },
+];
+
+export const services: Service[] = [...homeServiceDetails, ...legacyServices.filter(service => ["website-development", "custom-software", "mobile-applications", "api-backend-development"].includes(service.slug))];
+export const allServices: Service[] = [...services, ...legacyServices.filter(service => !services.some(current => current.slug === service.slug))];

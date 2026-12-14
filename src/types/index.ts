@@ -1,4 +1,6 @@
 export type ServiceSlug =
+  | "business-websites"
+  | "redesigns"
   | "website-development"
   | "custom-software"
   | "web-applications"
@@ -6,7 +8,7 @@ export type ServiceSlug =
   | "api-backend-development"
   | "maintenance-deployment";
 
-export type ProjectSlug = "blue-ribbon-bakery" | "hotel-sanwariya";
+export type ProjectSlug = "blue-ribbon-bakery" | "hotel-sanwariya" | "trackhire" | "llm-reliability-lab";
 
 export type ServiceFaq = { question: string; answer: string };
 
@@ -30,6 +32,7 @@ export type Project = {
   type: string;
   status: "Client project" | "Independent project" | "Concept study";
   summary: string;
+  mobileSummary: string;
   problem: string;
   challenge: string;
   solution: string;

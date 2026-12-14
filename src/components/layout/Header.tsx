@@ -46,7 +46,7 @@ export function Header() {
       <Logo onClick={handleLogoClick} />
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map((item) => <Link key={item.href} href={sectionHref(item.href)}>{item.label}</Link>)}
-          <Link className="nav-cta" href="/contact">Discuss your project</Link>
+          <Link className="nav-cta" href="/#contact">Discuss your project</Link>
         </nav>
         <button
           ref={menuButtonRef}

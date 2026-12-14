@@ -5,14 +5,6 @@ const publicRoutes = [
   "/",
   "/services",
   "/work",
-  "/about",
-  "/contact",
-  "/services/website-development",
-  "/services/custom-software",
-  "/services/web-applications",
-  "/services/mobile-applications",
-  "/services/api-backend-development",
-  "/services/maintenance-deployment",
   "/work/hotel-sanwariya",
   "/work/blue-ribbon-bakery",
 ];
@@ -150,7 +142,7 @@ test("work story anchors its heading and supports reduced motion", async ({ page
 
 test("header logo returns to the top of the homepage", async ({ page }) => {
   const logo = page.getByRole("banner").getByRole("link", { name: "Build IT home" });
-  await page.goto("/contact");
+  await page.goto("/#contact");
   await logo.click();
   await expect(page).toHaveURL("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("You imagine it. We build IT.");
@@ -176,7 +168,7 @@ test("desktop fixed navigation scrolls to homepage sections without changing rou
 });
 
 test("primary routes render headings without horizontal overflow", async ({ page }) => {
-  for (const route of ["/", "/services", "/work", "/about", "/contact"]) {
+  for (const route of ["/", "/services", "/work"]) {
     await page.goto(route);
     await expect(page.locator("h1, h2").first()).toBeVisible();
     const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
@@ -199,8 +191,7 @@ test("compact navigation opens with an opaque panel and scrolls to a section", a
 
 test("Hotel Sanwariya appears in work and has a case-study route", async ({ page }) => {
   await page.goto("/#work");
-  await expect(page.getByRole("heading", { name: "Hotel Sanwariya" })).toBeVisible();
-  await page.getByRole("article").filter({ has: page.getByRole("heading", { name: "Hotel Sanwariya" }) }).getByRole("link", { name: "Read the case study" }).click();
+  await page.getByRole("link", { name: "View Hotel Sanwariya case study" }).click();
   await expect(page).toHaveURL(/\/work\/hotel-sanwariya$/);
   await expect(page.getByRole("heading", { level: 1, name: "Hotel Sanwariya" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Hotel Sanwariya website preview" })).toBeVisible();
@@ -214,45 +205,8 @@ test("bakery concept is clearly labelled and has a case study", async ({ page })
   await expect(page.getByRole("img", { name: "Blue Ribbon Bakery storefront concept imagery" })).toBeVisible();
 });
 
-test("founder profiles show portraits and contact links", async ({ page }) => {
-  await page.goto("/about");
-  const portraits = page.locator(".founder-grid-large .portrait img");
-  await expect(portraits).toHaveCount(2);
-  await expect(portraits.nth(0)).toHaveAttribute("alt", "Jaseem Quraishi");
-  await expect(portraits.nth(1)).toHaveAttribute("alt", "Dhruv Moses Vats");
-  await expect(page.getByText("Jaseem Quraishi", { exact: true })).toBeVisible();
-  await expect(page.getByText("Dhruv Moses Vats", { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Email Jaseem Quraishi" })).toHaveAttribute(
-    "href",
-    "mailto:jaseem1quraishi@gmail.com",
-  );
-  await expect(page.getByRole("link", { name: "Email Dhruv Moses Vats" })).toHaveAttribute(
-    "href",
-    "mailto:dhruvmoses15@gmail.com",
-  );
-  const jaseemLinkedIn = page.getByRole("link", {
-    name: "LinkedIn profile for Jaseem Quraishi",
-  });
-  await expect(jaseemLinkedIn).toHaveAttribute(
-    "href",
-    "https://www.linkedin.com/in/jaseem-quraishi/",
-  );
-  await expect(jaseemLinkedIn).toHaveAttribute("target", "_blank");
-  await expect(jaseemLinkedIn).toHaveAttribute("rel", "noopener noreferrer");
-  await expect(page.getByRole("link", { name: "LinkedIn profile for Dhruv Moses Vats" })).toHaveAttribute(
-    "href",
-    "https://www.linkedin.com/in/dhruvmoses/",
-  );
-  await expect(
-    page.getByText(/Jaseem leads technical direction from early architecture through production/),
-  ).toBeVisible();
-  await expect(
-    page.getByText(/Dhruv leads business development and client discovery/),
-  ).toBeVisible();
-});
-
 test("contact form has accessible labels and validates required input", async ({ page }) => {
-  await page.goto("/contact");
+  await page.goto("/#contact");
   const contactBlock = page.locator(".contact-block");
   await expect(contactBlock.getByText("Your direct team")).toHaveCount(0);
   await expect(contactBlock.getByText("Jaseem Quraishi")).toHaveCount(0);
@@ -280,7 +234,7 @@ test("contact form has accessible labels and validates required input", async ({
 });
 
 test("contact requires a service or a description of at least 30 characters", async ({ page }) => {
-  await page.goto("/contact");
+  await page.goto("/#contact");
   await page.getByLabel("Name", { exact: true }).fill("Alex Example");
   await page.getByLabel("Mobile number", { exact: true }).fill("+91 9876543210");
   const submit = page.getByRole("button", { name: "Send enquiry" });
@@ -295,6 +249,8 @@ test("contact requires a service or a description of at least 30 characters", as
   await submit.click();
   await expect(page.locator(".whatsapp-actions a")).toHaveCount(1);
   await description.fill("");
+  const servicePicker = page.getByRole("button", { name: "Select services" });
+  if (await servicePicker.isVisible()) await servicePicker.click();
   await page.getByRole("checkbox", { name: "Website Development" }).check();
   await submit.click();
   await expect(page.locator(".whatsapp-actions a")).toHaveCount(1);
@@ -306,10 +262,18 @@ test("contact form emails the inquiry and prepares WhatsApp for Dhruv", async ({
     payload = route.request().postDataJSON();
     await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
   });
-  await page.goto("/contact");
+  await page.goto("/#contact");
   await page.getByLabel("Name", { exact: true }).fill("Alex Example");
   await page.getByLabel("Mobile number", { exact: true }).fill("+91 9876543210");
+  const servicePicker = page.getByRole("button", { name: "Select services" });
+  if (await servicePicker.isVisible()) await servicePicker.click();
   await page.getByRole("checkbox", { name: "Website Development" }).check();
+  await page.getByRole("checkbox", { name: "Backend & API Engineering" }).check();
+  const selected = page.getByRole("button", { name: "2 selected" });
+  if (await selected.isVisible()) {
+    await selected.click();
+    await expect(selected).toHaveAttribute("aria-expanded", "false");
+  }
   await page.getByLabel("Estimated budget").fill("Flexible");
   await page.getByRole("button", { name: "Send enquiry" }).click();
   await expect(page.getByRole("status")).toContainText("contact you as soon as possible");
@@ -318,11 +282,11 @@ test("contact form emails the inquiry and prepares WhatsApp for Dhruv", async ({
   expect(url.pathname).toBe("/919555985754");
   expect(url.searchParams.get("text")).toContain("Name: Alex Example");
   expect(url.searchParams.get("text")).toContain("Estimated budget: Flexible");
-  expect(payload).toMatchObject({ name: "Alex Example", budget: "Flexible", services: ["Website Development"] });
+  expect(payload).toMatchObject({ name: "Alex Example", budget: "Flexible", services: ["Website Development", "Backend & API Engineering"] });
 });
 
 test("footer contact links call both founders at their published numbers", async ({ page }) => {
-  await page.goto("/about");
+  await page.goto("/");
   const contacts = page.locator(".footer-contact");
   await expect(
     contacts.getByRole("link", {
@@ -398,14 +362,6 @@ test("public routes have unique metadata, valid schema, and crawlable links", as
     expect(servedRegions).toEqual([{ "@type": "Country", name: "India" }]);
     const websiteCount = nodes.filter((node) => hasSchemaType(node, "WebSite")).length;
     expect(websiteCount).toBe(route === "/" ? 1 : 0);
-
-    if (route.startsWith("/services/")) {
-      const service = nodes.find((node) => hasSchemaType(node, "Service"));
-      expect(service).toBeDefined();
-      expect(service?.serviceOutput).toMatchObject({ "@type": "Thing" });
-      expect(service?.provider).toMatchObject({ "@id": `${productionOrigin}/#organization` });
-      expect(nodes.some((node) => hasSchemaType(node, "BreadcrumbList"))).toBe(true);
-    }
 
     if (route.startsWith("/work/")) {
       const project = nodes.find((node) => hasSchemaType(node, "CreativeWork"));
