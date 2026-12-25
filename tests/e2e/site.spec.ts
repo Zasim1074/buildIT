@@ -360,9 +360,9 @@ test("contact form has accessible labels and validates required input", async ({
     ),
   ).toHaveCount(0);
   const name = page.getByLabel("Name", { exact: true });
-  const contact = page.getByLabel("Email or phone", { exact: true });
+  const email = page.getByLabel("Email", { exact: true });
   await expect(name).toHaveAttribute("required", "");
-  await expect(contact).toHaveAttribute("required", "");
+  await expect(page.getByRole("group", { name: /at least one/ }).getByRole("textbox")).toHaveCount(2);
   await expect(page.getByLabel("What do you need?").locator("option")).toHaveCount(8);
   await expect(page.getByLabel("Message", { exact: true })).not.toHaveAttribute("required");
   await expect(page.getByLabel("Business name")).toBeHidden();
@@ -372,23 +372,31 @@ test("contact form has accessible labels and validates required input", async ({
   await page.getByRole("button", { name: /Send enquiry/ }).click();
   await expect(name).toBeFocused();
   await name.fill("Alex Example");
+  await page.getByLabel("What do you need?").selectOption("SaaS Product Development");
   await page.getByRole("button", { name: /Send enquiry/ }).click();
-  await expect(contact).toBeFocused();
+  await expect(page.locator("#email-error")).toContainText("email or your phone");
+  await expect(email).toBeFocused();
 });
 
 test("contact form explains a bad contact and an empty brief", async ({ page }) => {
   await page.route("**/api/contact", (route) => route.fulfill({ json: {} }));
   await page.goto("/#contact");
-  const contact = page.getByLabel("Email or phone", { exact: true });
+  const email = page.getByLabel("Email", { exact: true });
+  const phone = page.getByLabel("Phone", { exact: true });
   const message = page.getByLabel("Message", { exact: true });
   const submit = page.getByRole("button", { name: "Send enquiry" });
   await page.getByLabel("Name", { exact: true }).fill("Alex Example");
   await page.getByLabel("What do you need?").selectOption("Not sure yet");
-  await contact.fill("alex@");
+  await email.fill("alex@");
+  await phone.fill("abc");
   await submit.click();
-  await expect(page.locator("#contact-error")).toBeVisible();
-  await expect(contact).toBeFocused();
-  await contact.fill("alex@example.com");
+  await expect(page.locator("#email-error")).toBeVisible();
+  await expect(email).toBeFocused();
+  await email.fill("alex@example.com");
+  await submit.click();
+  await expect(page.locator("#phone-error")).toBeVisible();
+  await expect(phone).toBeFocused();
+  await phone.fill("");
   await message.fill("a".repeat(29));
   await submit.click();
   await expect(page.locator("#description-error")).toBeVisible();
@@ -398,7 +406,7 @@ test("contact form explains a bad contact and an empty brief", async ({ page }) 
   await expect(page.locator(".whatsapp-actions a")).toHaveCount(1);
 });
 
-for (const [kind, value] of [["phone", "+91 9876543210"], ["email", "alex@example.com"]] as const) {
+for (const [kind, label, value] of [["phone", "Phone", "+91 9876543210"], ["email", "Email", "alex@example.com"]] as const) {
   test(`contact form sends a ${kind}-only enquiry and prepares WhatsApp for Dhruv`, async ({ page }) => {
     let payload: Record<string, unknown> = {};
     await page.route("**/api/contact", async (route) => {
@@ -407,7 +415,7 @@ for (const [kind, value] of [["phone", "+91 9876543210"], ["email", "alex@exampl
     });
     await page.goto("/#contact");
     await page.getByLabel("Name", { exact: true }).fill("Alex Example");
-    await page.getByLabel("Email or phone", { exact: true }).fill(value);
+    await page.getByLabel(label, { exact: true }).fill(value);
     await page.getByLabel("What do you need?").selectOption("SaaS Product Development");
     await page.getByText("Add details (optional)").click();
     await page.getByLabel("Estimated budget").fill("Flexible");

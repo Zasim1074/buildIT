@@ -9,13 +9,19 @@ const notSure = "Not sure yet";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phonePattern = /^[+0-9 ()-]{7,20}$/;
 
+type CheckedField = "email" | "phone" | "description";
+
 export function ContactForm() {
   const [whatsappLink, setWhatsappLink] = useState<string | null>(null);
   const [emailStatus, setEmailStatus] = useState<"sent" | "failed" | null>(null);
   const [sending, setSending] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
 
-  const [error, setError] = useState<"contact" | "description" | null>(null);
+  const [error, setError] = useState<{ field: CheckedField; text: string } | null>(null);
+  const invalid = (field: CheckedField) =>
+    error?.field === field ? { "aria-invalid": true, "aria-describedby": `${field}-error` } : {};
+  const errorText = (field: CheckedField) =>
+    error?.field === field && <p id={`${field}-error`} className="field-error" role="alert">{error.text}</p>;
 
   useEffect(() => {
     if (!noticeOpen || emailStatus !== "sent") return;
@@ -28,19 +34,20 @@ export function ContactForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
     const value = (name: string) => String(formData.get(name) ?? "").trim();
-    const fail = (field: "contact" | "description") => {
-      setError(field);
+    const fail = (field: CheckedField, text: string) => {
+      setError({ field, text });
       (form.elements.namedItem(field) as HTMLElement).focus();
     };
-    const contact = value("contact");
-    const email = emailPattern.test(contact) ? contact : "";
-    const phone = phonePattern.test(contact) ? contact : "";
-    if (!email && !phone) return fail("contact");
+    const email = value("email");
+    const phone = value("phone");
+    if (!email && !phone) return fail("email", "Add your email or your phone number, so we can reply.");
+    if (email && !emailPattern.test(email)) return fail("email", "Enter an email like name@example.com.");
+    if (phone && !phonePattern.test(phone)) return fail("phone", "Enter a phone number with 7 to 20 digits.");
     const business = value("business");
     const budget = value("budget");
     const selectedServices = value("service") === notSure ? [] : [value("service")];
     const description = value("description");
-    if (!selectedServices.length && description.length < 30) return fail("description");
+    if (!selectedServices.length && description.length < 30) return fail("description", "Tell us a little more, in at least 30 characters, so we can point you to the right service.");
     setError(null);
     const message = [
       "New product inquiry via the Build IT website",
@@ -87,18 +94,6 @@ export function ContactForm() {
         <input name="name" required minLength={2} maxLength={80} autoComplete="name" />
       </label>
       <label>
-        Email or phone
-        <input
-          name="contact"
-          required
-          maxLength={160}
-          autoComplete="email"
-          aria-invalid={error === "contact" || undefined}
-          aria-describedby={error === "contact" ? "contact-error" : undefined}
-        />
-      </label>
-      {error === "contact" && <p id="contact-error" className="field-error" role="alert">Enter an email like name@example.com, or a phone number with 7 to 20 digits.</p>}
-      <label>
         What do you need?
         <select name="service" required defaultValue="">
           <option value="" disabled>Choose one</option>
@@ -106,18 +101,34 @@ export function ContactForm() {
           <option>{notSure}</option>
         </select>
       </label>
+      <fieldset className="form-reply">
+        <legend>How should we reply? Fill in at least one.</legend>
+        <div>
+          <label>
+            Email
+            <input name="email" inputMode="email" autoCapitalize="none" maxLength={160} autoComplete="email" {...invalid("email")} />
+          </label>
+          {errorText("email")}
+        </div>
+        <div>
+          <label>
+            Phone
+            <input name="phone" type="tel" maxLength={20} autoComplete="tel" {...invalid("phone")} />
+          </label>
+          {errorText("phone")}
+        </div>
+      </fieldset>
       <label>
         Message
         <textarea
           name="description"
-          aria-invalid={error === "description" || undefined}
-          aria-describedby={error === "description" ? "description-error" : undefined}
+          {...invalid("description")}
           maxLength={5000}
           rows={3}
           placeholder="What are you building, who is it for, and what needs to change?"
         />
       </label>
-      {error === "description" && <p id="description-error" className="field-error" role="alert">Tell us a little more, in at least 30 characters, so we can point you to the right service.</p>}
+      {errorText("description")}
       <details className="form-details">
         <summary>Add details (optional)</summary>
         <label>
