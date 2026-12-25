@@ -34,18 +34,22 @@ export default function Home() {
     </Container></section>
     <section className="studio-intro" id="about" aria-labelledby="studio-intro-heading">
       <Container>
-        <Reveal className="studio-intro-heading"><span className="eyebrow">About Build IT</span><h2 id="studio-intro-heading"><span>Know us</span> before you <span>work with us.</span></h2><div className="studio-values" aria-label="Our approach"><div><span>01 / LISTEN</span><p>Understand the idea.</p></div><div><span>02 / CREATE</span><p>Make every detail count.</p></div><div><span>03 / DELIVER</span><p>Build for the real world.</p></div></div></Reveal>
+        <Reveal className="studio-intro-heading"><span className="eyebrow">About Build IT</span><h2 id="studio-intro-heading"><span className="accent">Know us</span> before you work with us.</h2><div className="studio-values" aria-label="Our approach"><div><span>01 / LISTEN</span><p>Understand the idea.</p></div><div><span>02 / CREATE</span><p>Make every detail count.</p></div><div><span>03 / DELIVER</span><p>Build for the real world.</p></div></div></Reveal>
         <Reveal className="studio-intro-copy"><p className="studio-intro-lead">We’re a small team building meaningful digital experiences for ambitious ideas.</p><p>Build IT is a two-founder studio creating websites, digital products and software. We work closely with you from the first conversation to the final handover, turning your goals into practical tools people want to use.</p></Reveal>
       </Container>
     </section>
     <section className="section services-section" id="services" aria-labelledby="services-heading">
       <Container>
-        <Reveal className="services-intro"><div><span className="eyebrow">What we do</span><h2 id="services-heading"><span>Services</span><br />we provide.</h2></div><p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p></Reveal>
+        <Reveal className="services-intro"><div><span className="eyebrow">What we do</span><h2 id="services-heading"><span className="accent">Services</span><br />we provide.</h2></div><p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p></Reveal>
         <RevealGroup className="home-services">
           {services.map(service => (
-            <RevealItem className="service-compact" key={service.slug}>
-              <ServiceIcon slug={service.slug} />
-              <span>{service.title}</span>
+            <RevealItem key={service.slug}>
+              <Link className="service-compact" href={`/services#${service.slug}`}>
+                <ServiceIcon slug={service.slug} />
+                <h3>{service.title}</h3>
+                <p>{service.benefit}</p>
+                <ArrowUpRight className="service-arrow" size={18} aria-hidden="true" />
+              </Link>
             </RevealItem>
           ))}
         </RevealGroup>
@@ -53,7 +57,7 @@ export default function Home() {
       </Container>
     </section>
     <section className="section work-section" id="work" aria-labelledby="work-heading"><ProjectGallery projects={featured} /></section>
-    <section className="section process-section"><Container className="home-process"><Reveal><span className="eyebrow">How it feels to work with us</span><h2>How we come<br />up with a <span>solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
+    <section className="section process-section"><Container className="home-process"><Reveal><span className="eyebrow">How it feels to work with us</span><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
     <div className="contact-page"><ContactBlock /></div>
     <JsonLd data={[websiteSchema(), webPageSchema({path:"/",name:pageSeo.home.title,description:pageSeo.home.description,mainEntity:{"@id":absoluteUrl("/#organization")},about:{"@id":absoluteUrl("/#organization")}})]} />
   </>;

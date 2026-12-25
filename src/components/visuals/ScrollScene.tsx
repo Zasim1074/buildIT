@@ -63,12 +63,12 @@ export function ScrollScene() {
       };
       const schedule = () => { if (!frame) frame = requestAnimationFrame(render); };
       const resize = () => {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
-        group.position.x = contact ? (width < 700 ? -1.2 : -2.5) : (width < 700 ? 1.6 : 2.5);
+        group.position.x = contact ? (width < 700 ? -1.2 : -2.5) : (width < 700 ? 1.6 : 3.6);
         schedule();
       };
       resize();

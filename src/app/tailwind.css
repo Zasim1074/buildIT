@@ -1,2 +1,9 @@
+@layer theme, base, legacy, components, utilities;
 @import "tailwindcss";
+@import "./globals.css" layer(legacy);
+@import "./navigation.css" layer(legacy);
+@import "./seo.css" layer(legacy);
+@import "./revamp.css" layer(legacy);
+@import "./studio.css" layer(legacy);
+@import "./tech.css" layer(legacy);
 @source not inline("container");

@@ -16,6 +16,8 @@ export type Service = {
   slug: ServiceSlug;
   title: string;
   shortTitle: string;
+  /** One line for the homepage card. */
+  benefit: string;
   summary: string;
   audience: string;
   value: string;

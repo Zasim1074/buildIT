@@ -1,5 +1,6 @@
 import type { BreadcrumbItem } from "@/lib/structured-data";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { ScrollScene } from "@/components/visuals/ScrollScene";
 import { Container } from "./Container";
 
 export function PageHero({
@@ -15,6 +16,7 @@ export function PageHero({
 }) {
   return (
     <section className="page-hero">
+      <ScrollScene />
       <Container>
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
         <span className="eyebrow">{eyebrow}</span>

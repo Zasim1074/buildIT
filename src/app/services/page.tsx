@@ -33,7 +33,7 @@ export default function ServicesPage() {
           </div>
           <RevealGroup className="service-grid">
             {services.map((service) => (
-              <RevealItem key={service.slug}><article className="service-card">
+              <RevealItem key={service.slug}><article className="service-card" id={service.slug}>
                 <div className="service-card-head">
                   <ServiceIcon slug={service.slug} />
                 </div>
@@ -42,7 +42,7 @@ export default function ServicesPage() {
                 <div className="service-commercial">
                   <div><b>Problem</b><span>{service.problems[0]}</span></div>
                   <div><b>Value</b><span>{service.value}</span></div>
-                  <div><b>Includes</b><span>{service.deliverables.slice(0, 2).join(" · ")}</span></div>
+                  <div><b>Includes</b><span>{service.deliverables.join(" · ")}</span></div>
                 </div>
                 <ButtonLink href="/contact" variant="ghost">Discuss this service</ButtonLink>
               </article></RevealItem>
