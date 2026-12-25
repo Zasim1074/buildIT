@@ -142,7 +142,7 @@ test("process steps track the scroll position", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const steps = page.locator(".process-steps li");
-  await steps.last().evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().bottom + window.scrollY, behavior: "instant" }));
+  await page.locator(".process-steps").evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "instant" }));
   await expect(steps.last()).toHaveAttribute("data-current", "true");
   await expect(page.locator(".process-steps li[data-current]")).toHaveCount(1);
 });

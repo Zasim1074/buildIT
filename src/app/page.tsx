@@ -44,7 +44,7 @@ export default function Home() {
       </Container>
       <ServiceScenes items={[...shown, ...services.filter(service => !shown.includes(service))].map(service => ({ service, examples: shownBy(service) }))} />
     </section>
-    <section className="section process-section"><Container className="home-process"><Reveal><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
+    <section className="section process-section"><Container><Reveal className="services-intro"><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
     <section className="section faq-section" aria-labelledby="faq-heading">
       <Container className="faq-layout">
         <Reveal><h2 id="faq-heading">Before you <span className="accent">ask.</span></h2></Reveal>

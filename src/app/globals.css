@@ -69,23 +69,7 @@ main{position:relative}
   .services-intro .section-link{margin-top:var(--spacing-3)}
 }
 
-/* ---------- Home: process ---------- */
-.home-process{display:grid;grid-template-columns:.85fr 1.15fr;gap:8%}
-@media(min-width:1025px){.home-process>:first-child,.faq-layout>:first-child{position:sticky;top:120px;align-self:start}}
-.home-process h2{margin-bottom:var(--spacing-5)}
-.home-process p{color:var(--color-copy)}
-.home-process ol{border-top:1px solid var(--color-line)}
-.home-process li{display:grid;grid-template-columns:40px 1fr 2fr;gap:20px;align-items:start;padding:24px 0;border-bottom:1px solid var(--color-line)}
-.home-process li>span{color:var(--color-copy);font-size:var(--text-small)}
-/* The line fills and the current step brightens. */
-.process-steps{position:relative;padding-left:clamp(20px,2.4vw,36px)}
-.process-line{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--color-line)}
-.process-line i{display:block;height:100%;background:linear-gradient(var(--color-red),var(--color-blue));transform-origin:top}
-.process-steps li>*{transition:color var(--reveal) var(--ease-brand)}
-@media(max-width:1024px){.home-process{grid-template-columns:minmax(0,1fr);gap:28px}}
-@media(max-width:700px){.home-process li{grid-template-columns:30px 1fr;gap:10px}.home-process li p{grid-column:2}}
-@media(max-width:680px){.home-process ol{display:grid;gap:var(--spacing-3);border:0}.home-process li{grid-template-columns:32px minmax(0,1fr);gap:6px 12px;padding:18px;background:var(--color-card);border:1px solid var(--color-line);border-radius:14px}.home-process li>span{color:var(--color-muted)}}
-@media(prefers-reduced-motion:no-preference){.process-steps[data-tracking] li:not([data-current])>*{color:#8b8d96}}
+@media(min-width:1025px){.faq-layout>:first-child{position:sticky;top:120px;align-self:start}}
 
 /* ---------- About ---------- */
 .founders-section{isolation:isolate;overflow:clip;position:relative;padding-block:calc(72px + clamp(40px,5vw,72px)) clamp(64px,7vw,104px);background:radial-gradient(ellipse 50% 70% at 72% 40%,rgba(240,68,50,.2),transparent)}
@@ -149,5 +133,4 @@ footer{position:relative;z-index:1;padding:48px 0 18px;background:var(--color-su
 }
 @media(prefers-reduced-motion:reduce),(scripting:none){
   [data-reveal]{opacity:1!important;transform:none!important}
-  .process-line i{transform:none!important}
 }

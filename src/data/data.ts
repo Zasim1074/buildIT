@@ -253,13 +253,14 @@ export const founders = [
   { id:"dhruv", initials:"DMV", name:"Dhruv Moses Vats", role:"Co-Founder & Business Development Lead", email:"dhruvmoses15@gmail.com", linkedin:"https://www.linkedin.com/in/dhruvmoses/", phone:"+91 9555985754", whatsapp:"919555985754", description:"Leads client discovery, then keeps scope, decisions and next steps clear all the way through delivery." },
 ] as const;
 
+/** What each step is, what we do in it, and what it needs from the client. */
 export const processSteps = [
-  ["Discover","Understand the business, users, constraints and why this matters now."],
-  ["Define","Turn the opportunity into scope, priorities and a shared definition of done."],
-  ["Design","Shape the experience and technical direction before expensive decisions harden."],
-  ["Build","Deliver in focused increments with visible progress and direct feedback."],
-  ["Validate","Test behavior, accessibility, performance and the edge cases that carry risk."],
-  ["Launch & support","Release carefully, document the system and stay available after launch."],
+  ["Discover", "We learn how your business works, who will use this and what goes wrong today.", "the problem, in your own words."],
+  ["Define", "We agree what to build first, what can wait and how we will know it is done.", "a yes to the plan."],
+  ["Design", "You see how it will look and work before we build it, while changes are still easy.", "your honest reaction."],
+  ["Build", "We build it in small parts and show you each one, so you can steer.", "quick feedback on each part."],
+  ["Validate", "We test that it works, that everyone can use it, that it is fast and that odd cases are handled.", "a try with your own team."],
+  ["Launch & support", "We release it carefully, write down how it works and stay available after launch.", "the go-ahead."],
 ];
 
 export const faqs = [
