@@ -30,7 +30,7 @@ function Scene({ item: { service, examples }, index, at }: { item: Item; index: 
         <p>{service.benefit}</p>
         <ul>{service.deliverables.slice(0, 3).map((line) => <li key={line}>{line}</li>)}</ul>
         <ButtonLink href={`/services#${service.slug}`}>See what’s included<span className="sr-only"> in {service.title}</span></ButtonLink>
-        <small>{demo ? demo.hint : `Shown: ${examples.map((example) => `${example.title} (${example.status.toLowerCase()})`).join(", ")}`}</small>
+        <small>{demo ? demo.hint : `${second ? "Our projects" : "Our project"}: ${examples.map((example) => example.title).join(", ")}`}</small>
       </div>
       <div className="scene-stage">
         {demo?.demo}
