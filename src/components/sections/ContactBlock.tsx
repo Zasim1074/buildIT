@@ -9,7 +9,7 @@ export function ContactBlock({ heading: Heading = "h2" }: { heading?: "h1" | "h2
   const Block = Heading === "h1" ? "div" : Reveal;
 
   return (
-    <section className="contact-block spotlight" id="contact">
+    <section className="contact-block" id="contact">
       <Container className="contact-grid">
         <Block>
           <Heading>Let’s connect.<br />Let’s <span className="accent">build IT.</span></Heading>

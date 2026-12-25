@@ -22,11 +22,12 @@ function Scene({ item: { service, examples }, index, at }: { item: Item; index: 
   const phonePan = useTransform(at, [index - 0.3, index + 1], ["0%", "-42%"]);
   const demo = serviceDemos[service.slug];
   const [main, second] = examples;
+  const [first, ...rest] = service.shortTitle.split(" ");
 
   return (
     <motion.article className="scene" data-service={service.slug} data-landing style={{ scale }}>
       <div className="scene-copy">
-        <h3>{service.shortTitle}</h3>
+        <h3><span className="accent">{first}</span>{rest.length > 0 && ` ${rest.join(" ")}`}</h3>
         <p>{service.benefit}</p>
         <ul>{service.deliverables.slice(0, 3).map((line) => <li key={line}>{line}</li>)}</ul>
         <ButtonLink href={`/services#${service.slug}`}>See what’s included<span className="sr-only"> in {service.title}</span></ButtonLink>

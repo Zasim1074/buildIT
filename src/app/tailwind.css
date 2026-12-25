@@ -12,20 +12,25 @@
 
 /* The only place design values are defined. */
 @theme static {
-  --color-bg: #080808;
-  --color-band: #111111;
-  --color-surface: #141414;
-  --color-card: #161616;
-  --color-card-hover: #1d1d1d;
-  --color-field: #0d0d0d;
-  --color-field-line: #666666;
-  --color-text: #f7f7f7;
-  --color-copy: #c4c4c4;
-  --color-muted: #a8a8a8;
-  --color-line: rgba(255, 255, 255, .14);
+  --color-bg: #08090d;
+  --color-band: #10121a;
+  --color-surface: #11141c;
+  --color-card: #141720;
+  --color-card-hover: #1a1d27;
+  --color-field: #0c0e14;
+  --color-field-line: #6d7180;
+  --color-text: #f2f0ea;
+  --color-copy: #c5c2bd;
+  --color-muted: #b6b7bd;
+  --color-line: rgba(242, 240, 234, .16);
   --color-card-line: rgba(255, 255, 255, .1);
   --color-card-line-hover: rgba(255, 255, 255, .3);
   --color-red: #f04432;
+  --color-red-bright: #ff5a46;
+  /* Behind white text: a touch deeper than the brand red, to reach 4.5:1. */
+  --color-red-fill: #dc3725;
+  --color-blue: #315cff;
+  --color-blue-fill: #4a66ee;
   --color-error: #ffaaa0;
 
   --spacing-1: 4px;
@@ -40,8 +45,8 @@
   --spacing-10: 128px;
   --spacing-section: 128px;
 
-  --text-h1: clamp(40px, 5.8vw, 84px);
-  --text-h2: clamp(34px, 4.4vw, 64px);
+  --text-h1: clamp(44px, 6.4vw, 96px);
+  --text-h2: clamp(36px, 5vw, 76px);
   --text-h3: clamp(22px, 2vw, 28px);
   --text-body: 16px;
   --text-small: 13px;

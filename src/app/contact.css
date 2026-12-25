@@ -1,4 +1,7 @@
-.contact-block{--light-x:76%;padding-block:var(--spacing-section)}
+/* The one red section: everything on it is white or ink. */
+.contact-block{--color-copy:#fff;--color-muted:#fff;--color-line:rgba(255,255,255,.4);--color-error:#ffe4e0;padding-block:var(--spacing-section);background:linear-gradient(20deg,var(--color-red-fill) 45%,#b5304c);color:#fff}
+.contact-block :is(h1,h2){color:var(--color-bg)}
+.contact-block .accent{color:#fff}
 .contact-route .contact-block{padding-top:clamp(128px,12vw,176px)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
 .contact-grid :is(h1,h2){max-width:600px;margin:0 0 var(--spacing-5);text-wrap:balance}
@@ -6,25 +9,27 @@
 .contact-form-cell{grid-column:2;grid-row:1/3}
 @media(min-width:1025px){.contact-grid{grid-template-rows:auto 1fr}}
 .next-steps ol{margin-top:var(--spacing-3);list-style:none}
-.next-steps :is(h2,h3){margin:0;font-size:var(--text-body);line-height:1.65;letter-spacing:0;font-weight:500;color:var(--color-muted)}
+.next-steps :is(h2,h3){color:#fff!important;margin:0;font-size:var(--text-body);line-height:1.65;letter-spacing:0;font-weight:500;color:var(--color-muted)}
 .next-steps li{max-width:480px;padding-block:var(--spacing-4);border-top:1px solid var(--color-line)}
 .next-steps b{display:block;font-weight:650}
-@media(max-width:1024px){.contact-block.spotlight::before{content:none}.contact-form-cell{grid-area:auto}.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-7)}}
+@media(max-width:1024px){.contact-form-cell{grid-area:auto}.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-7)}}
 
 /* ---------- Form ---------- */
-.contact-form{display:flex;flex-direction:column;gap:20px;padding:var(--spacing-6);background:var(--color-card);border:1px solid var(--color-card-line);border-radius:var(--radius-card)}
+.contact-form{display:flex;flex-direction:column;gap:20px;padding:var(--spacing-6);background:rgba(8,9,13,.34);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius-card)}
 .contact-form label{position:relative;display:flex;flex-direction:column;gap:var(--spacing-2);font-size:14px;font-weight:600}
-.contact-form :is(input,select,textarea){min-height:48px;padding:12px 14px;background:var(--color-field);border:1px solid var(--color-field-line);border-radius:var(--radius-field);color:#fff;font-size:16px;font-weight:400;line-height:1.4;transition:border-color var(--hover),box-shadow var(--hover)}
+.contact-form :is(input,select,textarea){min-height:48px;padding:12px 14px;background-color:rgba(8,9,13,.4);border:1px solid rgba(255,255,255,.55);border-radius:var(--radius-field);color:#fff;font-size:16px;font-weight:400;line-height:1.4;transition:border-color var(--hover),box-shadow var(--hover)}
 .contact-form textarea{min-height:112px;resize:vertical}
-.contact-form select{padding-right:40px;appearance:none;line-height:1.5;background:var(--color-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b6b7bd' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
+.contact-form select{padding-right:40px;appearance:none;line-height:1.5;background:rgba(8,9,13,.4) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
 .contact-form option{color:#111}
-.contact-form ::placeholder{color:#a0a0a0;font-weight:400;opacity:1}
+.contact-form ::placeholder{color:#f1d3cf;font-weight:400;opacity:1}
 .contact-form [aria-invalid]{border-color:var(--color-error)}
 .contact-form :is(input,select,textarea):focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2);outline:0}
 .contact-form .field-error{max-width:520px;margin:-12px 0 0;color:var(--color-error);font-size:14px}
 .form-details summary{display:flex;align-items:center;width:fit-content;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--color-muted);text-underline-offset:5px}
 .form-details label{margin-top:var(--spacing-3)}
 .form-details label+label{margin-top:20px}
+.contact-form .submit-button{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg);box-shadow:none}
+.contact-form .submit-button:hover{background:#fff}
 .submit-button{display:flex;align-items:center;justify-content:center;align-self:flex-start;cursor:pointer}
 .submit-button:disabled{opacity:.55}
 @media(max-width:600px){.contact-form{padding:20px}}

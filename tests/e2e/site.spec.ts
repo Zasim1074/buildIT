@@ -266,7 +266,7 @@ test("compact navigation opens with an opaque panel and scrolls to a section", a
   await page.getByRole("button", { name: "Open navigation" }).click();
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(navigation).toBeVisible();
-  await expect(navigation).toHaveCSS("background-color", "rgb(8, 8, 8)");
+  await expect(navigation).toHaveCSS("background-color", "rgb(8, 9, 13)");
   await navigation.getByRole("link", { name: /Services/ }).click();
   await expect(page).toHaveURL(/\/#services$/);
   await expect(page.locator("#main #services")).toBeInViewport();

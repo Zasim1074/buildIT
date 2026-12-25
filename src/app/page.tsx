@@ -29,9 +29,10 @@ export default function Home() {
   return <>
     <section className="hero spotlight"><Container className="hero-inner">
       <div>
-        <h1><span className="hero-line">You <em>imagine</em> it.</span>{" "}<span className="hero-line">We build <b>IT.</b></span></h1>
+        <p className="hero-label">{hero.label}</p>
+        <h1><span className="hero-line">You imagine it.</span>{" "}<span className="hero-line accent">We build IT.</span></h1>
         <p className="hero-copy">{hero.description}</p>
-        <div className="hero-actions"><ButtonLink href="/work">{hero.secondaryCta}</ButtonLink><ButtonLink href="/#contact" variant="ghost">{hero.primaryCta}</ButtonLink></div>
+        <div className="hero-actions"><ButtonLink href="/#contact">{hero.primaryCta}</ButtonLink><ButtonLink href="/work" variant="ghost">{hero.secondaryCta}</ButtonLink></div>
       </div>
       <HeroWork front={project("hotel-sanwariya")} back={project("blue-ribbon-bakery")} phone={project("trackhire")} />
     </Container></section>

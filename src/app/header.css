@@ -1,4 +1,4 @@
-.site-header{position:fixed;z-index:50;isolation:isolate;width:100%;background:#111;border-bottom:1px solid var(--color-line);transition:transform .3s var(--ease-brand)}
+.site-header{position:fixed;z-index:50;isolation:isolate;width:100%;background:var(--color-bg);border-bottom:1px solid var(--color-line);transition:transform .3s var(--ease-brand)}
 .site-header.menu-open{background:var(--color-bg)}
 /* Hides on scroll down, returns on scroll up. */
 .site-header[data-hidden]:not(.menu-open){transform:translateY(-100%)}
@@ -7,13 +7,13 @@
 .brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:650;letter-spacing:.01em}
 .brand-image{flex:none;width:140px}
 .nav-scroll-progress{position:absolute;z-index:2;width:100%;height:1.5px;overflow:hidden;pointer-events:none}
-.nav-scroll-progress>span{display:block;height:100%;background:var(--color-text);transform-origin:left center;transform:scaleX(var(--scroll-progress,0))}
+.nav-scroll-progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--color-red),var(--color-blue));transform-origin:left center;transform:scaleX(var(--scroll-progress,0))}
 
 .desktop-nav{display:flex;align-items:center;gap:var(--spacing-6);font-size:14px}
-.desktop-nav>a:not(.nav-cta){display:inline-flex;align-items:center;min-height:44px;color:#c4c4c4;transition:color var(--hover)}
-.desktop-nav>a:not(.nav-cta):hover{color:#fff}
-.nav-cta{padding:12px 20px;border:1px solid rgba(255,255,255,.35);border-radius:var(--radius-pill)}
-.nav-cta:hover{background:var(--color-text);border-color:var(--color-text);color:var(--color-bg)}
+.desktop-nav>a:not(.nav-cta){display:inline-flex;align-items:center;min-height:44px;color:var(--color-text);transition:color var(--hover)}
+.desktop-nav>a:not(.nav-cta):hover{color:var(--color-red)}
+.nav-cta{padding:13px 20px;background:linear-gradient(120deg,var(--color-red-fill),var(--color-blue-fill));color:#fff;font-weight:600;border-radius:var(--radius-pill)}
+.nav-cta:hover{background:var(--color-red-fill)}
 
 /* Links in the middle, the call to action at the edge. */
 @media(min-width:901px){.desktop-nav{flex:1}.desktop-nav>a:first-child{margin-left:auto}.nav-cta{margin-left:auto}}

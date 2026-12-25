@@ -1,17 +1,28 @@
-/* The light fades out before the section ends, so no edge shows. */
-.spotlight::before,.spotlight::after{mask-image:linear-gradient(#000 78%,transparent)}
-.contact-block.spotlight::before{mask-image:linear-gradient(transparent,#000 24%,#000 78%,transparent)}
-.contact-block.spotlight::after{content:none}
-/* One soft light behind the subject, with two hairline orbits. Shared by every page opening. */
-.spotlight{position:relative;isolation:isolate;overflow:clip;--light-x:72%;--light-y:48%}
-.spotlight::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 46% 62% at var(--light-x) var(--light-y),#3d3d3d,#1c1c1c 48%,transparent)}
-.spotlight::after{content:"";position:absolute;z-index:-1;left:var(--light-x);top:var(--light-y);width:min(74vw,1080px);aspect-ratio:2.1;border:1px solid rgba(255,255,255,.16);border-radius:50%;transform:translate(-50%,-50%) rotate(-16deg);box-shadow:0 0 0 clamp(40px,6vw,90px) rgba(255,255,255,.018);pointer-events:none}
+/* Ribbons: a thin slice of a ring in brand red running into blue, with its glow in the same mask.
+   --turn aims the coloured part, --band is its thickness. */
+.spotlight::after,.hero-inner::before,.hero-inner::after,.scene::before,.scene::after{
+  --band:clamp(24px,3.8vw,58px);--halo:clamp(20px,3.4vw,54px);
+  content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from var(--turn,190deg),transparent 0 41%,var(--color-red) 57%,var(--color-red-bright) 61%,var(--color-blue) 65%,transparent 69%);
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2*var(--halo) - var(--band)),rgba(0,0,0,.17) calc(100% - var(--halo) - var(--band) - 1px),#000 calc(100% - var(--halo) - var(--band)),#000 calc(100% - var(--halo) - 1px),rgba(0,0,0,.17) calc(100% - var(--halo)),transparent)
+}
+@media(prefers-reduced-motion:no-preference){.spotlight::after,.hero-inner::before,.hero-inner::after{animation:ribbon-drift 11s var(--ease-brand) infinite alternate}}
+@keyframes ribbon-drift{to{translate:26px -20px}}
+
+/* The dark, ember-lit opening every page shares. */
+.spotlight{position:relative;isolation:isolate;overflow:clip;background:#0b080c}
+.spotlight::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 44% 48% at 80% 62%,rgba(240,68,50,.24),transparent),linear-gradient(180deg,rgba(255,255,255,.016),transparent 35%)}
+.spotlight::after{--turn:92deg;left:max(62%,780px);top:64px;width:820px;height:820px}
+/* Home: one ribbon comes down between the headline and the work, one passes over it, one runs out beneath. */
+.hero.spotlight::after{--turn:170deg;left:calc(50% - 170px);top:24px;width:980px;height:980px}
+.hero-inner{position:relative}
+.hero-inner::before{--turn:196deg;left:9%;bottom:-392px;width:1160px;height:560px;rotate:-9deg}
+.hero-inner::after{--turn:220deg;left:26.5%;top:-250px;width:520px;height:900px;rotate:9deg}
 
 .hero-inner{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center;min-height:min(100svh,980px);padding-block:120px 72px}
-.hero h1{font-size:clamp(46px,5.9vw,96px);line-height:.98}
+.hero-label{margin-bottom:var(--spacing-5);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(46px,6.5vw,104px);line-height:1}
 .hero-line{display:block;white-space:nowrap}
-.hero h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.06em;color:#bdbdbd}
-.hero h1 b{font-weight:inherit;color:var(--color-red)}
 .hero-copy{max-width:430px;margin:var(--spacing-5) 0 var(--spacing-6);color:var(--color-copy);font-size:18px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-3)}
 
@@ -21,10 +32,14 @@
 .hero-front{left:0;bottom:13%;width:82%;aspect-ratio:1.55}
 .hero-back{right:0;top:3%;width:70%;aspect-ratio:1.55;filter:brightness(.62)}
 .hero-hidden{position:absolute;left:6%;bottom:18%;width:70%;aspect-ratio:1.55;border-radius:16px;pointer-events:none}
-.hero-phone{right:1%;bottom:0;width:25%;aspect-ratio:.48;border:5px solid #262626;border-radius:clamp(20px,2.4vw,34px)}
+.hero-phone{right:1%;bottom:0;width:25%;aspect-ratio:.48;border:5px solid #1b1e29;border-radius:clamp(20px,2.4vw,34px)}
 
 @media(max-width:1024px){
-  .spotlight{--light-x:50%;--light-y:68%}
+  /* On small screens it stays in the corner, above the headline. */
+  .spotlight::after{--turn:5deg;left:auto;right:-46vw;top:-48vw;width:92vw;height:92vw}
+  .hero.spotlight::after{--turn:190deg;left:auto;right:-34%;top:auto;bottom:-8%;width:min(124vw,820px);height:min(124vw,820px)}
+  .hero-inner::before{content:none}
+  .hero-inner::after{--turn:5deg;left:auto;right:-46vw;top:-54vw;width:92vw;height:92vw;rotate:none}
   .hero-inner{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0;padding-block:128px 56px}
   .hero-work{width:min(100%,680px);margin-inline:auto}
   .hero-copy{font-size:17px}
