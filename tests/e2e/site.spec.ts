@@ -167,6 +167,8 @@ test("header hides on scroll down and returns on scroll up", async ({ page }) =>
   await page.mouse.move(200, 400);
   await page.evaluate(() => window.scrollTo({ top: 400, behavior: "instant" }));
   await expect.poll(top).toBe(0);
+  // The progress line stays when the header has gone.
+  await expect(page.locator(".nav-scroll-progress")).toBeInViewport();
   await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
   await expect.poll(top).toBeGreaterThan(60);
 });

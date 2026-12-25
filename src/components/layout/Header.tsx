@@ -12,6 +12,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -40,7 +41,7 @@ export function Header() {
         last = top;
       }
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      header.style.setProperty("--scroll-progress", String(max ? Math.min(1, top / max) : 0));
+      progressRef.current?.style.setProperty("--scroll-progress", String(max ? Math.min(1, top / max) : 0));
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -73,8 +74,10 @@ export function Header() {
   }, [open]);
 
   return (
+    <>
+    {/* Outside the header, so it stays when the header slides away. */}
+    <div ref={progressRef} className="nav-scroll-progress" aria-hidden="true"><span /></div>
     <header ref={headerRef} onFocus={() => headerRef.current?.removeAttribute("data-hidden")} className={`site-header${open ? " menu-open" : ""}`}>
-      <div className="nav-scroll-progress" aria-hidden="true"><span /></div>
       <Container className="header-inner">
       <Logo onClick={handleLogoClick} />
         <nav className="desktop-nav" aria-label="Primary navigation">
@@ -115,5 +118,6 @@ export function Header() {
         </nav>
       )}
     </header>
+    </>
   );
 }
