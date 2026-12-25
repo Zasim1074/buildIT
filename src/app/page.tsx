@@ -1,28 +1,32 @@
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { FounderProfiles } from "@/components/FounderProfiles";
-import { BuildStage } from "@/components/visuals/BuildStage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ContactBlock } from "@/components/sections/ContactBlock";
 import { Container } from "@/components/ui/Container";
+import { HeroWork } from "@/components/motion/HeroWork";
 import { ProcessSteps } from "@/components/motion/ProcessSteps";
 import { ProjectGallery } from "@/components/motion/ProjectGallery";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { ScrollText } from "@/components/motion/ScrollText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { about, faqs, hero, services, projects } from "@/data/data";
+import type { ProjectSlug } from "@/types";
 import { absoluteUrl } from "@/config/seo";
 import { pageSeo } from "@/config/seo-content";
 import { webPageSchema, websiteSchema } from "@/lib/structured-data";
 
+const project = (slug: ProjectSlug) => projects.find((item) => item.slug === slug)!;
+
 export default function Home() {
   return <>
-    <BuildStage />
-    <section className="hero"><Container className="hero-inner">
-      <h1><span className="hero-line"><span>{hero.heading}</span></span>{" "}<span className="hero-line hero-emphasis"><span>{hero.headingEmphasis}</span></span></h1>
-      <p className="hero-copy">{hero.description}</p>
-      <div className="hero-actions"><ButtonLink href="/#contact">{hero.primaryCta}</ButtonLink><ButtonLink href="/work" variant="ghost">{hero.secondaryCta}</ButtonLink></div>
-      <span className="hero-hint" aria-hidden="true">Scroll to build it</span>
+    <section className="hero spotlight"><Container className="hero-inner">
+      <div>
+        <h1><span className="hero-line">You <em>imagine</em> it.</span>{" "}<span className="hero-line">We build <b>IT.</b></span></h1>
+        <p className="hero-copy">{hero.description}</p>
+        <div className="hero-actions"><ButtonLink href="/work">{hero.secondaryCta}</ButtonLink><ButtonLink href="/#contact" variant="ghost">{hero.primaryCta}</ButtonLink></div>
+      </div>
+      <HeroWork front={project("hotel-sanwariya")} back={project("blue-ribbon-bakery")} phone={project("trackhire")} />
     </Container></section>
     <section className="section work-section" id="work" aria-labelledby="work-heading"><ProjectGallery projects={projects} /></section>
     <section className="section services-section" id="services" aria-labelledby="services-heading">

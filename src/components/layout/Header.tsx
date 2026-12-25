@@ -7,7 +7,6 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { navigation } from "@/data/data";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "./Logo";
-import { BrandSpinner } from "@/components/ui/BrandSpinner";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -40,24 +39,17 @@ export function Header() {
         header.toggleAttribute("data-hidden", top > last && top - last < window.innerHeight && top > 160 && !header.querySelector(":focus-visible"));
         last = top;
       }
-      header.toggleAttribute("data-scrolled", top > 80);
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       header.style.setProperty("--scroll-progress", String(max ? Math.min(1, top / max) : 0));
-      header.style.setProperty("--scroll-rotation", `${top * .55}deg`);
     };
-    const measure = () => {
-      const brand = header.querySelector(".brand");
-      if (brand) header.style.setProperty("--brand-gutter", `${Math.max(0, brand.getBoundingClientRect().left)}px`);
-      update();
-    };
-    measure();
+    update();
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", measure);
-    const observer = new ResizeObserver(measure);
+    window.addEventListener("resize", update);
+    const observer = new ResizeObserver(update);
     observer.observe(document.body);
     return () => {
       window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", update);
       observer.disconnect();
     };
   }, [pathname]);
@@ -84,7 +76,7 @@ export function Header() {
     <header ref={headerRef} onFocus={() => headerRef.current?.removeAttribute("data-hidden")} className={`site-header${open ? " menu-open" : ""}`}>
       <div className="nav-scroll-progress" aria-hidden="true"><span /></div>
       <Container className="header-inner">
-      <Logo onClick={handleLogoClick} leading={<span className="nav-brand-globe"><BrandSpinner size="nav" /></span>} />
+      <Logo onClick={handleLogoClick} />
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map((item) => <SectionLink key={item.href} href={sectionHref(item.href)}>{item.label}</SectionLink>)}
           <SectionLink className="nav-cta" href={sectionHref("#contact")}>Discuss your project</SectionLink>
@@ -110,7 +102,7 @@ export function Header() {
               href={sectionHref(item.href)}
               onClick={() => setOpen(false)}
             >
-              <span>0{index + 1}</span>{item.label}
+              {item.label}
             </SectionLink>
           ))}
         </nav>

@@ -1,6 +1,6 @@
 import styles from "./BrandSpinner.module.css";
 
-export function BrandSpinner({ size = "page" }: { size?: "page" | "inline" | "nav" }) {
+export function BrandSpinner({ size = "page" }: { size?: "page" | "inline" }) {
   return (
     <span className={`${styles.spinner} ${styles[size]}`} aria-hidden="true">
       <span className={styles.globe}>

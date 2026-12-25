@@ -68,17 +68,3 @@
 @media (prefers-reduced-motion: reduce) {
   .globe, .arc { animation: none; }
 }
-
-/* Navbar globe shares the loader's shape without its autonomous animation. */
-.nav { --spinner-size: var(--nav-orbit-size, 2.75rem); }
-.nav .arc { animation: none; }
-.nav .globe {
-  animation: none;
-  transform: rotate3d(.8, 1, .35, var(--scroll-rotation, 0deg));
-}
-@media (max-width: 700px) {
-  .nav { --ring-size: 88%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .nav .globe { transform: none; }
-}

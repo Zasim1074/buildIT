@@ -18,9 +18,8 @@ type CardProps = {
 };
 
 function Card({ project, index, at, pinned, active, near, onFocus }: CardProps) {
-  // The next screen wipes up over the last one, while its picture settles into place.
+  // The next screen wipes up over the last one.
   const clipPath = useTransform(at, (value) => `inset(${(1 - clamp(1 + value - index)) * 100}% 0% 0% 0% round 18px)`);
-  const scale = useTransform(at, (value) => 1.18 - 0.18 * clamp(1 + value - index) + 0.05 * clamp(value - index));
   const opacity = useTransform(at, (value) => clamp(1 - Math.abs(value - index) * 2.4));
   const y = useTransform(at, (value) => (index - value) * 48);
 
@@ -28,7 +27,7 @@ function Card({ project, index, at, pinned, active, near, onFocus }: CardProps) 
     <li className="gallery-card" data-active={active || undefined}>
       <Link href={`/work/${project.slug}`} onFocus={onFocus}>
         <motion.div className="gallery-media" style={pinned ? { clipPath } : undefined}>
-          <motion.div className="gallery-picture" style={pinned ? { scale } : undefined}><ProjectVisual project={project} priority={near} /></motion.div>
+          <div className="gallery-picture"><ProjectVisual project={project} priority={near} /></div>
         </motion.div>
         <motion.div className="gallery-copy" style={pinned ? { opacity, y } : undefined}>
           <span>{project.type} · {project.status}</span>

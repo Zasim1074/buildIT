@@ -31,9 +31,6 @@ export const navigation = [
 ];
 
 export const hero = {
-  eyebrow: "Build IT · Delhi, India",
-  heading: "You imagine it.",
-  headingEmphasis: "We build IT.",
   description: "Websites, SaaS products and custom software that help your business reach more customers, work smarter and grow.",
   primaryCta: "Discuss your project", secondaryCta: "View our work",
 };

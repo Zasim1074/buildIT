@@ -20,7 +20,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Services"
         title="What we build, and what you get."
         copy="Come to us for one clear job or the whole path from first idea to launch. Each service lists what is included and how the work runs."
         breadcrumbs={breadcrumbs}

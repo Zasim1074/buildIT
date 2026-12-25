@@ -20,7 +20,6 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
-        eyebrow="Selected work"
         title="Look at what we have built."
         copy="One client website, two products of our own and a concept study. Each is labelled for what it is, and each case study shows the real screens."
         breadcrumbs={breadcrumbs}

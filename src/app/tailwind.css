@@ -2,7 +2,6 @@
 @import "tailwindcss";
 @import "./globals.css" layer(components);
 @import "./header.css" layer(components);
-@import "./stage.css" layer(components);
 @import "./hero.css" layer(components);
 @import "./gallery.css" layer(components);
 @import "./contact.css" layer(components);
@@ -12,25 +11,20 @@
 
 /* The only place design values are defined. */
 @theme static {
-  --color-bg: #08090d;
-  --color-band: #10121a;
-  --color-surface: #11141c;
-  --color-card: #141720;
-  --color-card-hover: #191c27;
-  --color-field: #0c0f16;
-  --color-field-line: #5d6272;
-  --color-text: #f2f0ea;
-  --color-copy: #c3c4c9;
-  --color-muted: #b6b7bd;
-  --color-line: rgba(242, 240, 234, .16);
-  --color-card-line: rgba(242, 240, 234, .14);
-  --color-card-line-hover: rgba(240, 68, 50, .55);
+  --color-bg: #080808;
+  --color-band: #111111;
+  --color-surface: #141414;
+  --color-card: #161616;
+  --color-card-hover: #1d1d1d;
+  --color-field: #0d0d0d;
+  --color-field-line: #666666;
+  --color-text: #f7f7f7;
+  --color-copy: #c4c4c4;
+  --color-muted: #a8a8a8;
+  --color-line: rgba(255, 255, 255, .14);
+  --color-card-line: rgba(255, 255, 255, .1);
+  --color-card-line-hover: rgba(255, 255, 255, .3);
   --color-red: #f04432;
-  --color-red-bright: #ff5a46;
-  --color-red-soft: #ff7869;
-  --color-red-action: #d93327; /* white text on --color-red is only 3.8:1 */
-  --color-red-action-hover: #c22c21;
-  --color-blue: #5575ff;
   --color-error: #ffaaa0;
 
   --spacing-1: 4px;

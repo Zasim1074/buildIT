@@ -41,41 +41,25 @@ test("home page exposes its primary content and navigation", async ({ page }) =>
   expect(consoleErrors).toEqual([]);
 });
 
-test("with reduced motion the mark is already built and nothing is pinned", async ({ page }) => {
+test("the opening shows real work, and rests under reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  const stage = page.locator(".build-stage");
-  await expect(stage).toHaveAttribute("aria-hidden", "true");
-  await expect(stage).toHaveCSS("position", "absolute");
-  await expect(stage).toHaveCSS("background-image", /build-mark\.webp/);
-  await expect(page.locator(".hero-emphasis")).toHaveCSS("color", /^(rgb\(240, 68, 50\)|oklab\(0\.6[34])/);
-  const extra = await page.locator(".hero").evaluate((element) => element.clientHeight - window.innerHeight);
-  expect(extra).toBeLessThanOrEqual(1);
-});
-
-test("scrolling builds the mark and tracks progress in the header", async ({ page }) => {
+  await expect(page.locator(".hero-screen")).toHaveCount(3);
+  for (const screen of await page.locator(".hero-screen").all()) await expect(screen).toHaveCSS("transform", "none");
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const built = () => page.locator(".hero").evaluate((element) => Number(getComputedStyle(element).getPropertyValue("--built")));
-  const core = page.locator(".site-header .nav-brand-globe span > span");
-  const progress = page.locator(".nav-scroll-progress > span");
-  await expect.poll(built).toBe(0);
-  await expect(progress).toHaveCSS("transform", "matrix(0, 0, 0, 1, 0, 0)");
-  const initialAngle = await core.evaluate((element) => getComputedStyle(element).transform);
-  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
-  await expect.poll(built).toBe(1);
-  await expect(core).not.toHaveCSS("transform", initialAngle);
-  await expect(progress).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+  await page.reload();
+  // No 3D or particle layer anywhere.
+  await expect(page.locator("canvas")).toHaveCount(0);
+  await page.locator(".hero-work").evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY + 200, behavior: "instant" }));
+  await expect(page.locator(".hero-phone")).not.toHaveCSS("transform", "none");
 });
 
-test("the page works without WebGL", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (error) => errors.push(error.message));
-  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+test("header line tracks reading progress", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#services").scrollIntoViewIfNeeded();
-  await expect(page.getByRole("heading", { name: "Services we provide." })).toBeVisible();
-  expect(errors).toEqual([]);
+  const progress = page.locator(".nav-scroll-progress > span");
+  await expect(progress).toHaveCSS("transform", "matrix(0, 0, 0, 1, 0, 0)");
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await expect(progress).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
 });
 
 test("header hides on scroll down and returns on scroll up", async ({ page }) => {
@@ -214,7 +198,7 @@ test("compact navigation opens with an opaque panel and scrolls to a section", a
   await page.getByRole("button", { name: "Open navigation" }).click();
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(navigation).toBeVisible();
-  await expect(navigation).toHaveCSS("background-color", "rgb(8, 9, 13)");
+  await expect(navigation).toHaveCSS("background-color", "rgb(8, 8, 8)");
   await navigation.getByRole("link", { name: /Services/ }).click();
   await expect(page).toHaveURL(/\/#services$/);
   await expect(page.locator("#main #services")).toBeInViewport();

@@ -10,7 +10,7 @@
 
 ## Color system
 
-The dark canvas is a neutral stage. Within visible brand color, use the palette in a **6:3:1 ratio**, led by red:
+The dark canvas is a neutral stage: black, graphite and one soft grey light. On the website, primary buttons are white and red is kept for “IT” and the logo. In other brand material, within visible brand color, use the palette in a **6:3:1 ratio**, led by red:
 
 | Role | Color | Hex | Ratio | Use |
 |---|---|---:|---:|---|
@@ -22,7 +22,7 @@ The dark canvas is a neutral stage. Within visible brand color, use the palette 
 
 ## Logo
 
-The mark is a geometric warm-white B with a red and blue depth layer on its right edge. Use the full horizontal logo (`public/build-it-wordmark.png`, transparent) in navigation and the symbol alone for favicons or compact placements. Keep clear space equal to one symbol width and do not add further gradients, shadows, rotation or alternate colors to the mark. The one exception is the 3D block version behind the homepage and contact page, which is an illustration and never replaces the logo.
+The mark is a geometric warm-white B with a red and blue depth layer on its right edge. Use the full horizontal logo (`public/build-it-wordmark.png`, transparent) in navigation and the symbol alone for favicons or compact placements. Keep clear space equal to one symbol width and do not add further gradients, shadows, rotation or alternate colors to the mark.
 
 ## Typography and voice
 

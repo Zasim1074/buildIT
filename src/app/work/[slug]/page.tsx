@@ -7,7 +7,6 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
-import { BuildStage } from "@/components/visuals/BuildStage";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ProjectTour } from "@/components/motion/ProjectTour";
 import { absoluteUrl } from "@/config/seo";
@@ -49,8 +48,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <section className="detail-hero project-detail-hero">
-        <BuildStage scene="ring" />
+      <section className="detail-hero project-detail-hero spotlight">
         <Container>
           <Breadcrumbs items={breadcrumbs} />
           <h1>{project.title}</h1>
