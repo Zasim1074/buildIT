@@ -127,16 +127,19 @@ test("contact text and form come in from both sides and go back", async ({ page 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.locator("html[data-hydrated]").waitFor();
-  const [text, form] = [page.locator(".contact-intro"), page.locator(".contact-form")];
+  const steps = page.locator(".contact-intro li");
+  const [first, last, form] = [steps.first(), steps.last(), page.locator(".contact-form")];
   const contact = await page.locator("#contact").evaluate((section) => section.getBoundingClientRect().top + window.scrollY);
-  const left = async (part: typeof text) => (await part.boundingBox())!.x;
+  const left = async (part: typeof form) => (await part.boundingBox())!.x;
 
   await scrollTo(page, contact);
-  await expect(text).toHaveCSS("transform", "none");
-  const [textAt, formAt] = [await left(text), await left(form)];
+  await expect(last).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+  const [firstAt, lastAt, formAt] = [await left(first), await left(last), await left(form)];
   await scrollTo(page, contact - page.viewportSize()!.height / 2);
-  await expect.poll(() => left(text)).toBeLessThan(textAt - 50);
   await expect.poll(() => left(form)).toBeGreaterThan(formAt + 50);
+  // One after another: the last step still has further to go than the first.
+  await expect.poll(() => left(last)).toBeLessThan(lastAt - 50);
+  expect(lastAt - await left(last)).toBeGreaterThan(firstAt - await left(first));
 });
 
 test("nothing travels under reduced motion", async ({ page }) => {
