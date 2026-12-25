@@ -219,6 +219,19 @@ test.describe("without JavaScript", () => {
   });
 });
 
+test("View all work opens the work page whichever project is showing", async ({ page }) => {
+  for (const share of [0, 1 / 3, 2 / 3, 1]) {
+    await page.goto("/");
+    await page.locator("html[data-hydrated]").waitFor();
+    await page.locator(".gallery").evaluate((gallery: HTMLElement, part) => {
+      const top = gallery.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: top + Math.max(0, gallery.offsetHeight - window.innerHeight) * part, behavior: "instant" });
+    }, share);
+    await page.locator(".gallery-head").getByRole("link", { name: "View all work" }).click();
+    await expect(page).toHaveURL(/\/work$/);
+  }
+});
+
 test("project links stay keyboard accessible in the scrolling showcase", async ({ page }) => {
   await page.goto("/#work");
   const section = page.getByRole("region", { name: "Proof of our work." });

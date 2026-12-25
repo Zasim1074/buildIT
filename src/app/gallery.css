@@ -78,7 +78,8 @@
   .gallery-stage{background:radial-gradient(ellipse 46% 54% at 70% 58%,color-mix(in srgb,var(--color-primary) 20%,transparent),transparent);position:sticky;top:0;display:block;height:100svh;padding:0;overflow:clip}
   .gallery-head{position:absolute;z-index:2;left:var(--gutter);top:calc(84px + 5svh);display:block;width:calc((100cqw - 2*var(--gutter))*.32);padding:0}
   .gallery-head .section-link{margin-top:var(--spacing-3)}
-  .gallery-track{position:absolute;inset:calc(84px + 3svh) var(--gutter) 96px;display:block;margin:0;padding:0;overflow:visible}
+  /* isolation keeps the open card, whose link fills the stage, under the heading's own link. */
+  .gallery-track{position:absolute;isolation:isolate;inset:calc(84px + 3svh) var(--gutter) 96px;display:block;margin:0;padding:0;overflow:visible}
   .gallery-card{position:absolute;inset:0;width:auto;pointer-events:none;container:none;animation:none}
   .gallery-card[data-active]>a{pointer-events:auto}
   .gallery-card:nth-child(n)>a{position:absolute;inset:0;display:block;height:auto;padding:0;border:0;background:none;scale:none}
