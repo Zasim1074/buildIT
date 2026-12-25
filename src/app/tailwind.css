@@ -40,9 +40,15 @@
   --color-card-line: rgba(255, 255, 255, .1);
   --color-picture-line: rgba(255, 255, 255, .14);
 
-  /* Form fields */
-  --color-field: #0c0e14;
-  --color-field-line: #6d7180;
+  /* The contact form: red glass from deep to bright, lit violet from the top right, with darker fields */
+  --color-form-deep: #b83530;
+  --color-form: #cd392f;
+  --color-form-bright: #ec4839;
+  --color-form-light: #c364c2;
+  --color-form-line: rgba(255, 255, 255, .3);
+  --color-field: rgba(7, 8, 11, .42);
+  --color-field-line: rgba(255, 255, 255, .42);
+  --color-placeholder: rgba(255, 255, 255, .76);
 
   /* Messages */
   --color-success: #7bdfa4;
