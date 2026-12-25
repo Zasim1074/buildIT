@@ -1,0 +1,52 @@
+.hero{position:relative;z-index:6;padding-top:88px;overflow:hidden;background:radial-gradient(ellipse at 78% 58%,rgba(240,68,50,.12),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.015),transparent 35%),#0b080c}
+.hero-inner{position:relative;isolation:isolate;padding-block:45px 70px}
+.hero-label{display:flex;margin-top:48px}
+.hero-copy{position:relative;z-index:2;width:min(910px,74%);padding-top:24px}
+.hero-copy h1{max-width:920px;text-shadow:0 12px 60px rgba(0,0,0,.42)}
+.hero-copy h1 span{display:block;white-space:nowrap}
+.hero-copy .hero-heading-emphasis{margin-bottom:calc(var(--spacing-6) - .14em);color:var(--color-red)}
+.hero-copy>p{max-width:590px;margin:34px 0 30px;color:#c5c2bd}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-3)}
+
+/* The ribbons */
+.hero-art{position:absolute;inset:0 -12vw 0 36%;z-index:0;isolation:isolate;pointer-events:none}
+.hero-magnet-content{height:100%}
+.abstract-visual{--ribbon-blue:#315cff;position:absolute;inset:100px 0 0}
+.arc{position:absolute;border:clamp(22px,3.8vw,58px) solid transparent;border-radius:50%;filter:drop-shadow(0 0 28px rgba(240,68,50,.25))}
+.arc::before{content:"";position:absolute;inset:calc(clamp(22px,3.8vw,58px)*-1);border-radius:inherit;background:conic-gradient(from 190deg,transparent 0 41%,#231415 48%,var(--color-red) 56%,var(--color-red-bright) 61%,var(--ribbon-blue) 65%,transparent 69%);mask:radial-gradient(farthest-side,transparent calc(100% - clamp(22px,3.8vw,58px)),#000 0)}
+.arc-one{top:20px;left:calc(25% - 45px);width:740px;height:740px}
+.arc-two{top:370px;left:calc(2% - 65px);width:1050px;height:500px;transform:rotate(-18deg)}
+.arc-two::before{background:conic-gradient(from 210deg,transparent 0 41%,#18111a 47%,var(--color-red) 54%,var(--color-red-bright) 59%,var(--ribbon-blue) 64%,transparent 69%)}
+.arc-three{top:-220px;left:calc(-4% - 25px);width:510px;height:850px;transform:rotate(22deg);opacity:.7}
+.visual-glow{position:absolute;right:4%;bottom:3%;width:620px;height:360px;background:radial-gradient(ellipse,rgba(240,68,50,.2),transparent 65%);filter:blur(20px)}
+
+@media(max-width:700px){
+  .hero-inner{padding-block:35px 48px}
+  .hero-copy{width:100%;padding-top:18px}
+  .hero-copy>p{margin:26px 0}
+  .hero-art{inset:30px -42% auto 20%;width:130%;height:440px;overflow:hidden;opacity:.7}
+  .abstract-visual{inset:60px 0 0;width:800px;height:540px;transform:scale(.55);transform-origin:top left}
+  .arc-one{left:-45px}
+  .arc-two{top:260px;left:calc(-20% - 65px)}
+  .arc-three{left:calc(-15% - 25px)}
+}
+@media(max-width:680px){
+  .hero-inner{padding-block:28px 56px}
+  .hero-label{margin-top:24px}
+  .hero-copy>p{max-width:34rem}
+}
+@media(max-width:600px){.arc-three{display:none}}
+
+/* The lines rise from behind a mask, then the copy and buttons follow. Done in 0.9s. */
+.hero-line{overflow:clip;padding-bottom:.14em;margin-bottom:-.14em}
+@media(prefers-reduced-motion:no-preference){
+  .hero-line>span{animation:hero-rise var(--hero) var(--ease-brand) backwards}
+  .hero-heading-emphasis>span{animation-delay:.06s}
+  .hero-copy>p,.hero-actions{animation:hero-follow var(--reveal) var(--ease-brand) .2s backwards}
+  .hero-actions{animation-delay:.3s}
+  .hero-magnet-content{animation:hero-drift 20s ease-in-out infinite alternate}
+}
+@media(prefers-reduced-motion:reduce){.hero-magnet-content{transform:none!important}}
+@keyframes hero-rise{from{transform:translateY(100%)}}
+@keyframes hero-follow{from{opacity:0;transform:translateY(20px)}}
+@keyframes hero-drift{to{translate:10px -8px;rotate:5deg}}

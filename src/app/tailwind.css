@@ -1,9 +1,65 @@
-@layer theme, base, legacy, components, utilities;
+@layer theme, base, components, utilities;
 @import "tailwindcss";
-@import "./globals.css" layer(legacy);
-@import "./navigation.css" layer(legacy);
-@import "./seo.css" layer(legacy);
-@import "./revamp.css" layer(legacy);
-@import "./studio.css" layer(legacy);
-@import "./tech.css" layer(legacy);
+@import "./globals.css" layer(components);
+@import "./header.css" layer(components);
+@import "./hero.css" layer(components);
+@import "./gallery.css" layer(components);
+@import "./contact.css" layer(components);
+@import "./preview.css" layer(components);
 @source not inline("container");
+
+/* The only place design values are defined. */
+@theme static {
+  --color-bg: #08090d;
+  --color-band: #10121a;
+  --color-surface: #11141c;
+  --color-card: #141720;
+  --color-card-hover: #191c27;
+  --color-field: #0c0f16;
+  --color-field-line: #5d6272;
+  --color-text: #f2f0ea;
+  --color-copy: #c3c4c9;
+  --color-muted: #b6b7bd;
+  --color-line: rgba(242, 240, 234, .16);
+  --color-card-line: rgba(242, 240, 234, .14);
+  --color-card-line-hover: rgba(240, 68, 50, .55);
+  --color-red: #f04432;
+  --color-red-bright: #ff5a46;
+  --color-red-soft: #ff7869;
+  --color-red-action: #d93327; /* white text on --color-red is only 3.8:1 */
+  --color-red-action-hover: #c22c21;
+  --color-blue: #5575ff;
+  --color-error: #ffaaa0;
+
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 24px;
+  --spacing-6: 32px;
+  --spacing-7: 48px;
+  --spacing-8: 64px;
+  --spacing-9: 96px;
+  --spacing-10: 128px;
+  --spacing-section: 128px;
+
+  --text-h1: clamp(40px, 5.8vw, 84px);
+  --text-h2: clamp(34px, 4.4vw, 64px);
+  --text-h3: clamp(22px, 2vw, 28px);
+  --text-body: 16px;
+  --text-small: 13px;
+
+  --radius-field: 10px;
+  --radius-card: 18px;
+  --radius-pill: 99px;
+
+  /* Motion. Values mirror src/components/motion/tokens.ts. */
+  --ease-brand: cubic-bezier(.22, 1, .36, 1);
+  --hover: .2s;
+  --reveal: .6s;
+  --hero: .9s;
+}
+@layer theme {
+  @media (max-width: 1024px) { :root { --spacing-section: 96px; } }
+  @media (max-width: 680px) { :root { --spacing-section: 72px; } }
+}

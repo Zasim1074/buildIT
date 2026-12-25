@@ -35,16 +35,16 @@
   background: conic-gradient(
     from 56deg,
     transparent 0deg,
-    var(--blue) 8deg,
-    var(--red-bright) 28deg,
-    var(--red) 105deg 215deg,
-    var(--red-bright) 260deg,
-    var(--blue) 280deg,
+    var(--color-blue) 8deg,
+    var(--color-red-bright) 28deg,
+    var(--color-red) 105deg 215deg,
+    var(--color-red-bright) 260deg,
+    var(--color-blue) 280deg,
     transparent 292deg 360deg
   );
   mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke)), #000 0);
   transform: rotateZ(var(--angle)) rotateX(58deg);
-  animation: join-globe var(--assembly-time) var(--ease) both;
+  animation: join-globe var(--assembly-time) var(--ease-brand) both;
   backface-visibility: visible;
 }
 .first { --angle: 0deg; }

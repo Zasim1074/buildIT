@@ -1,0 +1,31 @@
+.site-header{position:fixed;z-index:50;isolation:isolate;width:100%;background:rgba(8,9,13,.97);border-bottom:1px solid var(--color-line);backdrop-filter:blur(16px);transition:transform .3s var(--ease-brand)}
+/* A filter would trap the fixed mobile menu inside the header. */
+.site-header.menu-open{backdrop-filter:none}
+/* Hides on scroll down, returns on scroll up. */
+.site-header[data-hidden]:not(.menu-open){transform:translateY(-100%)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:84px}
+
+.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:650;letter-spacing:.01em}
+.brand-image{flex:none;width:140px}
+/* The globe sits in the page margin, so its size follows the space left of the logo. */
+.site-header .brand{position:relative;--nav-gap:clamp(2px,calc(var(--brand-gutter,var(--brand-gutter-fallback,48px)) - 20px),16px);--nav-orbit-size:clamp(10px,calc(var(--brand-gutter,var(--brand-gutter-fallback,48px)) - var(--nav-gap) - 2px),44px)}
+.nav-brand-globe{position:absolute;right:calc(100% + var(--nav-gap));top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;pointer-events:none}
+.nav-scroll-progress{position:absolute;z-index:2;width:100%;height:1.5px;overflow:hidden;pointer-events:none}
+.nav-scroll-progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--color-red),var(--color-red-bright),var(--color-blue));transform-origin:left center;transform:scaleX(var(--scroll-progress,0))}
+
+.desktop-nav{display:flex;align-items:center;gap:var(--spacing-6);font-size:14px}
+.desktop-nav>a:not(.nav-cta){display:inline-flex;align-items:center;min-height:44px;transition:color var(--hover)}
+.desktop-nav>a:not(.nav-cta):hover{color:var(--color-red)}
+.nav-cta{padding:14px 20px;border-radius:var(--radius-pill)}
+
+.menu-button{display:none}
+@media(max-width:900px){
+  .site-header .brand{--brand-gutter-fallback:18px}
+  .desktop-nav{display:none}
+  .menu-button{display:grid;place-items:center;width:44px;height:44px}
+  .mobile-nav{position:fixed;inset:88px 0 0;z-index:60;display:flex;flex-direction:column;min-height:calc(100dvh - 88px);padding:20px;overflow-y:auto;overscroll-behavior:contain;background:var(--color-bg);box-shadow:inset 0 1px var(--color-line)}
+  .mobile-nav a{position:relative;z-index:1;display:flex;align-items:center;gap:20px;min-height:56px;padding-block:16px;border-bottom:1px solid var(--color-line);font-size:clamp(23px,5vw,30px)}
+  .mobile-nav span{font-size:10px;color:var(--color-muted)}
+}
+@media(min-width:901px){.mobile-nav{display:none}}
+@media(max-width:600px){.mobile-nav{inset:72px 0 0;min-height:calc(100dvh - 72px)}}

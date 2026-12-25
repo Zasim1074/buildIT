@@ -9,28 +9,25 @@ const founderPortraits = {
   dhruv: dhruvPortrait,
 };
 
-export function FounderProfiles({ large = false }: { large?: boolean }) {
-  const Heading = large ? "h2" : "h3";
-
+export function FounderProfiles() {
   return (
-    <div className={`founder-grid ${large ? "founder-grid-large" : ""}`}>
-      {founders.map((founder, index) => (
+    <div className="founder-grid">
+      {founders.map((founder) => (
         <article key={founder.id}>
-          <div className={`portrait portrait-photo portrait-${index}`}>
+          <div className="portrait">
             <Image
               src={founderPortraits[founder.id]}
               alt={founder.name}
               fill
-              sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 28vw"
+              sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 260px"
               className="portrait-image"
             />
           </div>
-          <Heading>{founder.name}</Heading>
+          <h3>{founder.name}</h3>
           <b>{founder.role}</b>
           <p>{founder.description}</p>
           <div className="founder-profile-links">
             <a
-              className="founder-profile-email"
               href={`mailto:${founder.email}`}
               aria-label={`Email ${founder.name}`}
             >
@@ -38,7 +35,6 @@ export function FounderProfiles({ large = false }: { large?: boolean }) {
               <span>{founder.email}</span>
             </a>
             <a
-              className="founder-profile-linkedin"
               href={founder.linkedin}
               target="_blank"
               rel="noopener noreferrer"

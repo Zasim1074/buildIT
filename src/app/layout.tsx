@@ -7,8 +7,6 @@ import { pageSeo } from "@/config/seo-content";
 import { createRootMetadata } from "@/lib/seo";
 import { globalSchema } from "@/lib/structured-data";
 import "./tailwind.css";
-import "./gallery.css";
-import "./polish.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 export const metadata: Metadata = createRootMetadata(pageSeo.home);

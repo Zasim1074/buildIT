@@ -69,7 +69,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
         <div className="gallery-head">
           <div>
             <span className="eyebrow">Our projects</span>
-            <h2 id="work-heading"><span>Proof</span> of our work.</h2>
+            <h2 id="work-heading"><span className="accent">Proof</span> of our work.</h2>
           </div>
           <Link className="section-link" href="/work">View all work <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
