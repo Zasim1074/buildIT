@@ -33,7 +33,7 @@ main p,main li{font-size:var(--text-body);line-height:1.65}
 main{position:relative}
 .flights{position:absolute;inset:0;z-index:5;overflow:clip;pointer-events:none}
 .flight{position:absolute;left:0;top:0;visibility:hidden;contain:strict;will-change:transform;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-[data-away]{opacity:0!important}
+[data-away]{opacity:0!important;pointer-events:none}
 
 /* ---------- Buttons ---------- */
 .button,.submit-button{min-height:48px;padding:0 var(--spacing-5);border-radius:var(--radius-pill);font-size:15px;font-weight:650;gap:var(--spacing-3)}

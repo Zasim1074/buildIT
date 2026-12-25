@@ -155,5 +155,5 @@ export function Flights() {
     };
   }, []);
 
-  return <div ref={layerRef} className="flights" aria-hidden="true" />;
+  return <div ref={layerRef} className="flights" aria-hidden="true" inert />;
 }

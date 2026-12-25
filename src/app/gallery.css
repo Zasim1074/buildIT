@@ -38,7 +38,8 @@
   /* On short screens the picture gets narrower, not cropped. The phone hangs off its side, to the edge of the page column. */
   .gallery-picture{position:absolute;right:4.5%;top:54%;translate:0 -50%;width:min(56%,calc((100svh - 250px)*1.6))}
   .gallery-phone{right:-8%}
-  .gallery-copy{position:absolute;left:0;bottom:0;width:32%;padding:0}
+  /* Starts a set distance below the heading (two lines and a link), so every project's title sits at the same height. */
+  .gallery-copy{position:absolute;left:0;top:calc(2svh + 2.12*var(--text-h2) + 60px + clamp(20px,(100svh - 600px)*.36,100px));width:32%;padding:0}
   .gallery-copy h3{font-size:clamp(26px,2.6vw,40px);line-height:1.1}
   /* Before hydration only the first project shows. */
   .gallery[data-pinned=false] .gallery-card:not(:first-child){visibility:hidden}
