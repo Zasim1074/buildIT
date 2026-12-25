@@ -100,6 +100,8 @@ main{position:relative}
 @media(max-width:700px){.values-list li{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Home: FAQ ---------- */
+/* The questions are the lit section: a lighter base with the red and the blue shining in from two corners. */
+.faq-section{background:radial-gradient(ellipse 62% 84% at 0 100%,color-mix(in srgb,var(--color-primary) 34%,transparent),transparent),radial-gradient(ellipse 62% 90% at 100% 0,color-mix(in srgb,var(--color-secondary) 46%,transparent),transparent),var(--color-bg-lit)}
 .faq-layout{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:var(--spacing-6) 10%;align-items:start}
 .faq-intro p{max-width:36ch;margin-block:var(--spacing-4) var(--spacing-5);color:var(--color-copy)}
 .faq-list details{border-top:1px solid var(--color-line)}
