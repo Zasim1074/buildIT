@@ -29,10 +29,11 @@
 .hero-work{position:relative;aspect-ratio:1.12}
 .hero-screen{position:absolute;overflow:hidden;background:var(--color-surface);border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
 .hero-screen img{object-fit:cover;object-position:left top}
-.hero-front{left:0;bottom:13%;width:82%;aspect-ratio:1.55}
-.hero-back{right:0;top:3%;width:70%;aspect-ratio:1.55;filter:brightness(.62)}
-.hero-hidden{position:absolute;left:6%;bottom:18%;width:70%;aspect-ratio:1.55;border-radius:16px;pointer-events:none}
-.hero-phone{right:1%;bottom:0;width:25%;aspect-ratio:.48;border:5px solid #1b1e29;border-radius:clamp(20px,2.4vw,34px)}
+/* Every screenshot is 1.6:1, and so is every frame that holds one: nothing is cropped. */
+.hero-front{left:0;bottom:13%;width:82%;aspect-ratio:1.6}
+.hero-back{right:0;top:3%;width:70%;aspect-ratio:1.6;filter:brightness(.62)}
+.hero-hidden{position:absolute;left:6%;bottom:18%;width:70%;aspect-ratio:1.6;border-radius:16px;pointer-events:none}
+.hero-phone{right:1%;bottom:0;width:25%;aspect-ratio:.5;border:5px solid #1b1e29;border-radius:clamp(14px,1.5vw,22px)}
 
 @media(max-width:1024px){
   /* On small screens it stays in the corner, above the headline. */

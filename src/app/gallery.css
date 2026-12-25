@@ -9,14 +9,12 @@
 .gallery-card>a{display:flex;flex-direction:column;height:100%}
 .gallery-card>a:focus-visible{outline-offset:-3px;border-radius:var(--radius-card)}
 .gallery-picture{position:relative}
-.gallery-media{position:relative;aspect-ratio:1.55;overflow:hidden;background:var(--color-surface);border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.6);transform-origin:50% 0}
+.gallery-media{position:relative;aspect-ratio:1.6;overflow:hidden;background:var(--color-surface);border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.6);transform-origin:50% 0}
 .gallery-media .project-visual{position:absolute;inset:0;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none}
 .gallery-phone{position:absolute;right:-1.5%;bottom:-6%;width:17%}
 /* The phone leaves with its screen. */
 .gallery-media[data-away]+.gallery-phone:not(:has([data-away])){opacity:0!important;transition:opacity .25s}
-.gallery-phone .hero-phone{position:relative;inset:auto;width:100%}
-.gallery-media img{object-position:left top;transition:scale .6s var(--ease-brand)}
-.gallery-card>a:hover img{scale:1.03}
+.gallery-phone .hero-phone{position:relative;inset:auto;width:100%;border-width:clamp(3px,.35vw,5px);border-radius:clamp(11px,1.2vw,17px)}
 .gallery-copy{padding-top:var(--spacing-4)}
 .gallery-copy>span{font-size:14px;color:var(--color-muted)}
 .gallery-copy h3{margin:var(--spacing-2) 0}
@@ -37,9 +35,10 @@
   .gallery-card{position:absolute;inset:0;width:auto;pointer-events:none}
   .gallery-card[data-active]>a{pointer-events:auto}
   .gallery-card>a{position:absolute;inset:0;display:block;height:auto}
-  .gallery-picture{position:absolute;right:0;top:54%;translate:0 -50%;width:64%}
-  .gallery-media{max-height:calc(100svh - 230px);width:100%}
-  .gallery-copy{position:absolute;left:0;bottom:0;width:30%;padding:0}
+  /* On short screens the picture gets narrower, not cropped. The phone hangs off its side, to the edge of the page column. */
+  .gallery-picture{position:absolute;right:4.5%;top:54%;translate:0 -50%;width:min(56%,calc((100svh - 250px)*1.6))}
+  .gallery-phone{right:-8%}
+  .gallery-copy{position:absolute;left:0;bottom:0;width:32%;padding:0}
   .gallery-copy h3{font-size:clamp(26px,2.6vw,40px);line-height:1.1}
   /* Before hydration only the first project shows. */
   .gallery[data-pinned=false] .gallery-card:not(:first-child){visibility:hidden}

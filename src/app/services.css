@@ -27,6 +27,5 @@
 .work-card p{max-width:560px;color:var(--color-copy)}
 .project-visual{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-card);background:var(--color-surface)}
 .work-grid>:is(:first-child,:last-child:nth-child(even)) .project-visual{aspect-ratio:16/9}
-.project-screenshot{object-fit:cover;object-position:top center;transition:scale .6s var(--ease-brand)}
-.work-card:hover .project-screenshot{scale:1.02}
+.project-screenshot{object-fit:cover;object-position:top center}
 @media(max-width:700px){.work-grid{grid-template-columns:minmax(0,1fr)}.work-grid>* .project-visual{aspect-ratio:16/10!important}}

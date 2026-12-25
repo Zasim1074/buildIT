@@ -223,7 +223,7 @@ export const projects: Project[] = [
     architecture: "A Next.js storefront. The catalogue and bakery details live in one file, separate from the design.",
     technologies: ["Next.js", "React", "Responsive design"],
     note: "This is a concept study, not a client project. The checkout is a demo and the customer reviews on the site are illustrative.",
-    image: "/projects/blue-ribbon-bakery.webp", imageAlt: "Blue Ribbon Bakery storefront concept imagery", imageWidth: 1600, imageHeight: 882,
+    image: "/projects/blue-ribbon-bakery/home.webp", imageAlt: "Blue Ribbon Bakery storefront concept homepage", imageWidth: 1440, imageHeight: 900,
     tour: {
       desktop: { src: "/projects/blue-ribbon-bakery/page.webp", alt: "Blue Ribbon Bakery homepage on a computer", width: 1440, height: 1500 },
       phone: { src: "/projects/blue-ribbon-bakery/phone.webp", alt: "Blue Ribbon Bakery homepage on a phone", width: 600, height: 1298 },
@@ -272,9 +272,9 @@ export const faqs = [
 ];
 
 export const nextSteps = [
-  ["We read it and reply", "One of the two founders answers with questions about the problem, not a sales script."],
-  ["We talk it through", "We cover your users, what you have today, your limits and what a good result looks like."],
-  ["We agree the plan", "Scope, timing and cost are agreed with you before any work begins."],
+  ["We reply.", "One of the two founders answers with questions, not a sales script."],
+  ["We talk it through.", "Your users, what you have today and what a good result looks like."],
+  ["We agree the plan.", "Scope, timing and cost, before any work begins."],
 ] as const;
 
 export const inquiry = {

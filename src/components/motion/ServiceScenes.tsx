@@ -17,11 +17,9 @@ function Scene({ item: { service, examples }, index, at }: { item: Item; index: 
   const covered = useTransform(at, [index + 0.2, index + 1], [0, 1]);
   const scale = useTransform(covered, [0, 1], [1, 0.92]);
   const shade = useTransform(covered, [0, 1], [0, 0.7]);
-  // The captured page scrolls by itself while the scene is open.
-  const pan = useTransform(at, [index, index + 1], ["0%", "-42%"]);
-  const phonePan = useTransform(at, [index - 0.3, index + 1], ["0%", "-42%"]);
   const demo = serviceDemos[service.slug];
   const [main, second] = examples;
+  const phone = second ? undefined : main?.tour.phone;
   const [first, ...rest] = service.shortTitle.split(" ");
 
   return (
@@ -36,15 +34,12 @@ function Scene({ item: { service, examples }, index, at }: { item: Item; index: 
       <div className="scene-stage" aria-hidden={demo ? undefined : true}>
         {demo?.demo}
         {main && (
-          <div className="scene-screen" data-fly={index === 0 ? main.slug : undefined}>
-            <motion.div className="scene-pan" data-short={main.tour.desktop.height < 1200 || undefined} style={main.tour.desktop.height < 1200 ? undefined : { y: pan }}>
-              <Image src={main.tour.desktop.src} alt="" width={main.tour.desktop.width} height={main.tour.desktop.height} sizes="(max-width: 1024px) 92vw, 62vw" />
-            </motion.div>
+          <div className="scene-work" data-with={second ? "second" : phone ? "phone" : undefined}>
+            <div className="hero-screen scene-screen" data-fly={index === 0 ? main.slug : undefined}><Image src={main.image} alt="" fill sizes="(max-width: 1024px) 92vw, 50vw" /></div>
+            {second && <div className="hero-screen scene-second" data-fly={index === 0 ? second.slug : undefined}><Image src={second.image} alt="" fill sizes="(max-width: 1024px) 50vw, 26vw" /></div>}
+            {phone && <div className="hero-screen hero-phone"><Image src={phone.src} alt="" fill sizes="200px" /></div>}
           </div>
         )}
-        {second
-          ? <div className="scene-second" data-fly={index === 0 ? second.slug : undefined}><Image src={second.image} alt="" fill sizes="(max-width: 1024px) 50vw, 30vw" /></div>
-          : main?.tour.phone && <div className="scene-phone"><motion.div className="scene-pan" style={{ y: phonePan }}><Image src={main.tour.phone.src} alt="" width={main.tour.phone.width} height={main.tour.phone.height} sizes="240px" /></motion.div></div>}
       </div>
       <motion.div className="scene-shade" aria-hidden="true" style={{ opacity: shade }} />
     </motion.article>

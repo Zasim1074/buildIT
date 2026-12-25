@@ -10,7 +10,7 @@ const publicRouteImages = {
   "/work/trackhire": "/projects/trackhire-jobs.webp",
   "/work/llm-reliability-lab": "/projects/llm-reliability-lab/page.webp",
   "/work/hotel-sanwariya": "/projects/hotel-sanwariya.webp",
-  "/work/blue-ribbon-bakery": "/projects/blue-ribbon-bakery.webp",
+  "/work/blue-ribbon-bakery": "/projects/blue-ribbon-bakery/home.webp",
 };
 
 type JsonLdNode = Record<string, unknown>;
@@ -218,6 +218,32 @@ test("project showcase pins on desktop and swipes elsewhere", async ({ page }, t
   await page.reload();
   await expect(gallery).toHaveAttribute("data-pinned", "false");
   await expect(cards.last().locator(".gallery-media")).toHaveCSS("filter", "none");
+});
+
+test("project pictures are shown whole, inside their section", async ({ page }) => {
+  await page.goto("/");
+  const cropped = await page.locator(".hero-work img, .gallery-picture img, .scene-work img").evaluateAll(async (images) => {
+    const checks = (images as HTMLImageElement[]).map(async (image) => {
+      image.loading = "eager";
+      await image.decode();
+      const { offsetWidth: width, offsetHeight: height, naturalWidth, naturalHeight } = image;
+      const scene = image.closest(".scene")?.getBoundingClientRect();
+      const box = image.getBoundingClientRect();
+      const sides = 1 - (width / height) / (naturalWidth / naturalHeight);
+      return sides > 0.01 || (scene && (box.right > scene.right || box.bottom > scene.bottom)) ? image.currentSrc : "";
+    });
+    return (await Promise.all(checks)).filter(Boolean);
+  });
+  expect(cropped).toEqual([]);
+});
+
+test("contact text stays in view while the form scrolls", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-chromium", "The two sit side by side on desktop only");
+  await page.goto("/contact");
+  const intro = page.locator(".contact-intro");
+  await page.locator(".contact-form").evaluate((form) => window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
+  await expect.poll(async () => Math.round((await intro.boundingBox())!.y)).toBe(104);
+  await expect(intro).toBeInViewport({ ratio: 1 });
 });
 
 test("deep links land on their section after the gallery pins", async ({ page }) => {

@@ -6,13 +6,13 @@
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
 .contact-grid :is(h1,h2){max-width:600px;margin:0 0 var(--spacing-5);text-wrap:balance}
 .contact-grid p{max-width:480px;color:var(--color-copy)}
-.contact-form-cell{grid-column:2;grid-row:1/3}
-@media(min-width:1025px){.contact-grid{grid-template-rows:auto 1fr}}
-.next-steps ol{margin-top:var(--spacing-3);list-style:none}
-.next-steps :is(h2,h3){color:#fff!important;margin:0;font-size:var(--text-body);line-height:1.65;letter-spacing:0;font-weight:500;color:var(--color-muted)}
-.next-steps li{max-width:480px;padding-block:var(--spacing-4);border-top:1px solid var(--color-line)}
-.next-steps b{display:block;font-weight:650}
-@media(max-width:1024px){.contact-form-cell{grid-area:auto}.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-7)}}
+.contact-intro ol{max-width:480px;margin-top:var(--spacing-5);list-style:none}
+.contact-intro li{padding-block:var(--spacing-3);border-top:1px solid var(--color-line);line-height:1.55}
+.contact-intro :is(p,li){text-wrap:pretty}
+.contact-intro b{font-weight:650}
+/* The text stays while the form scrolls past it. Not on short screens, where its end would be out of reach. */
+@media(min-width:1025px) and (min-height:600px){.contact-intro{position:sticky;top:104px}}
+@media(max-width:1024px){.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-6)}}
 
 /* ---------- Form ---------- */
 .contact-form{display:flex;flex-direction:column;gap:20px;padding:var(--spacing-6);background:rgba(8,9,13,.34);border:1px solid rgba(255,255,255,.28);border-radius:var(--radius-card)}

@@ -20,13 +20,14 @@
 .scene-copy ul{color:var(--color-copy);list-style:none;margin:var(--spacing-4) 0 var(--spacing-5);font-size:16px;line-height:1.7}
 .scene-copy small{color:var(--color-muted);display:block;margin-top:var(--spacing-3);font-size:14px}
 .scene-stage{position:relative;min-width:0;height:clamp(380px,62vw,640px)}
-.scene-screen,.scene-second,.scene-phone{position:absolute;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.4)}
-.scene-screen{inset:0 0 0 0;border-radius:16px 16px 0 0}
-.scene-pan img{display:block;width:100%;height:auto}
-.scene-pan[data-short],.scene-pan[data-short] img{height:100%;object-fit:cover;object-position:0 0}
-.scene-second{right:-12px;bottom:24px;width:54%;aspect-ratio:1.6;border-radius:12px}
-.scene-second img{object-fit:cover}
-.scene-phone{right:16px;bottom:-24px;width:30%;max-width:240px;aspect-ratio:.5;border:6px solid #1b1e29;border-radius:28px}
+/* Whole screenshots, as large as the space allows. --shape is the outline of the group: the screen plus what hangs off its corner. */
+.scene-stage:has(.scene-work){container-type:size;display:grid;place-items:center;height:auto;aspect-ratio:1.45;margin-bottom:var(--spacing-6)}
+.scene-work{--shape:1.6;position:relative;width:min(100cqw,calc(100cqh*var(--shape)));aspect-ratio:var(--shape)}
+.scene-work[data-with]{--shape:1.45}
+.scene-screen{left:0;top:0;width:100%;aspect-ratio:1.6}
+.scene-work[data-with] .scene-screen{width:91%}
+.scene-second{right:0;bottom:0;width:44%;aspect-ratio:1.6;border-radius:12px}
+.scene-work .hero-phone{right:0;width:20%}
 .scene-shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 
 /* Demos */
@@ -82,11 +83,9 @@
   .scene-copy{padding-bottom:var(--spacing-7)}
   .scene-copy small{max-width:44ch}
   .scene-stage{align-self:stretch;height:auto;display:grid}
-  .scene-screen{top:8svh}
   .demo-compare{top:4svh!important}
-  .scene:not(:has(.demo-phone,.demo-orders,.demo-compare)) .scene-stage{margin-right:calc(var(--gutter)*-1 - 90px)}
-  .scene-second{left:-70px;right:auto;bottom:48px;width:46%}
-  .scene-phone{left:-60px;right:auto;bottom:-40px}
+  .scene:has(.scene-work){grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+  .scene-stage:has(.scene-work){aspect-ratio:auto}
   .demo-compare{inset:0 0 88px}
   .demo-orders,.demo-phone{margin-bottom:auto}
   .scene-stage:has(.demo-orders,.demo-phone){padding-bottom:88px}
@@ -101,11 +100,11 @@
 }
 @media(max-width:1024px) and (min-height:700px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
   .scene{grid-template-rows:auto minmax(0,1fr);gap:var(--spacing-5);padding-top:84px}
-  .scene-stage{height:auto}
+  .scene-stage,.scene-stage:has(.scene-work){height:auto;aspect-ratio:auto}
   .scene-stage:has(.demo-orders,.demo-phone){display:grid;padding-bottom:var(--spacing-5)}
 }
 /* Anywhere the scenes are not pinned, nothing moves. */
 @media(prefers-reduced-motion:reduce),(max-height:559px),(max-width:1024px) and (max-height:699px){
-  .scene,.scene-pan{transform:none!important}
+  .scene{transform:none!important}
   .scene-shade{display:none}
 }
