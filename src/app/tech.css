@@ -36,16 +36,9 @@ footer .footer-grid>div>a{color:#e0e1e4}.footer-grid small,.footer-label{color:#
 
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    .home-services,.process-section:has(.home-process){view-timeline-name:--paired-content;view-timeline-axis:block}
-    .home-services .service-compact{--arrival-entry:clamp(72px,12vw,150px);--arrival-exit:clamp(48px,8vw,100px)}
-    .home-services [data-enter-from="left"],.home-process>div:first-child{animation:arrive-from-left linear both;animation-timeline:--paired-content;animation-range:entry 0% exit 100%}
-    .home-services [data-enter-from="right"],.home-process> .process-step-track{animation:arrive-from-right linear both;animation-timeline:--paired-content;animation-range:entry 0% exit 100%}
-    .process-section:focus-within .home-process>div,.process-section:focus-within .home-process> .process-step-track{animation:none;translate:none}
+    .process-section:focus-within .home-process>div{animation:none;translate:none}
   }
 }
-@keyframes arrive-from-left{0%{translate:calc(-1 * var(--arrival-entry,54px)) 0}30%,70%{translate:0 0}100%{translate:calc(-1 * var(--arrival-exit,24px)) 0}}
-@keyframes arrive-from-right{0%{translate:var(--arrival-entry,54px) 0}30%,70%{translate:0 0}100%{translate:var(--arrival-exit,24px) 0}}
-@media(max-width:700px){@keyframes arrive-from-left{0%{translate:calc(-1 * var(--arrival-entry,18px)) 0}30%,70%{translate:0 0}100%{translate:calc(-1 * var(--arrival-exit,8px)) 0}}@keyframes arrive-from-right{0%{translate:var(--arrival-entry,18px) 0}30%,70%{translate:0 0}100%{translate:var(--arrival-exit,8px) 0}}}
 /* Red and blue arcs echo the studio's original visual identity. */
 .hero-art{overflow:hidden;background:radial-gradient(ellipse at 55% 65%,rgba(120,25,20,.36),transparent 65%),#100b10}
 .hero-art .abstract-visual{inset:0;overflow:hidden;display:block}
@@ -61,15 +54,11 @@ footer .footer-grid>div>a{color:#e0e1e4}.footer-grid small,.footer-label{color:#
 /* Individual cards and content groups follow the scroll in alternating directions. */
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    .home-services article,.about-preview .founder-grid article,.budget-section>.container>*,.home-contact .contact-grid>*,.home-contact .faq-list details,.studio-intro aside,.studio-strip .container>span,.home-process li{animation:arrive-from-left linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-    .home-services article:nth-child(even),.about-preview .founder-grid article:nth-child(even),.budget-section>.container>*:nth-child(even),.home-contact .contact-grid>*:nth-child(even),.home-contact .faq-list details:nth-child(even),.studio-strip .container>span:nth-child(even),.home-process li:nth-child(even){animation-name:arrive-from-right}
-    .home-services article:focus-within,.about-preview .founder-grid article:focus-within,.budget-section>.container>*:focus-within,.home-contact .contact-grid>*:focus-within,.home-contact .faq-list details:focus-within,.home-process li:focus-within{animation:none;translate:none}
+    .home-services article:focus-within,.about-preview .founder-grid article:focus-within,.budget-section>.container>*:focus-within,.home-contact .contact-grid>*:focus-within,.home-contact .faq-list details:focus-within{animation:none;translate:none}
   }
 }
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    .services-catalog .service-card,.work-grid .work-card,.detail-columns article,.case-grid article,.founder-grid-large article,.faq-section details,.contact-block:not(.home-contact) .contact-grid>*{animation:arrive-from-left linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
-    .services-catalog .service-card:nth-child(even),.work-grid .work-card:nth-child(even),.detail-columns article:nth-child(even),.case-grid article:nth-child(even),.founder-grid-large article:nth-child(even),.faq-section details:nth-child(even),.contact-block:not(.home-contact) .contact-grid>*:nth-child(even){animation-name:arrive-from-right}
     .services-catalog .service-card:focus-within,.work-grid .work-card:focus-within,.detail-columns article:focus-within,.case-grid article:focus-within,.founder-grid-large article:focus-within,.faq-section details:focus-within,.contact-block:not(.home-contact) .contact-grid>*:focus-within{animation:none;translate:none}
   }
 }
@@ -79,22 +68,6 @@ main>.section{overflow-x:clip}
 .hero-art .arc-two{width:130%;height:65%;top:48%;left:-10%}
 .hero-art .arc-three{width:65%;height:110%;top:-60%;left:-25%}
 /* Vertical movement follows scroll position in both directions. */
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .home-services article:nth-child(3n+1):not(:focus-within),
-    .about-preview .founder-grid article:nth-child(even):not(:focus-within),
-    .home-contact .faq-list details:nth-child(odd):not(:focus-within),
-    .home-process li:nth-child(3n+1):not(:focus-within),
-    .services-catalog .service-card:nth-child(3n+1):not(:focus-within),
-    .work-grid .work-card:nth-child(odd):not(:focus-within),
-    .detail-columns article:nth-child(odd):not(:focus-within),
-    .case-grid article:nth-child(odd):not(:focus-within),
-    .founder-grid-large article:nth-child(odd):not(:focus-within),
-    .faq-section details:nth-child(odd):not(:focus-within){animation-name:arrive-vertically}
-  }
-}
-@keyframes arrive-vertically{0%{translate:0 42px}30%,70%{translate:0 0}100%{translate:0 -42px}}
-@media(max-width:700px){@keyframes arrive-vertically{0%{translate:0 24px}30%,70%{translate:0 0}100%{translate:0 -24px}}}
 
 /* A persistent work heading anchors the two projects as their visuals pass. */
 @media(min-width:1000px){
@@ -107,7 +80,7 @@ main>.section{overflow-x:clip}
 .hero-copy{z-index:2}
 .hero-art{position:absolute;inset:0 -12vw 0 36%;height:auto;min-height:0;border:0;border-radius:0;background:transparent;overflow:visible;box-shadow:none;z-index:0;pointer-events:none}
 .hero-art .abstract-visual{position:absolute;inset:40px 0 0;overflow:visible;display:block;--blue:#315cff}
-.hero-art .arc{border:clamp(22px,3.8vw,58px) solid transparent;filter:drop-shadow(0 0 28px rgba(240,68,50,.25));animation:drift 11s var(--ease) infinite alternate}
+.hero-art .arc{border:clamp(22px,3.8vw,58px) solid transparent;filter:drop-shadow(0 0 28px rgba(240,68,50,.25))}
 .hero-art .arc-one{width:650px;height:650px;top:20px;left:25%}
 .hero-art .arc-two{width:920px;height:430px;top:370px;left:2%;transform:rotate(-18deg)}
 .hero-art .arc-three{width:460px;height:700px;top:-220px;left:-4%;transform:rotate(22deg);opacity:.7}
@@ -201,12 +174,6 @@ footer .footer-grid .footer-cta{display:inline-flex;align-items:center;gap:22px;
 .footer-grid small{text-align:center}
 
 .hero{position:relative;z-index:6}
-@media(prefers-reduced-motion:no-preference){
-  .hero-art .arc{animation:hero-arc-drift 9s ease-in-out infinite alternate}
-  .hero-art .arc-two{animation-duration:12s;animation-direction:alternate-reverse}
-  .hero-art .arc-three{animation-duration:10s;animation-delay:-4s}
-}
-@keyframes hero-arc-drift{from{translate:-16px -12px;rotate:-3deg}to{translate:24px 20px;rotate:4deg}}
 /* Clearer reading and a shorter path to the enquiry form. */
 .hero-copy h1{letter-spacing:-.045em;line-height:1}
 .hero-copy h1 span{display:block;white-space:nowrap}
@@ -234,8 +201,6 @@ footer{padding:48px 0 18px}.footer-grid{row-gap:24px}.footer-grid small{margin:0
 
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
   .site-atmosphere .arc{animation:atmosphere-scroll linear both;animation-timeline:scroll(root block)}
-  .site-atmosphere .arc-two{animation-name:atmosphere-scroll-reverse}
-  .site-atmosphere .arc-three{animation-name:atmosphere-scroll-third}
 }}
 @keyframes atmosphere-scroll{from{translate:-30px -35px;rotate:-8deg}to{translate:110px 130px;rotate:30deg}}
 @keyframes atmosphere-scroll-reverse{from{translate:55px 35px;rotate:8deg}to{translate:-120px -100px;rotate:-30deg}}
@@ -344,13 +309,6 @@ footer{padding:48px 0 18px}.footer-grid{row-gap:24px}.footer-grid small{margin:0
   .home-services { grid-template-columns: minmax(0, 1fr); }
   .home-services .service-compact { margin-top: 0; min-height: 60px; }
   .home-process h2 { font-size: clamp(32px, 8vw, 44px); }
-  .home-process .process-step-track,
-  .home-process .process-step-track ol { animation: none; }
-  .home-process .process-step-track ol {
-    display: grid;
-    gap: 12px;
-    border: 0;
-  }
   .home-process li {
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 6px 12px;
@@ -364,44 +322,8 @@ footer{padding:48px 0 18px}.footer-grid{row-gap:24px}.footer-grid small{margin:0
   .home-process li p { grid-column: 2; }
 }
 
-@keyframes process-card-reveal {
-  from { opacity: .75; translate: var(--process-entry-x) 10px; }
-  to { opacity: 1; translate: 0 0; }
-}
-
-@media (max-width: 680px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .home-process .process-step-track li:nth-child(n) {
-      --process-entry-x: -12px;
-      animation: process-card-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 35%;
-    }
-    .home-process .process-step-track li:nth-child(even) {
-      --process-entry-x: 12px;
-    }
-  }
-
-}
-
 .hero-magnet-content { height: 100%; }
-.hero-art-stage, .hero-art-travel { position: absolute; inset: 0; }
-.hero-art-stage[data-travelling] { position: fixed; overflow: clip; }
-.hero-art-stage[data-travelling] .hero-art-travel { inset: 0 auto auto 0; }
 body:has(> main .hero-art) > .site-atmosphere { display: none; }
-
-.hero-art-stage[data-travelling] .arc { animation: none; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-art-stage[data-travelling] .hero-magnet-content {
-    animation: hero-art-idle-drift 20s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes hero-art-idle-drift {
-  from { rotate: 0deg; }
-  to { translate: 10px -8px; rotate: 5deg; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .hero-magnet-content { transform: none !important; }
@@ -475,50 +397,6 @@ body:has(> main .hero-art) > .site-atmosphere { display: none; }
     radial-gradient(ellipse at 18% 35%, color-mix(in srgb, var(--red) 19%, transparent), transparent 58%),
     radial-gradient(ellipse at 85% 50%, color-mix(in srgb, var(--blue) 15%, transparent), transparent 62%);
   opacity: .7;
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .studio-intro {
-      view-timeline-name: --about-section;
-      view-timeline-axis: block;
-    }
-    .studio-intro::before {
-      animation: about-light-up linear both;
-      animation-timeline: --about-section;
-      animation-range: entry 0% exit 100%;
-    }
-    .studio-intro-heading > .eyebrow,
-    .studio-intro-heading > h2,
-    .studio-intro-copy > .studio-intro-lead {
-      animation: about-enter-left linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-    .studio-intro .studio-values > div,
-    .studio-intro-copy > p:not(.studio-intro-lead) {
-      animation: about-enter-bottom linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-    .studio-intro .studio-values > div:nth-child(2) {
-      animation-range: entry 10% entry 100%;
-    }
-    .studio-intro .studio-values > div:nth-child(3) {
-      animation-range: entry 20% entry 100%;
-    }
-  }
-}
-@keyframes about-enter-left {
-  from { translate: calc(-1 * clamp(28px, 6vw, 76px)) 0; opacity: .35; }
-  to { translate: 0 0; opacity: 1; }
-}
-@keyframes about-enter-bottom {
-  from { translate: 0 clamp(30px, 6vw, 70px); opacity: .35; }
-  to { translate: 0 0; opacity: 1; }
-}
-@keyframes about-light-up {
-  0%, 100% { opacity: 0; }
-  28%, 78% { opacity: 1; }
 }
 
 .contact-page.contact-route .contact-block{padding-top:clamp(130px,12vw,170px)}

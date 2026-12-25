@@ -1,0 +1,42 @@
+/* Motion system. Values mirror src/components/motion/tokens.ts. */
+:root{--ease:cubic-bezier(.22,1,.36,1);--hover:.2s;--reveal:.6s;--hero:.9s}
+
+/* Hero: the lines rise from behind a mask, then the copy and buttons follow. Done in 0.9s. */
+.hero-line{overflow:clip;padding-bottom:.14em;margin-bottom:-.14em}
+.hero-line>span{display:block}
+@media(prefers-reduced-motion:no-preference){
+  .hero-line>span{animation:hero-rise var(--hero) var(--ease) backwards}
+  .hero-heading-emphasis>span{animation-delay:.06s}
+  .hero-copy>p,.hero-actions{animation:hero-follow var(--reveal) var(--ease) .2s backwards}
+  .hero-actions{animation-delay:.3s}
+  .hero-magnet-content{animation:hero-drift 20s ease-in-out infinite alternate}
+}
+@keyframes hero-rise{from{transform:translateY(100%)}}
+@keyframes hero-follow{from{opacity:0;transform:translateY(20px)}}
+@keyframes hero-drift{to{translate:10px -8px;rotate:5deg}}
+
+/* Process: the line fills and the current step brightens. */
+.process-steps{position:relative;padding-left:clamp(20px,2.4vw,36px)}
+.process-line{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
+.process-line i{display:block;height:100%;background:var(--red);transform-origin:top}
+.process-steps li>*{transition:color var(--reveal) var(--ease)}
+@media(prefers-reduced-motion:no-preference){
+  .process-steps[data-tracking] li:not([data-current])>*{color:#92949e}
+}
+
+/* Header: hides on scroll down, returns on scroll up. */
+.site-header{transition:transform .3s var(--ease)}
+.site-header[data-hidden]:not(.menu-open){transform:translateY(-100%)}
+
+/* Buttons */
+.button,.submit-button,.nav-cta{transition:transform var(--hover) var(--ease),background-color var(--hover),border-color var(--hover)}
+.button:hover,.contact-page .submit-button:hover{transform:none}
+.button:active,.nav-cta:active,.contact-page .submit-button:active{transform:scale(.98)}
+.button svg,.submit-button svg,.section-link svg,.gallery-copy b svg{transition:transform var(--hover) var(--ease)}
+.button:hover svg,.submit-button:not(:disabled):hover svg,.section-link:hover svg,.gallery-card>a:hover b svg{transform:translateX(3px)}
+.service-card:hover,.work-card:hover,.work-card:focus-visible,a:hover>.project-visual{transform:none}
+
+@media(prefers-reduced-motion:reduce),(scripting:none){
+  [data-reveal]{opacity:1!important;transform:none!important}
+  .process-line i{transform:none!important}
+}

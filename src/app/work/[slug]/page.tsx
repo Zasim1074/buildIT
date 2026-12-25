@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import { absoluteUrl } from "@/config/seo";
@@ -59,24 +60,24 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <Container><ProjectVisual project={project} priority={Boolean(project.image)}/></Container>
       <section className="section case-body">
         <Container>
-          <article><span className="eyebrow">Business problem</span><h2>{project.problem}</h2></article>
-          <div className="case-grid">
+          <Reveal className="case-problem"><span className="eyebrow">Business problem</span><h2>{project.problem}</h2></Reveal>
+          <Reveal className="case-grid">
             <article><span className="eyebrow">Engineering challenge</span><p>{project.challenge}</p></article>
             <article><span className="eyebrow">Approach</span><p>{project.solution}</p></article>
-          </div>
-          <article className="case-architecture">
+          </Reveal>
+          <Reveal className="case-architecture">
             <span className="eyebrow">Technical architecture</span>
             <p>{project.architecture}</p>
-          </article>
-          <div className="implementation">
+          </Reveal>
+          <Reveal className="implementation">
             <span className="eyebrow">Key features</span>
             <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-          </div>
-          <div className="implementation">
+          </Reveal>
+          <Reveal className="implementation">
             <span className="eyebrow">Technical implementation</span>
             <ul>{project.implementation.map((item) => <li key={item}>{item}</li>)}</ul>
             <div className="chips">{project.technologies.map((item) => <span key={item}>{item}</span>)}</div>
-          </div>
+          </Reveal>
           <p className="case-note">No verified commercial or performance figures are published for this project.</p>
         </Container>
       </section>

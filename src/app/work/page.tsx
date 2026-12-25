@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pageSeo } from "@/config/seo-content";
@@ -25,16 +26,16 @@ export default function WorkPage() {
         breadcrumbs={breadcrumbs}
       />
       <section className="section">
-        <Container className="work-grid">
+        <Container><RevealGroup className="work-grid">
           {projects.map((project, index) => (
-            <Link className="work-card" href={`/work/${project.slug}`} key={project.slug}>
+            <RevealItem key={project.slug}><Link className="work-card" href={`/work/${project.slug}`}>
               <ProjectVisual project={project} priority={index === 0} />
               <span className="eyebrow">{project.status}</span>
               <h2>{project.title}</h2>
               <p>{project.summary}</p>
-            </Link>
+            </Link></RevealItem>
           ))}
-        </Container>
+        </RevealGroup></Container>
       </section>
       <JsonLd
         data={[

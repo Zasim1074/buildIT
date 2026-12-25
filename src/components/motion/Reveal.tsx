@@ -1,29 +1,29 @@
 "use client";
 
-import { motion, useReducedMotion, type HTMLMotionProps } from "motion/react";
+import { motion, type HTMLMotionProps, type Variants } from "motion/react";
+import { motionTokens } from "./tokens";
 
-type RevealProps = HTMLMotionProps<"div"> & {
-  delay?: number;
-  distance?: number;
+const { ease, duration, stagger, distance } = motionTokens;
+
+const item: Variants = {
+  hidden: { opacity: 0, y: distance },
+  shown: { opacity: 1, y: 0, transition: { duration: duration.reveal, ease } },
 };
 
-export function Reveal({
-  children,
-  delay = 0,
-  distance = 24,
-  ...props
-}: RevealProps) {
-  const reduceMotion = useReducedMotion();
+const once = { initial: "hidden", whileInView: "shown", viewport: { once: true, margin: "0px 0px -10% 0px" } } as const;
 
-  return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: distance }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
-      {...props}
-    >
-      {children}
-    </motion.div>
-  );
+// data-reveal lets globals.css show the content without JavaScript or with reduced motion.
+
+/** Fades and rises once, then stays still. */
+export function Reveal(props: HTMLMotionProps<"div">) {
+  return <motion.div data-reveal {...once} variants={item} {...props} />;
+}
+
+/** Wrap a grid with this and its cells with RevealItem to stagger them. */
+export function RevealGroup(props: HTMLMotionProps<"div">) {
+  return <motion.div {...once} variants={{ shown: { transition: { staggerChildren: stagger } } }} {...props} />;
+}
+
+export function RevealItem(props: HTMLMotionProps<"div">) {
+  return <motion.div data-reveal variants={item} {...props} />;
 }

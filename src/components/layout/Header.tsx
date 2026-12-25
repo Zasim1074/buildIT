@@ -32,8 +32,14 @@ export function Header() {
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
+    let last = window.scrollY;
     const update = () => {
       const top = Math.max(0, window.scrollY);
+      // Hide on the way down, return on the way up. A jump (deep link) keeps the header, and so does keyboard focus in it.
+      if (Math.abs(top - last) > 4) {
+        header.toggleAttribute("data-hidden", top > last && top - last < window.innerHeight && top > 160 && !header.querySelector(":focus-visible"));
+        last = top;
+      }
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       header.style.setProperty("--scroll-progress", String(max ? Math.min(1, top / max) : 0));
       header.style.setProperty("--scroll-rotation", `${top * .55}deg`);
@@ -74,7 +80,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header ref={headerRef} className={`site-header${open ? " menu-open" : ""}`}>
+    <header ref={headerRef} onFocus={() => headerRef.current?.removeAttribute("data-hidden")} className={`site-header${open ? " menu-open" : ""}`}>
       <div className="nav-scroll-progress" aria-hidden="true"><span /></div>
       <Container className="header-inner">
       <Logo onClick={handleLogoClick} leading={<span className="nav-brand-globe"><BrandSpinner size="nav" /></span>} />

@@ -252,7 +252,6 @@ a {
   border: clamp(22px, 3.8vw, 58px) solid transparent;
   border-radius: 50%;
   filter: drop-shadow(0 0 18px rgba(255, 64, 20, 0.2));
-  animation: drift 11s var(--ease) infinite alternate;
 }
 .arc:before {
   content: "";
@@ -1085,11 +1084,6 @@ footer {
 }
 .contact-page {
   padding-top: 88px;
-}
-@keyframes drift {
-  to {
-    transform: translate3d(10px, 22px, 0) rotate(3deg);
-  }
 }
 @media (max-width: 900px) {
   .container {
@@ -2096,26 +2090,6 @@ footer {
 }
 .technology-band .chips {
   margin: 0;
-}
-@supports (animation-timeline: view()) {
-  .section-heading,
-  .value-grid article,
-  .industry-list article,
-  .service-panel {
-    animation: section-reveal both var(--ease);
-    animation-timeline: view();
-    animation-range: entry 5% cover 28%;
-  }
-  @keyframes section-reveal {
-    from {
-      opacity: 0.25;
-      transform: translateY(26px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
 }
 @media (max-width: 900px) {
   .service-showcase {

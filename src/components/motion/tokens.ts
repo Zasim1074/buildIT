@@ -1,0 +1,7 @@
+/** Shared motion values. globals.css mirrors them as --ease, --hover, --reveal and --hero. */
+export const motionTokens = {
+  ease: [0.22, 1, 0.36, 1],
+  duration: { hover: 0.2, reveal: 0.6, hero: 0.9 },
+  stagger: 0.06,
+  distance: 20,
+} as const;

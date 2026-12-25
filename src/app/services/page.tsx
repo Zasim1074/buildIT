@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/ui/PageHero";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -30,9 +31,9 @@ export default function ServicesPage() {
             <span className="eyebrow">{services.length} connected capabilities</span>
             <p>Engage us for one focused requirement or for the full path from product definition to deployment and ongoing care.</p>
           </div>
-          <div className="service-grid">
-            {services.map((service, index) => (
-              <article className={`service-card service-card-${(index % 4) + 1}`} key={service.slug}>
+          <RevealGroup className="service-grid">
+            {services.map((service) => (
+              <RevealItem key={service.slug}><article className="service-card">
                 <div className="service-card-head">
                   <ServiceIcon slug={service.slug} />
                 </div>
@@ -44,9 +45,9 @@ export default function ServicesPage() {
                   <div><b>Includes</b><span>{service.deliverables.slice(0, 2).join(" · ")}</span></div>
                 </div>
                 <ButtonLink href="/contact" variant="ghost">Discuss this service</ButtonLink>
-              </article>
+              </article></RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </Container>
       </section>
       <JsonLd

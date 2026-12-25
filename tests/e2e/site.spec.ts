@@ -59,65 +59,62 @@ test("inner page 3D background respects reduced motion", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("hero retains its original arcs while the navbar globe and progress track scroll", async ({ page }) => {
+test("hero ribbons drift while the navbar globe and progress track scroll", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const arcs = page.locator(".hero-art .hero-magnet-content");
-  const artwork = page.locator(".hero-art-travel");
-  const globe = page.locator(".site-header .nav-brand-globe");
-  const core = globe.locator("span > span");
+  const ribbons = page.locator(".hero-art .hero-magnet-content");
+  const core = page.locator(".site-header .nav-brand-globe span > span");
   const progress = page.locator(".nav-scroll-progress > span");
-  await expect(arcs.locator(".arc")).toHaveCount(3);
-  await expect(page.locator(".site-atmosphere")).toBeHidden();
-  await expect(arcs).toHaveCSS("animation-name", "hero-art-idle-drift");
-  await expect(page.locator(".hero-art-stage")).toHaveAttribute("data-travelling", "");
-  await expect(artwork).toHaveCSS("opacity", "1");
-  await expect(globe.locator("i")).toHaveCount(3);
-  await expect(core).toHaveCSS("animation-name", "none");
+  await expect(ribbons.locator(".arc")).toHaveCount(3);
+  await expect(ribbons).toHaveCSS("animation-name", "hero-drift");
   await expect(progress).toHaveCSS("transform", "matrix(0, 0, 0, 1, 0, 0)");
-
   const initialAngle = await core.evaluate(element => getComputedStyle(element).transform);
-  await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
-  await expect(artwork).toHaveCSS("opacity", "0");
-  await expect(core).not.toHaveCSS("transform", initialAngle);
-  const firstAngle = await core.evaluate(element => getComputedStyle(element).transform);
-  await page.evaluate(() => window.scrollTo({ top: 570, behavior: "instant" }));
-  await expect(core).not.toHaveCSS("transform", firstAngle);
-  const stoppedAngle = await core.evaluate(element => getComputedStyle(element).transform);
-  await page.waitForTimeout(250);
-  await expect(core).toHaveCSS("transform", stoppedAngle);
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await expect(core).not.toHaveCSS("transform", initialAngle);
   await expect(progress).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  await expect(artwork).toHaveCSS("opacity", "1");
-  await expect(progress).toHaveCSS("transform", "matrix(0, 0, 0, 1, 0, 0)");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(arcs).toHaveCSS("animation-name", "none");
-  await expect(artwork).toHaveCSS("transform", "none");
+  await expect(ribbons).toHaveCSS("animation-name", "none");
   await expect(core).toHaveCSS("transform", "none");
 });
 
-test("About reveals existing copy from the requested directions and respects reduced motion", async ({ page }) => {
+test("header hides on scroll down and returns on scroll up", async ({ page }) => {
+  await page.goto("/");
+  const top = () => page.locator(".site-header").evaluate((element) => Math.round(element.getBoundingClientRect().bottom));
+  await page.mouse.move(200, 400);
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: "instant" }));
+  await expect.poll(top).toBe(0);
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+  await expect.poll(top).toBeGreaterThan(60);
+});
+
+test("process steps track the scroll position", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const about = page.locator("#about");
-  const heading = about.locator("h2");
-  const lead = about.locator(".studio-intro-lead");
-  const values = about.locator(".studio-values > div");
-  const description = about.locator(".studio-intro-copy > p").nth(1);
-  await expect(heading).toHaveCSS("animation-name", "about-enter-left");
-  await expect(lead).toHaveCSS("animation-name", "about-enter-left");
-  await expect(values).toHaveCount(3);
-  for (const value of await values.all()) await expect(value).toHaveCSS("animation-name", "about-enter-bottom");
-  await expect(description).toHaveCSS("animation-name", "about-enter-bottom");
-  await expect.poll(() => about.evaluate(element => getComputedStyle(element, "::before").animationName)).toBe("about-light-up");
+  const steps = page.locator(".process-steps li");
+  await steps.last().evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().bottom + window.scrollY, behavior: "instant" }));
+  await expect(steps.last()).toHaveAttribute("data-current", "true");
+  await expect(page.locator(".process-steps li[data-current]")).toHaveCount(1);
+});
 
+test("every reveal is readable with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(heading).toHaveCSS("animation-name", "none");
-  await expect(heading).toHaveCSS("opacity", "1");
-  await expect(lead).toHaveCSS("animation-name", "none");
-  await expect(description).toHaveCSS("animation-name", "none");
+  for (const route of ["/", "/services", "/work", "/work/trackhire"]) {
+    await page.goto(route);
+    const hidden = await page.locator("[data-reveal]").evaluateAll((elements) =>
+      elements.filter((element) => getComputedStyle(element).opacity !== "1" || getComputedStyle(element).transform !== "none").length);
+    expect(hidden, `${route} hides content`).toBe(0);
+  }
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("content stays readable and nothing is pinned", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    for (const block of await page.locator("[data-reveal]").all()) await expect(block).toHaveCSS("opacity", "1");
+    await expect(page.locator(".gallery-stage")).toHaveCSS("position", "static");
+  });
 });
 
 test("project links stay keyboard accessible in the scrolling showcase", async ({ page }) => {
@@ -200,6 +197,7 @@ test("header logo returns to the top of the homepage", async ({ page }) => {
   await page.goto("/#work");
   await expect(page.getByRole("region", { name: "Proof of our work." })).toBeInViewport();
   await page.waitForTimeout(500);
+  await page.evaluate(() => window.scrollBy({ top: -100, behavior: "instant" }));
   await logo.click();
   await expect(page).toHaveURL("/");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
@@ -208,12 +206,9 @@ test("header logo returns to the top of the homepage", async ({ page }) => {
 test("desktop fixed navigation scrolls to homepage sections without changing routes", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-chromium", "Desktop navigation only");
   await page.goto("/");
-  const header = page.locator(".site-header");
   await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Work" }).click();
   await expect(page).toHaveURL(/\/#work$/);
   await expect(page.getByRole("region", { name: "Proof of our work." })).toBeInViewport();
-  const headerTop = await header.evaluate((element) => element.getBoundingClientRect().top);
-  expect(headerTop).toBe(0);
 });
 
 test("primary routes render headings without horizontal overflow", async ({ page }) => {
@@ -235,7 +230,6 @@ test("compact navigation opens with an opaque panel and scrolls to a section", a
   await navigation.getByRole("link", { name: /Services/ }).click();
   await expect(page).toHaveURL(/\/#services$/);
   await expect(page.locator("#main #services")).toBeInViewport();
-  expect(await page.locator(".site-header").evaluate((element) => element.getBoundingClientRect().top)).toBe(0);
 });
 
 test("Hotel Sanwariya appears in work and has a case-study route", async ({ page }) => {
