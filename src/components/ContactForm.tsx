@@ -102,7 +102,7 @@ export function ContactForm() {
         </select>
       </label>
       <fieldset className="form-reply">
-        <legend>How should we reply? Fill in at least one.</legend>
+        <legend className="sr-only">How should we reply? Fill in at least one.</legend>
         <div>
           <label>
             Email

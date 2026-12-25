@@ -45,7 +45,6 @@
 /* On its own dark strip: pink on red would be hard to read. */
 .contact-form .field-error{justify-self:start;width:fit-content;max-width:520px;margin:-8px 0 0;padding:6px 10px;border-radius:8px;background:var(--color-error-bg);color:var(--color-error);font-size:14px}
 .form-reply{min-width:0}
-.form-reply legend{margin-bottom:var(--spacing-2);font-size:14px}
 .form-reply .field-error{margin-top:var(--spacing-2)}
 .form-details summary{display:flex;align-items:center;width:fit-content;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--color-placeholder);text-underline-offset:5px}
 .form-details label{margin-top:var(--spacing-3)}
