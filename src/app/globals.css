@@ -92,7 +92,7 @@ main p,main li{font-size:var(--text-body);line-height:1.65}
 .process-steps li>*{transition:color var(--reveal) var(--ease-brand)}
 @media(max-width:1024px){.home-process{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:700px){.home-process li{grid-template-columns:30px 1fr;gap:10px}.home-process li p{grid-column:2}}
-@media(max-width:680px){.home-process li{grid-template-columns:32px minmax(0,1fr);gap:6px 12px;padding:18px;background:#181b24;border:1px solid var(--color-line);border-radius:14px}.home-process li>span{color:#ef8d83}}
+@media(max-width:680px){.home-process ol{display:grid;gap:var(--spacing-3);border:0}.home-process li{grid-template-columns:32px minmax(0,1fr);gap:6px 12px;padding:18px;background:#181b24;border:1px solid var(--color-line);border-radius:14px}.home-process li>span{color:#ef8d83}}
 @media(prefers-reduced-motion:no-preference){.process-steps[data-tracking] li:not([data-current])>*{color:#92949e}}
 
 /* ---------- Home: founders ---------- */
