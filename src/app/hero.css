@@ -26,7 +26,7 @@
 .hero-copy{max-width:430px;margin:var(--spacing-5) 0 var(--spacing-6);color:var(--color-copy);font-size:18px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-3)}
 
-.hero-work{position:relative;top:2.2svh;justify-self:end;width:94%;aspect-ratio:1.12}
+.hero-work{position:relative;top:2.2svh;justify-self:end;width:91%;aspect-ratio:1.12}
 .hero-screen{position:absolute;overflow:hidden;background:var(--color-surface);border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
 .hero-screen img{object-fit:cover;object-position:left top}
 /* Every screenshot is 1.6:1, and so is every frame that holds one: nothing is cropped. */
@@ -42,7 +42,7 @@
   .hero-inner::before{content:none}
   .hero-inner::after{--turn:5deg;left:auto;right:-46vw;top:-54vw;width:92vw;height:92vw;rotate:none}
   .hero-inner{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0;padding-block:128px 56px}
-  .hero-work{top:0;margin-top:var(--spacing-3);justify-self:center;width:min(94%,640px)}
+  .hero-work{top:0;margin-top:var(--spacing-3);justify-self:center;width:min(91%,620px)}
   .hero-copy{font-size:17px}
 }
 @media(max-width:480px){.hero-inner{padding-top:112px}.hero-actions .button{flex:1;padding-inline:var(--spacing-3);white-space:nowrap}}
