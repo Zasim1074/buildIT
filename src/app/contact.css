@@ -1,5 +1,5 @@
 /* The one light section: 30% white, 40% blend, 30% brand orange-red. It runs across beside the form and down when stacked, so the words stay on white. */
-.contact-block{--color-copy:var(--color-bg);--color-muted:#625c58;--color-error:#b3261e;color-scheme:light;padding-block:clamp(48px,5vw,72px);background:linear-gradient(var(--run,180deg),#fff 30%,#ffebe6 37%,#fbac9c 50%,#f45d4a 62%,#f14432 70%);color:var(--color-bg)}
+.contact-block{--color-copy:var(--color-bg);--color-muted:var(--color-contact-muted);color-scheme:light;padding-block:clamp(48px,5vw,72px);background:linear-gradient(var(--run,180deg),var(--gradient-contact));color:var(--color-bg)}
 .contact-block :focus-visible{outline-color:var(--color-bg)}
 .contact-route .contact-block{padding-top:clamp(128px,12vw,176px)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
@@ -7,7 +7,7 @@
 .contact-grid p{max-width:480px;color:var(--color-copy)}
 .contact-intro ol{display:flex;flex-wrap:wrap;gap:var(--spacing-2) 12px;list-style:none;font-size:clamp(18px,1.45vw,21px);line-height:1.45;font-weight:500}
 .contact-intro li{display:flex;align-items:center;gap:12px}
-.contact-intro svg{flex:none;color:var(--color-red-fill)}
+.contact-intro svg{flex:none;color:var(--color-primary-button)}
 /* Beside the form there is room for the steps to walk down, each one starting further in. */
 @media(min-width:1025px){
   .contact-block{--run:105deg}
@@ -21,17 +21,17 @@
 @media(max-width:1024px){.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-6)}}
 
 /* ---------- Form ---------- */
-.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-4);padding:clamp(18px,2vw,28px);background:#fff;border-radius:var(--radius-card);box-shadow:0 24px 60px rgba(120,20,10,.2)}
+.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-4);padding:clamp(18px,2vw,28px);background:var(--color-white);border-radius:var(--radius-card);box-shadow:0 24px 60px rgba(120,20,10,.2)}
 .contact-form label{position:relative;display:flex;flex-direction:column;gap:var(--spacing-2);font-size:14px;font-weight:600}
-.contact-form :is(input,select,textarea){min-height:48px;padding:12px 14px;background-color:#fdf9f6;border:1px solid #948a84;border-radius:var(--radius-field);color:var(--color-bg);font-size:16px;font-weight:400;line-height:1.4;transition:border-color var(--hover),box-shadow var(--hover)}
+.contact-form :is(input,select,textarea){min-height:48px;padding:12px 14px;background-color:var(--color-contact-field);border:1px solid var(--color-contact-field-line);border-radius:var(--radius-field);color:var(--color-bg);font-size:16px;font-weight:400;line-height:1.4;transition:border-color var(--hover),box-shadow var(--hover)}
 .contact-form textarea{min-height:88px;resize:vertical}
 /* Name and email share a row, and so do the optional details and the button until the details are opened. */
 .contact-form>:not(label:nth-of-type(-n+2),.form-details,.submit-button),.form-details[open]{grid-column:1/-1}
-.contact-form select{padding-right:40px;appearance:none;line-height:1.5;background:#fdf9f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2308090d' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
+.contact-form select{padding-right:40px;appearance:none;line-height:1.5;background:var(--color-contact-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2308090d' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
 .contact-form ::placeholder{color:var(--color-muted);font-weight:400;opacity:1}
-.contact-form [aria-invalid]{border-color:var(--color-error)}
-.contact-form :is(input,select,textarea):focus{border-color:var(--color-red-fill);box-shadow:0 0 0 3px rgba(241,68,50,.28);outline:0}
-.contact-form .field-error{max-width:520px;margin:-8px 0 0;color:var(--color-error);font-size:14px}
+.contact-form [aria-invalid]{border-color:var(--color-contact-error)}
+.contact-form :is(input,select,textarea):focus{border-color:var(--color-primary-button);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-contact) 28%,transparent);outline:0}
+.contact-form .field-error{max-width:520px;margin:-8px 0 0;color:var(--color-contact-error);font-size:14px}
 .form-details summary{display:flex;align-items:center;width:fit-content;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--color-muted);text-underline-offset:5px}
 .form-details label{margin-top:var(--spacing-3)}
 .form-details label+label{margin-top:var(--spacing-4)}
@@ -42,16 +42,16 @@
 @media(max-width:480px){.submit-button,.whatsapp-actions a{width:100%}}
 
 /* ---------- Result message ---------- */
-.whatsapp-result{--color-copy:#fff;--color-error:#ffaaa0;position:fixed;z-index:1000;top:100px;right:24px;display:grid;gap:10px;width:min(420px,calc(100vw - 32px));padding:16px 18px;overflow:hidden;background:#123524;border:1px solid #3c9862;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.whatsapp-result.is-error{background:#351a1b;border-color:#aa5b58}
+.whatsapp-result{--color-copy:var(--color-white);position:fixed;z-index:1000;top:100px;right:24px;display:grid;gap:10px;width:min(420px,calc(100vw - 32px));padding:16px 18px;overflow:hidden;background:var(--color-success-bg);border:1px solid var(--color-success-line);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.whatsapp-result.is-error{background:var(--color-error-bg);border-color:var(--color-error-line)}
 .form-status{display:flex;align-items:flex-start;gap:var(--spacing-2);padding-right:24px}
-.form-status svg{flex-shrink:0;color:#7bdfa4}
+.form-status svg{flex-shrink:0;color:var(--color-success)}
 .is-error .form-status svg{color:var(--color-error)}
 .whatsapp-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-3)}
-.whatsapp-actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 16px;background:#172a20;border:1px solid #497a5e;border-radius:var(--radius-pill);color:#fff;font-size:13px;font-weight:600}
-.result-close{position:absolute;right:12px;top:9px;color:#fff;font-size:25px;line-height:1;cursor:pointer}
-.result-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.result-progress{position:absolute;bottom:0;width:100%;height:3px;background:#7bdfa4;transform-origin:left;animation:result-countdown 10s linear forwards}
+.whatsapp-actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 16px;background:var(--color-whatsapp-bg);border:1px solid var(--color-whatsapp-line);border-radius:var(--radius-pill);color:var(--color-white);font-size:13px;font-weight:600}
+.result-close{position:absolute;right:12px;top:9px;color:var(--color-white);font-size:25px;line-height:1;cursor:pointer}
+.result-close:focus-visible{outline:2px solid var(--color-white);outline-offset:3px}
+.result-progress{position:absolute;bottom:0;width:100%;height:3px;background:var(--color-success);transform-origin:left;animation:result-countdown 10s linear forwards}
 @keyframes result-countdown{to{transform:scaleX(0)}}
 @media(max-width:480px){.whatsapp-result{top:80px;right:16px}}
 @media(prefers-reduced-motion:reduce){.result-progress{animation:none}}

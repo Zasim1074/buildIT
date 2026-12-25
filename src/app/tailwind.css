@@ -13,26 +13,57 @@
 
 /* The only place design values are defined. */
 @theme static {
+  /* Primary: red. "button" is a touch deeper, so white text on it reaches 4.5:1. */
+  --color-primary: #f04432;
+  --color-primary-bright: #ff5a46;
+  --color-primary-button: #dc3725;
+  --color-primary-hover: #c22d1d;
+
+  /* Secondary: blue. */
+  --color-secondary: #315cff;
+  --color-secondary-button: #4a66ee;
+
+  /* Backgrounds */
   --color-bg: #08090d;
+  --color-bg-red: #0b080c;
+  --color-bg-blue: #090b13;
   --color-band: #10121a;
   --color-surface: #11141c;
   --color-card: #141720;
-  --color-card-hover: #1a1d27;
-  --color-field: #0c0e14;
-  --color-field-line: #6d7180;
+
+  /* Text and lines */
+  --color-white: #fff;
   --color-text: #f2f0ea;
   --color-copy: #c5c2bd;
   --color-muted: #b6b7bd;
   --color-line: rgba(242, 240, 234, .16);
   --color-card-line: rgba(255, 255, 255, .1);
-  --color-card-line-hover: rgba(255, 255, 255, .3);
-  --color-red: #f04432;
-  --color-red-bright: #ff5a46;
-  /* Behind white text: a touch deeper than the brand red, to reach 4.5:1. */
-  --color-red-fill: #dc3725;
-  --color-blue: #315cff;
-  --color-blue-fill: #4a66ee;
+  --color-picture-line: rgba(255, 255, 255, .14);
+
+  /* Contact section, the light one. The steps in between follow --color-contact: change them together. */
+  --color-contact: #f14432;
+  --gradient-contact: var(--color-white) 30%, #ffebe6 37%, #fbac9c 50%, #f45d4a 62%, var(--color-contact) 70%;
+  --color-contact-muted: #625c58;
+  --color-contact-field: #fdf9f6;
+  --color-contact-field-line: #948a84;
+  --color-contact-error: #b3261e;
+
+  /* Messages */
+  --color-success: #7bdfa4;
+  --color-success-bg: #123524;
+  --color-success-line: #3c9862;
   --color-error: #ffaaa0;
+  --color-error-bg: #351a1b;
+  --color-error-line: #aa5b58;
+  --color-whatsapp-bg: #172a20;
+  --color-whatsapp-line: #497a5e;
+
+  /* Drawn examples: phone frames, and the light screens inside the demos */
+  --color-phone: #1b1e29;
+  --color-demo-ink: #14161f;
+  --color-demo-soft: #565b6b;
+  --color-demo-line: #e2e5ee;
+  --color-demo-tint: #f2f4f9;
 
   --spacing-1: 4px;
   --spacing-2: 8px;
