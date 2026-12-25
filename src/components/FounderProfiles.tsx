@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Linkedin, Mail } from "lucide-react";
-// The photo mirrored, with a little more wall at the sides so all of it fits a card wider than it is tall (jaseem.png is the original).
-import jaseemPortrait from "../../assets/jaseem-wide.png";
+import jaseemPortrait from "../../assets/jaseem.png";
 import dhruvPortrait from "../../assets/dhruv.png";
 import { founders } from "@/data/data";
 
