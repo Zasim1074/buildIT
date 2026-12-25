@@ -1,0 +1,60 @@
+/* ---------- Home: services, all on one screen ---------- */
+/* Phones, tablets and short windows: the heading, then a small grid. */
+.ring-copy p{max-width:460px;margin-top:22px;color:var(--color-copy)}
+.ring-copy .section-link{margin-top:var(--spacing-3);color:var(--color-primary-bright)}
+.ring-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:var(--spacing-6);list-style:none}
+.ring-tiles li{aspect-ratio:1.16}
+@media(min-width:601px){.ring-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}.ring-tiles li{aspect-ratio:1.3}}
+
+.service-tile{position:relative;display:block;height:100%;padding:clamp(12px,1.1vw,20px) clamp(13px,1.2vw,22px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-primary) 34%,transparent),transparent),var(--color-card);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.ring-tiles li:is(:nth-child(2),:nth-child(3),:nth-child(6)) .service-tile{background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-secondary) 38%,transparent),transparent),var(--color-card)}
+.service-tile h3{font-size:clamp(17px,1.35vw,24px);line-height:1.15;font-weight:550;letter-spacing:-.03em}
+/* The picture hangs over the corner of its card. Screenshots and their frames are both 1.6:1, so nothing is cropped. */
+.tile-shot{position:absolute;right:-5%;bottom:-7%;width:80%;aspect-ratio:1.6;overflow:hidden;border:1px solid var(--color-picture-line);border-radius:clamp(7px,.7vw,11px);background:var(--color-surface);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tile-shot img{object-fit:cover;object-position:left top}
+.tile-shot:has(+.tile-phone){right:4%}
+.tile-back{right:auto;left:6%;bottom:9%;width:56%}
+.tile-back+.tile-shot{width:66%}
+.tile-phone{position:absolute;right:-5%;bottom:-9%;width:17%;aspect-ratio:.5;overflow:hidden;border:clamp(2px,.2vw,3px) solid var(--color-phone);border-radius:clamp(7px,.75vw,12px);background:var(--color-surface);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tile-phone img{object-fit:cover;object-position:top}
+/* A phone waits for its screen to arrive, and leaves with it. */
+.tile-shot[data-away]+.tile-phone{opacity:0!important}
+.tile-drawing{position:absolute;right:-5%;bottom:-7%;width:80%;height:auto;font-family:inherit;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.tile-drawing[viewBox="0 0 330 400"]{right:4%;bottom:-8%;width:auto;height:84%}
+
+/* The card under the pointer comes forward and the others step back, as on the opening screen. */
+@media(hover:hover) and (pointer:fine){
+  .service-tile{transition:scale var(--reveal) var(--ease-brand),filter var(--reveal) var(--ease-brand),box-shadow var(--reveal) var(--ease-brand)}
+  .ring-tiles li:has(.service-tile:is(:hover,:focus-visible)){z-index:1}
+  .ring-tiles:has(.service-tile:is(:hover,:focus-visible)) .service-tile:not(:hover,:focus-visible){filter:brightness(.55)}
+  .service-tile:is(:hover,:focus-visible){box-shadow:0 24px 80px color-mix(in srgb,var(--color-primary) 45%,transparent)}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.service-tile:is(:hover,:focus-visible){scale:1.08}}
+
+/* The ring: near-black, lit from behind the heading, with the ribbons running around it and behind the cards. */
+@media(min-width:1025px) and (min-height:600px){
+  #services{scroll-margin-top:0}
+  .services-section{padding-block:0}
+  .ring-stage{position:relative;isolation:isolate;container-type:size;width:100%;max-width:none;height:100svh;overflow:clip;background:radial-gradient(ellipse 44% 56% at 50% 55%,color-mix(in srgb,var(--color-primary) 26%,transparent),transparent)}
+  /* 36px is half the header, so the ring is centred on what is visible. */
+  .ring-stage::before,.ring-stage::after{left:50%;top:calc(50% + 36px);width:62vw;height:calc(100svh - 96px);translate:-50% -50%}
+  .ring-stage::before{--turn:172deg}
+  .ring-stage::after{--turn:352deg}
+  .ring-copy{position:absolute;left:50%;top:calc(50% + 36px);width:min(33cqw,540px);translate:-50% -50%;text-align:center}
+  .ring-copy .accent{display:block}
+  .ring-copy p{max-width:34ch;margin:18px auto 0}
+  .ring-tiles{display:contents}
+  .ring-tiles li{--h:min((100cqh - 200px)/3,15.5cqw);--x:12.5%;position:absolute;top:calc(50% + 36px - var(--h)/2 + var(--row)*(var(--h) + 4cqh));width:calc(var(--h)*1.42);height:var(--h);aspect-ratio:auto}
+  .ring-tiles li:nth-child(odd){left:var(--x)}
+  .ring-tiles li:nth-child(even){right:var(--x)}
+  .ring-tiles li:nth-child(-n+2){--row:-1}
+  .ring-tiles li:nth-child(n+3){--row:0;--x:3.5%}
+  .ring-tiles li:nth-child(n+5){--row:1;--x:12.5%}
+}
+/* It waits half a screen while the cards drift. */
+@media(min-width:1025px) and (min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .service-ring{height:150svh}
+  .ring-stage{position:sticky;top:0}
+}
+/* Anywhere else nothing moves. */
+@media(max-width:1024px),(max-height:599px),(prefers-reduced-motion:reduce),(scripting:none){.ring-tiles li{transform:none!important}}

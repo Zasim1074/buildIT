@@ -60,15 +60,13 @@ main{position:relative}
 .breadcrumbs a:hover{color:var(--color-text)}
 @media(max-width:700px){.page-hero,.detail-hero{padding:125px 0 58px}}
 
-/* ---------- Home: services ---------- */
-.services-intro{display:flex;justify-content:space-between;align-items:end;gap:var(--spacing-5);margin-bottom:var(--spacing-7)}
-@media(min-width:1025px){.services-intro .accent{display:block}}
-.services-intro p{max-width:460px;margin-top:22px;color:var(--color-copy)}
-@media(max-width:700px){
-  .services-intro{display:block;margin-bottom:var(--spacing-6)}
-  .services-intro .section-link{margin-top:var(--spacing-3)}
-}
+/* ---------- Process: heading with its text beside it ---------- */
+.steps-intro{display:flex;justify-content:space-between;align-items:end;gap:var(--spacing-5);margin-bottom:var(--spacing-7)}
+.steps-intro p{max-width:460px;margin-top:22px;color:var(--color-copy)}
+@media(min-width:1025px){.steps-intro .accent{display:block}}
+@media(max-width:700px){.steps-intro{display:block;margin-bottom:var(--spacing-6)}}
 
+/* ---------- Home: questions ---------- */
 @media(min-width:1025px){.faq-layout>:first-child{position:sticky;top:120px;align-self:start}}
 
 /* ---------- About ---------- */
@@ -100,7 +98,7 @@ main{position:relative}
 @media(max-width:700px){.values-list li{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Home: FAQ ---------- */
-/* Built like the service scenes above it: near-black, lit blue behind the list, the ribbons running through the gap and over the list's top edge. */
+/* Built like the other sections: near-black, lit blue behind the list, the ribbons running through the gap and over the list's top edge. */
 .faq-section{isolation:isolate;overflow:clip;border-top:1px solid var(--color-line);background:radial-gradient(ellipse 52% 72% at 72% 52%,color-mix(in srgb,var(--color-secondary) 38%,transparent),transparent),var(--color-bg-blue)}
 @media(min-width:1025px){
   .faq-section::before{--turn:120deg;left:40vw;top:-1vw;width:72vw;height:72vw}

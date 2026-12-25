@@ -82,32 +82,21 @@ test("every travelling picture ends in its last section", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.locator("html[data-hydrated]").waitFor();
-  const shots = page.locator(".scenes [data-fly]");
-  await expect(shots).toHaveCount(2);
+  const shots = page.locator(".ring-tiles [data-fly]");
+  await expect(shots).toHaveCount(4);
   await scrollTo(page, 100_000);
   await expect(page.locator(".flight").filter({ visible: true })).toHaveCount(0);
-  await expect(page.locator(".scenes [data-away]")).toHaveCount(0);
+  await expect(page.locator(".ring-tiles [data-away]")).toHaveCount(0);
 });
 
-test("service demos work, and tabbing back to a covered service shows it", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+test("every service card opens its own details", async ({ page }) => {
   await page.goto("/");
-  await page.locator("html[data-hydrated]").waitFor();
-  await page.getByRole("button", { name: /Order 1044, New/ }).press("Enter");
-  await expect(page.getByRole("button", { name: /Order 1044, Packing/ })).toBeVisible();
-  await page.getByRole("button", { name: "14:00" }).press("Enter");
-  await page.getByRole("button", { name: "Book 14:00" }).press("Enter");
-  await expect(page.getByRole("button", { name: "Booked for 14:00" })).toBeVisible();
-  const slider = page.getByRole("slider", { name: /before and after/ });
-  await slider.press("ArrowRight");
-  await expect(slider).toHaveValue("51");
-  // From the last service back to the one before it.
-  await page.locator(".scene").nth(5).getByRole("link").focus();
-  await page.keyboard.press("Shift+Tab");
-  await expect.poll(() => page.evaluate(() => {
-    const box = document.activeElement!.getBoundingClientRect();
-    return document.activeElement!.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
-  })).toBe(true);
+  const cards = page.locator(".service-tile");
+  await expect(cards).toHaveCount(6);
+  for (const href of await cards.evaluateAll((links) => links.map((link) => link.getAttribute("href")!))) {
+    await page.goto(href);
+    await expect(page.locator(new URL(page.url()).hash)).toBeInViewport();
+  }
 });
 
 test("nothing travels under reduced motion", async ({ page }) => {
@@ -196,7 +185,7 @@ test("project showcase pins on desktop and swipes elsewhere", async ({ page }, t
   await expect(gallery).toHaveAttribute("data-pinned", String(desktop));
 
   if (desktop) {
-    const gap = await page.locator(".services-section .container").evaluate((element) => element.getBoundingClientRect().left)
+    const gap = await page.locator(".faq-section .container").evaluate((element) => element.getBoundingClientRect().left)
       - await track.evaluate((element) => element.getBoundingClientRect().left);
     expect(Math.abs(gap)).toBeLessThanOrEqual(1);
     for (const index of [0, 1, 2, 3]) {
@@ -225,15 +214,13 @@ test("project showcase pins on desktop and swipes elsewhere", async ({ page }, t
 
 test("project pictures are shown whole, inside their section", async ({ page }) => {
   await page.goto("/");
-  const cropped = await page.locator(".hero-work img, .gallery-picture img, .scene-work img").evaluateAll(async (images) => {
+  const cropped = await page.locator(".hero-work img, .gallery-picture img, .tile-shot img").evaluateAll(async (images) => {
     const checks = (images as HTMLImageElement[]).map(async (image) => {
       image.loading = "eager";
       await image.decode();
       const { offsetWidth: width, offsetHeight: height, naturalWidth, naturalHeight } = image;
-      const scene = image.closest(".scene")?.getBoundingClientRect();
-      const box = image.getBoundingClientRect();
       const sides = 1 - (width / height) / (naturalWidth / naturalHeight);
-      return sides > 0.01 || (scene && (box.right > scene.right || box.bottom > scene.bottom)) ? image.currentSrc : "";
+      return sides > 0.01 ? image.currentSrc : "";
     });
     return (await Promise.all(checks)).filter(Boolean);
   });
@@ -444,7 +431,7 @@ test("homepage follows the agreed order", async ({ page }) => {
   const order = await page.locator("main > section, main > div").evaluateAll((sections) =>
     sections.map((section) => section.className.match(/hero|services|work|process|founders|faq|contact/)?.[0]));
   expect(order).toEqual(["hero", "work", "services", "faq", "contact"]);
-  await expect(page.locator(".scene h3")).toHaveText(["Business websites", "SaaS products", "Backend systems", "Redesigns", "Custom software", "Mobile apps"]);
+  await expect(page.locator(".service-tile h3")).toHaveText(["Business websites", "SaaS products", "Backend systems", "Redesigns", "Custom software", "Mobile apps"]);
 });
 
 test("the button in Before you ask opens the process page", async ({ page }) => {

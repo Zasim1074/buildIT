@@ -1,7 +1,12 @@
 /* The closing scene: same near-black and ribbons as the rest, with the strongest red light of the site behind the form. */
 .contact-block{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(48px,5vw,72px);border-top:1px solid var(--color-line);background:radial-gradient(ellipse 58% 82% at 74% 58%,color-mix(in srgb,var(--color-primary) 46%,transparent),transparent),var(--color-bg-red)}
-/* The gap beside the form sits a little further right than the one in the service scenes. */
-.contact-block::after{margin-left:3.2vw}
+/* One ribbon runs through the gap beside the form, one over its top edge. */
+.contact-block::before{--turn:158deg;left:27vw;top:-1vw;width:72vw;height:72vw}
+.contact-block::after{--turn:240deg;left:15.8vw;top:-17vw;width:36vw;height:62vw}
+@media(max-width:1024px){
+  .faq-section::after,.contact-block::after{content:none}
+  .faq-section::before,.contact-block::before{--turn:5deg;left:auto;right:-54vw;top:-62vw;width:88vw;height:88vw}
+}
 .contact-route .contact-block::before,.contact-route .contact-block::after{margin-top:72px}
 .contact-route .contact-block{padding-top:clamp(128px,12vw,176px)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}

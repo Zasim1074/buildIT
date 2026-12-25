@@ -37,7 +37,7 @@ export default function ProcessPage() {
       </section>
       <section className="section process-section" aria-labelledby="steps-heading">
         <Container>
-          <Reveal className="services-intro">
+          <Reveal className="steps-intro">
             <h2 id="steps-heading">Six steps, <span className="accent">one example.</span></h2>
             <p>Follow a made-up pottery studio from three complaints to a working site. Your project takes the same steps.</p>
           </Reveal>

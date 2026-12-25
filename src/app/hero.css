@@ -1,6 +1,6 @@
 /* Ribbons: a thin slice of a ring in brand red running into blue, with its glow in the same mask.
    --turn aims the coloured part, --band is its thickness. */
-.spotlight::after,.hero-inner::before,.hero-inner::after,.scene::before,.scene::after,.founders-section::before,.process-hero figure::before,.faq-section::before,.faq-section::after,.contact-block::before,.contact-block::after{
+.spotlight::after,.hero-inner::before,.hero-inner::after,.ring-stage::before,.ring-stage::after,.founders-section::before,.process-hero figure::before,.faq-section::before,.faq-section::after,.contact-block::before,.contact-block::after{
   --band:clamp(24px,3.8vw,58px);--halo:clamp(20px,3.4vw,54px);
   content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
   background:conic-gradient(from var(--turn,190deg),transparent 0 41%,var(--color-primary) 57%,var(--color-primary-bright) 61%,var(--color-secondary) 65%,transparent 69%);
@@ -35,15 +35,15 @@
 .hero-hidden{position:absolute;left:6%;bottom:18%;width:70%;aspect-ratio:1.6;border-radius:16px;pointer-events:none}
 .hero-phone{right:1%;bottom:0;width:25%;aspect-ratio:.5;border:5px solid var(--color-phone);border-radius:clamp(14px,1.5vw,22px)}
 
-/* The picture under the pointer comes to the top, whole frame and all, and the others step back. Shared with the services scenes.
+/* The picture under the pointer comes to the top, whole frame and all, and the others step back.
    It grows from its bottom edge, so it never slips out from under the pointer. */
 @media(hover:hover) and (pointer:fine){
-  :is(.hero-work,.scene-work) .hero-screen{transform-origin:50% 100%;transition:scale var(--reveal) var(--ease-brand),filter var(--reveal) var(--ease-brand),box-shadow var(--reveal) var(--ease-brand),border-color var(--reveal) var(--ease-brand)}
-  :is(.hero-work,.scene-work):has(.hero-screen:is(:hover,:focus-visible)) .hero-screen{filter:brightness(.6)}
-  :is(.hero-work,.scene-work) .hero-screen:is(:hover,:focus-visible){z-index:1;filter:brightness(1)!important;border-color:transparent;background-clip:padding-box;box-shadow:0 30px 90px color-mix(in srgb,var(--color-primary) 45%,transparent)}
-  :is(.hero-work,.scene-work) .hero-phone:is(:hover,:focus-visible){border-color:var(--color-phone);box-shadow:0 30px 90px color-mix(in srgb,var(--color-secondary) 55%,transparent)}
+  .hero-work .hero-screen{transform-origin:50% 100%;transition:scale var(--reveal) var(--ease-brand),filter var(--reveal) var(--ease-brand),box-shadow var(--reveal) var(--ease-brand),border-color var(--reveal) var(--ease-brand)}
+  .hero-work:has(.hero-screen:is(:hover,:focus-visible)) .hero-screen{filter:brightness(.6)}
+  .hero-work .hero-screen:is(:hover,:focus-visible){z-index:1;filter:brightness(1)!important;border-color:transparent;background-clip:padding-box;box-shadow:0 30px 90px color-mix(in srgb,var(--color-primary) 45%,transparent)}
+  .hero-work .hero-phone:is(:hover,:focus-visible){border-color:var(--color-phone);box-shadow:0 30px 90px color-mix(in srgb,var(--color-secondary) 55%,transparent)}
 }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){:is(.hero-work,.scene-work) .hero-screen:is(:hover,:focus-visible){scale:1.045}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-work .hero-screen:is(:hover,:focus-visible){scale:1.045}}
 
 @media(max-width:1024px){
   /* On small screens it stays in the corner, above the headline. */
