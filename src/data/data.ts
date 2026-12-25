@@ -36,7 +36,7 @@ export const hero = {
   primaryCta: "Discuss your project", secondaryCta: "View our work",
 };
 
-export const about = "Build IT is a two-founder studio creating websites, digital products and software. We work closely with you from the first conversation to the final handover. We listen first, make every detail count and build for the real world.";
+export const about = "We’re a two-person studio creating websites, digital products and software. We work closely with you from the first conversation to the final handover. We listen first, make every detail count and build for the real world.";
 
 const saasService: Service = {
   slug: "saas-development",
@@ -159,7 +159,7 @@ const legacyServices: Service[] = [
 ];
 
 export const businessValues = [
-  { title:"You work with the founders", description:"We handle discovery, technical decisions, delivery and communication ourselves, so nothing gets lost in between." },
+  { title:"Work directly with us", description:"We handle discovery, technical decisions, delivery and communication ourselves, so nothing gets lost in between." },
   { title:"Business before technology", description:"We start with the result your business needs, then choose the simplest technical approach that can deliver it." },
   { title:"Built to change", description:"Clear structure and documented decisions make your product easier to extend after the first release." },
   { title:"Honest delivery", description:"You see the trade-offs, risks and progress as we go. If we don’t know something yet, we say so." },
@@ -265,14 +265,14 @@ export const processSteps = [
 
 export const faqs = [
   { question:"What kinds of projects are a good fit?", answer:"Projects where software has a clear business job: generating demand, improving an operation, launching a product or adding a well-defined AI capability." },
-  { question:"Who will we work with?", answer:"Directly with the two founders. Technical decisions stay with Jaseem; discovery, communication and coordination stay with Dhruv." },
+  { question:"Who will we work with?", answer:"Directly with us. Technical decisions stay with Jaseem; discovery, communication and coordination stay with Dhruv." },
   { question:"Can you work with an existing product?", answer:"Yes. We can audit an existing codebase, stabilize it and improve it incrementally when a full rebuild is not justified." },
   { question:"How much will it cost, and how long will it take?", answer:"It depends on the scope, so we don’t publish a price list. We agree the scope, timing and cost with you before any work begins." },
   { question:"What happens after launch?", answer:"We release carefully, document the system and stay available for support after launch." },
   { question:"How do engagements begin?", answer:"With a focused conversation about the business problem, users, current systems, constraints and desired outcome. We then recommend a practical next step." },
 ];
 
-export const nextSteps = ["Tell us the problem", "A founder replies", "We talk it through", "We agree scope, timing and cost"];
+export const nextSteps = ["Tell us the problem", "We reply", "We talk it through", "We agree scope, timing and cost"];
 
 export const inquiry = {
   heading:"Let’s build the right thing, properly.",

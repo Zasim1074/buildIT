@@ -22,11 +22,11 @@ export const pageSeo = {
   },
   about: {
     title: "About Our Technology Studio",
-    description: "Meet the two-person founding team behind Build IT and learn how we approach product design, software engineering and delivery.",
+    description: "Meet the two of us behind Build IT and learn how we approach product design, software engineering and delivery.",
   },
   contact: {
     title: "Discuss Your Software Project",
-    description: "Tell Build IT about your website, custom software, or mobile application project and receive a practical next step from the founding team.",
+    description: "Tell us about your website, custom software or mobile application project, and we will reply with a practical next step.",
   },
 } satisfies Record<"home" | "services" | "work" | "process" | "about" | "contact", SeoEntry>;
 
