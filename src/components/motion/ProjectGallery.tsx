@@ -24,7 +24,7 @@ function Card({ project, index, count, at, pinned, active, near, onFocus }: Card
   const media = {
     y: useTransform(depth, (value) => value < 0 ? `${value * 150}%` : `${Math.min(2, value) * -4.6}%`),
     scale: useTransform(depth, (value) => 1 - clamp(value / 2) * 0.12),
-    filter: useTransform(depth, (value) => `brightness(${1 - clamp(value / 2) * 0.3})`),
+    filter: useTransform(depth, (value) => `brightness(${1 - clamp(value / 2) * 0.6})`),
     opacity: useTransform(depth, (value) => clamp(3 - value)),
   };
   const zIndex = useTransform(depth, (value) => count - Math.ceil(value));

@@ -15,11 +15,13 @@ export const site = {
 export const brand = {
   concept: "Sharp, modern and technical—built to feel like a premium software engineering company.",
   logo: { symbol: "Geometric B", wordmark: "Build IT", clearSpace: "One symbol width" },
-  colorOrder: ["red", "white", "black"],
+  colorRatio: { signalRed: 60, electricBlue: 30, warmWhite: 10 },
   colors: {
-    red: "#F14432",
-    white: "#FFFFFF",
-    black: "#0B0B0D",
+    warmWhite: "#F2F0EA",
+    electricBlue: "#315CFF",
+    signalRed: "#F04432",
+    midnight: "#07080B",
+    surface: "#0E1118",
   },
 } as const;
 

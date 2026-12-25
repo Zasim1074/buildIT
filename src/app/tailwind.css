@@ -13,23 +13,26 @@
 
 /* The only place design values are defined. */
 @theme static {
-  /* Red first, white second, black third: black is for words and the footer only. */
-  --color-red: #f14432;
-  --color-bg: #fff;
-  --color-text: #0b0b0d;
-  /* Red for small words, or behind them: the brand red reaches 4.5:1 only from 19px bold. */
-  --color-red-text: #d12f1e;
-  --color-red-soft: #ff7d6d;
-  --color-red-pale: #ffc4bb;
-  --color-band: #fff5f3;
-  --color-surface: #f7f2f1;
-  --color-copy: #3d3a3a;
-  --color-muted: #575150;
-  --color-line: rgba(11, 11, 13, .15);
-  --color-error: #b3261e;
-  /* 30% white, 40% blend, 30% red. */
-  --wash: #fff 30%, #ffebe6 37%, #fbac9c 50%, #f45d4a 62%, #f14432 70%;
-  --shadow-picture: 0 30px 70px rgba(70, 14, 6, .26);
+  --color-bg: #08090d;
+  --color-band: #10121a;
+  --color-surface: #11141c;
+  --color-card: #141720;
+  --color-card-hover: #1a1d27;
+  --color-field: #0c0e14;
+  --color-field-line: #6d7180;
+  --color-text: #f2f0ea;
+  --color-copy: #c5c2bd;
+  --color-muted: #b6b7bd;
+  --color-line: rgba(242, 240, 234, .16);
+  --color-card-line: rgba(255, 255, 255, .1);
+  --color-card-line-hover: rgba(255, 255, 255, .3);
+  --color-red: #f04432;
+  --color-red-bright: #ff5a46;
+  /* Behind white text: a touch deeper than the brand red, to reach 4.5:1. */
+  --color-red-fill: #dc3725;
+  --color-blue: #315cff;
+  --color-blue-fill: #4a66ee;
+  --color-error: #ffaaa0;
 
   --spacing-1: 4px;
   --spacing-2: 8px;

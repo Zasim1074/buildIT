@@ -25,7 +25,7 @@
 .work-card>span{font-size:14px;color:var(--color-muted)}
 .work-card h2{margin:var(--spacing-1) 0 var(--spacing-2)}
 .work-card p{max-width:560px;color:var(--color-copy)}
-.project-visual{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--color-line);border-radius:var(--radius-card);background:var(--color-surface)}
+.project-visual{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:var(--radius-card);background:var(--color-surface)}
 .work-grid>:is(:first-child,:last-child:nth-child(even)) .project-visual{aspect-ratio:16/9}
 .project-screenshot{object-fit:cover;object-position:top center}
 @media(max-width:700px){.work-grid{grid-template-columns:minmax(0,1fr)}.work-grid>* .project-visual{aspect-ratio:16/10!important}}

@@ -7,7 +7,7 @@
 /* The stage stays put while the pages inside the two frames scroll. */
 .tour{position:relative;height:300svh}
 .tour-stage{position:sticky;top:0;display:flex;align-items:center;height:100svh}
-.tour-desktop,.tour-phone{container-type:size;overflow:hidden;background:var(--color-surface);box-shadow:var(--shadow-picture)}
+.tour-desktop,.tour-phone{container-type:size;overflow:hidden;background:var(--color-surface);box-shadow:0 30px 90px rgba(0,0,0,.5)}
 .tour-desktop{width:min(86%,calc(82svh*1.6));aspect-ratio:1.6;border-radius:var(--radius-card)}
 .tour-phone{position:absolute;right:0;bottom:7svh;width:clamp(170px,19%,250px);aspect-ratio:.47;border:6px solid #1b1e29;border-radius:34px}
 .tour-page img{display:block;width:100%;height:auto}
@@ -41,7 +41,7 @@
 .case-decision p{max-width:34em}
 .case-decision:not(:has(img)){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;padding-top:var(--spacing-6);border-top:1px solid var(--color-line)}
 .case-decisions:has(>.case-decision:not(:has(img))+.case-decision:not(:has(img)))>.case-decision:not(:has(img))+.case-decision:not(:has(img)){margin-top:calc(-.5*clamp(64px,9vw,128px))}
-.case-picture{overflow:hidden;border:1px solid var(--color-line);border-radius:var(--radius-card);background:var(--color-surface)}
+.case-picture{overflow:hidden;border-radius:var(--radius-card);background:var(--color-surface)}
 .case-picture img{display:block;width:100%;height:auto}
 /* A tall picture, such as a form, keeps a sensible size. */
 .case-picture[data-tall]{justify-self:center;width:min(100%,520px)}
