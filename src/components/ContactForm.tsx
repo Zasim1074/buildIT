@@ -113,7 +113,7 @@ export function ContactForm() {
           aria-invalid={error === "description" || undefined}
           aria-describedby={error === "description" ? "description-error" : undefined}
           maxLength={5000}
-          rows={4}
+          rows={3}
           placeholder="What are you building, who is it for, and what needs to change?"
         />
       </label>
