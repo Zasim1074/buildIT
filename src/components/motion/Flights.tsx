@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { pinQuery } from "@/components/motion/ProjectGallery";
+import { fade } from "@/components/motion/tokens";
 
 // Two elements with the same data-fly are two stops of one picture. Between them a copy travels,
 // placed only by scroll position, so scrolling up plays it backwards. Without JavaScript or with
@@ -126,7 +127,7 @@ export function Flights() {
         style.height = `${height}px`;
         style.transform = `translate3d(${x}px,${y}px,0)`;
         style.borderRadius = `${mix(parseFloat(from.borderTopLeftRadius), parseFloat(to.borderTopLeftRadius), size)}px`;
-        style.filter = `brightness(${mix(brightness(from), brightness(to), size)})`;
+        style.filter = fade(mix(brightness(from), brightness(to), size));
         (hop.ghost.lastElementChild as HTMLElement).style.opacity = String(ease(clamp((progress - 0.3) / 0.5)));
       }
       away.forEach((value, stop) => stop.toggleAttribute("data-away", value));

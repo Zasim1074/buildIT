@@ -7,7 +7,7 @@ main{flex:1}
 button,a{touch-action:manipulation}
 #services,#work,#contact{scroll-margin-top:88px}
 @media(max-width:600px){#services,#work,#contact{scroll-margin-top:72px}}
-:focus-visible{outline:2px solid var(--color-white);outline-offset:4px}
+:focus-visible{outline:2px solid var(--color-text);outline-offset:4px}
 .skip-link{position:fixed;z-index:1000;top:12px;left:12px;padding:10px 14px;background:var(--color-text);color:var(--color-bg);transform:translateY(-160%)}
 .skip-link:focus{transform:none}
 .container{width:min(calc(100% - 96px),1320px);margin-inline:auto}
@@ -21,8 +21,8 @@ main h3{font-size:var(--text-h3);line-height:1.2;font-weight:650;letter-spacing:
 main p,main li{font-size:var(--text-body);line-height:1.65}
 .accent{color:var(--color-primary)}
 .eyebrow,.hero-label,.breadcrumbs,.footer-label{font-size:var(--text-small);letter-spacing:0;font-weight:600;color:var(--color-muted)}
-.eyebrow{display:block;color:var(--color-primary)}
-.section-link{color:var(--color-primary);display:inline-flex;align-items:center;gap:var(--spacing-2);min-height:44px;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:7px}
+.eyebrow{display:block;color:var(--color-primary-text)}
+.section-link{color:var(--color-primary-text);display:inline-flex;align-items:center;gap:var(--spacing-2);min-height:44px;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:7px}
 .section-link:hover{text-decoration-thickness:2px}
 
 /* ---------- Sections ---------- */
@@ -32,13 +32,13 @@ main p,main li{font-size:var(--text-body);line-height:1.65}
 /* ---------- Pictures that travel between sections ---------- */
 main{position:relative}
 .flights{position:absolute;inset:0;z-index:5;overflow:clip;pointer-events:none}
-.flight{position:absolute;left:0;top:0;visibility:hidden;contain:strict;will-change:transform;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.flight{position:absolute;left:0;top:0;visibility:hidden;contain:strict;will-change:transform;overflow:hidden;box-shadow:0 20px 50px var(--color-shadow)}
 [data-away]{opacity:0!important;pointer-events:none}
 
 /* ---------- Buttons ---------- */
 .button,.submit-button{min-height:48px;padding:0 var(--spacing-5);border-radius:var(--radius-pill);font-size:15px;font-weight:650;gap:var(--spacing-3)}
 .button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--color-line);letter-spacing:.01em}
-.button-ghost:hover{background:rgba(255,255,255,.08)}
+.button-ghost:hover{background:var(--color-hover)}
 .button-primary,.submit-button{background:var(--color-primary-button);border:1px solid var(--color-primary-button);color:var(--color-white);box-shadow:0 12px 40px color-mix(in srgb,var(--color-primary) 23%,transparent)}
 .button-primary:hover,.submit-button:hover{background:var(--color-primary-hover);border-color:var(--color-primary-hover)}
 .button,.submit-button,.nav-cta{transition:transform var(--hover) var(--ease-brand),background-color var(--hover),border-color var(--hover)}
@@ -70,7 +70,7 @@ main{position:relative}
 @media(min-width:1025px){.faq-layout>:first-child{position:sticky;top:120px;align-self:start}}
 
 /* ---------- About ---------- */
-.founders-section{isolation:isolate;overflow:clip;position:relative;padding-block:calc(72px + clamp(40px,5vw,72px)) clamp(64px,7vw,104px);background:radial-gradient(ellipse 50% 70% at 72% 40%,color-mix(in srgb,var(--color-primary) 20%,transparent),transparent)}
+.founders-section{isolation:isolate;overflow:clip;position:relative;padding-block:calc(72px + clamp(40px,5vw,72px)) clamp(64px,7vw,104px);background:radial-gradient(ellipse 50% 70% at 72% 40%,color-mix(in srgb,var(--color-glow-red) 20%,transparent),transparent)}
 .founders-section::before{--turn:158deg;left:46%;top:34px;width:max(56vw,760px);height:max(56vw,760px)}
 .founders-layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,2fr);gap:clamp(32px,4.4vw,72px)}
 .founders-intro{display:flex;flex-direction:column;justify-content:space-between;gap:var(--spacing-6)}
@@ -85,7 +85,7 @@ main{position:relative}
 .portrait::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--color-card) 88%)}
 .founder-text{position:relative;display:flex;flex:1;flex-direction:column;margin-top:-34px;padding:0 clamp(18px,1.8vw,26px) clamp(18px,1.6vw,24px)}
 .founder-text h2{font-size:clamp(24px,2.1vw,31px);font-weight:500;letter-spacing:-.04em}
-.founder-text b{margin:var(--spacing-1) 0 var(--spacing-3);font-size:14px;font-weight:600;color:var(--color-primary)}
+.founder-text b{margin:var(--spacing-1) 0 var(--spacing-3);font-size:14px;font-weight:600;color:var(--color-primary-text)}
 .founder-text p{color:var(--color-copy);line-height:1.55}
 .founder-profile-links{display:flex;flex-wrap:wrap;gap:var(--spacing-2);margin-top:auto;padding-top:var(--spacing-4)}
 .founder-profile-links a{display:inline-flex;align-items:center;gap:var(--spacing-2);min-height:44px;padding:0 18px;border:1px solid var(--color-line);border-radius:var(--radius-pill);font-size:14px;font-weight:600;transition:background-color var(--hover),border-color var(--hover)}
@@ -98,8 +98,8 @@ main{position:relative}
 @media(max-width:700px){.values-list li{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Home: FAQ ---------- */
-/* Built like the other sections: near-black, lit blue behind the list, the ribbons running through the gap and over the list's top edge. */
-.faq-section{isolation:isolate;overflow:clip;border-top:1px solid var(--color-line);background:radial-gradient(ellipse 52% 72% at 72% 52%,color-mix(in srgb,var(--color-secondary) 38%,transparent),transparent),var(--color-bg-blue)}
+/* Built like the other sections: near-white, lit blue behind the list, the ribbons running through the gap and over the list's top edge. */
+.faq-section{isolation:isolate;overflow:clip;border-top:1px solid var(--color-line);background:radial-gradient(ellipse 52% 72% at 72% 52%,color-mix(in srgb,var(--color-glow-blue) 38%,transparent),transparent),var(--color-bg-blue)}
 @media(min-width:1025px){
   .faq-section::before{--turn:120deg;left:40vw;top:-1vw;width:72vw;height:72vw}
   .faq-section::after{--turn:64deg;left:34vw;top:-5vw;width:66vw;height:66vw}
@@ -117,12 +117,12 @@ main{position:relative}
 @media(max-width:900px){.faq-layout{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Footer ---------- */
-footer{position:relative;z-index:1;padding:48px 0 18px;background:var(--color-surface);border-top:1px solid var(--color-line)}
+footer{position:relative;z-index:1;padding:48px 0 18px;background:var(--color-band);border-top:1px solid var(--color-line)}
 .footer-grid{display:grid;grid-template-columns:1.5fr .8fr 1fr 1.1fr;gap:24px clamp(32px,5vw,80px);align-items:start}
 .footer-grid>div{display:flex;flex-direction:column;align-items:flex-start}
 .footer-label{margin-bottom:var(--spacing-2);color:var(--color-copy)}
 .footer-grid>div>a:not(.brand){display:inline-flex;align-items:center;min-height:44px;color:var(--color-text);font-size:15px;transition:color var(--hover)}
-.footer-grid>div>a:not(.brand):hover{color:var(--color-white);text-decoration:underline;text-underline-offset:5px}
+.footer-grid>div>a:not(.brand):hover{text-decoration:underline;text-underline-offset:5px}
 .footer-lead p{max-width:290px;margin:var(--spacing-4) 0;color:var(--color-copy);font-size:15px;line-height:1.7}
 .footer-grid>div>.footer-cta:not(.brand){gap:22px;margin-top:4px;padding:12px 18px;border:1px solid var(--color-line);border-radius:var(--radius-pill);font-size:14px}
 .footer-cta span{color:var(--color-text);font-size:18px}

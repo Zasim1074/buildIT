@@ -13,32 +13,39 @@
 
 /* The only place design values are defined. */
 @theme static {
-  /* Primary: red. "button" is a touch deeper, so white text on it reaches 4.5:1. */
+  /* Primary: red. "button" and "text" are deeper: white text on the one, and small red words on white, reach 4.5:1. */
   --color-primary: #f04432;
   --color-primary-bright: #ff5a46;
   --color-primary-button: #dc3725;
   --color-primary-hover: #c22d1d;
+  --color-primary-text: #bf2919;
 
   /* Secondary: blue. */
   --color-secondary: #315cff;
   --color-secondary-button: #4a66ee;
 
+  /* The soft light behind the main item of a section, and in the corner of a card */
+  --color-glow-red: #ff8b78;
+  --color-glow-blue: #86a0ff;
+
   /* Backgrounds */
-  --color-bg: #08090d;
-  --color-bg-red: #0b080c;
-  --color-bg-blue: #090b13;
-  --color-band: #10121a;
-  --color-surface: #11141c;
-  --color-card: #141720;
+  --color-bg: #fafafc;
+  --color-bg-red: #fcfafa;
+  --color-bg-blue: #f8f9fe;
+  --color-band: #f1f2f7;
+  --color-surface: #fff;
+  --color-card: #fff;
+  --color-hover: rgba(20, 22, 31, .06);
 
   /* Text and lines */
   --color-white: #fff;
-  --color-text: #f2f0ea;
-  --color-copy: #c5c2bd;
-  --color-muted: #b6b7bd;
-  --color-line: rgba(242, 240, 234, .16);
-  --color-card-line: rgba(255, 255, 255, .1);
-  --color-picture-line: rgba(255, 255, 255, .14);
+  --color-text: #14161f;
+  --color-copy: #464a58;
+  --color-muted: #5a5e6d;
+  --color-line: rgba(20, 22, 31, .14);
+  --color-card-line: rgba(20, 22, 31, .1);
+  --color-picture-line: rgba(20, 22, 31, .12);
+  --color-shadow: rgba(38, 24, 44, .14);
 
   /* The contact form: red glass from deep to bright, lit violet from the top right, with darker fields */
   --color-form-deep: #b83530;
@@ -51,14 +58,14 @@
   --color-placeholder: rgba(255, 255, 255, .76);
 
   /* Messages */
-  --color-success: #7bdfa4;
-  --color-success-bg: #123524;
-  --color-success-line: #3c9862;
-  --color-error: #ffaaa0;
-  --color-error-bg: #351a1b;
-  --color-error-line: #aa5b58;
-  --color-whatsapp-bg: #172a20;
-  --color-whatsapp-line: #497a5e;
+  --color-success: #1b7a45;
+  --color-success-bg: #eaf8f0;
+  --color-success-line: #8fd0ab;
+  --color-error: #a8200f;
+  --color-error-bg: #fff1ef;
+  --color-error-line: #ffc9c2;
+  --color-whatsapp-bg: #d9f2e3;
+  --color-whatsapp-line: #7fc39c;
 
   /* Drawn examples: phone frames, and the light screens inside the demos */
   --color-phone: #1b1e29;
@@ -92,6 +99,10 @@
   /* Motion. Values mirror src/components/motion/tokens.ts. */
   --ease-brand: cubic-bezier(.22, 1, .36, 1);
   --hover: .2s;
+
+  /* What is not pointed at fades toward the page. contrast() and brightness() together mix a picture with white. */
+  --faded: contrast(.38) brightness(1.45);
+  --set-back: contrast(.67) brightness(1.2);
   --reveal: .6s;
   --hero: .9s;
 }

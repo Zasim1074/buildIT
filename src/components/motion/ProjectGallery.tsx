@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useInView, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
+import { fade } from "@/components/motion/tokens";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import type { Project } from "@/types";
 
@@ -24,7 +25,7 @@ function Card({ project, index, count, at, pinned, active, near, onFocus }: Card
   const media = {
     y: useTransform(depth, (value) => value < 0 ? `${value * 150}%` : `${Math.min(2, value) * -4.6}%`),
     scale: useTransform(depth, (value) => 1 - clamp(value / 2) * 0.12),
-    filter: useTransform(depth, (value) => `brightness(${1 - clamp(value / 2) * 0.6})`),
+    filter: useTransform(depth, (value) => fade(1 + clamp(value / 2) * 0.6)),
     opacity: useTransform(depth, (value) => clamp(3 - value)),
   };
   const zIndex = useTransform(depth, (value) => count - Math.ceil(value));

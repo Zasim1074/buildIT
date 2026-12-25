@@ -24,16 +24,16 @@
     ]
   },
   "design": {
-    "colorMode": "dark",
+    "colorMode": "light",
     "colors": {
       "--color-muted": {
-        "value": "#b6b7bd",
+        "value": "#5a5e6d",
         "source": "src/app/tailwind.css"
       }
     },
     "typography": {
       "--color-text": {
-        "value": "#f2f0ea",
+        "value": "#14161f",
         "source": "src/app/tailwind.css"
       }
     },
@@ -65,7 +65,7 @@
   },
   "constraints": {
     "must": [
-      "Preserve the Build IT red-led dark technical identity",
+      "Preserve the Build IT red-led technical identity on a light canvas",
       "Use existing tokens and primitives before adding alternatives",
       "Maintain visible focus, keyboard access, and reduced-motion support"
     ],
@@ -77,8 +77,8 @@
   },
   "decisions": [
     {
-      "decision": "Retain the existing editorial dark visual direction instead of adopting generic luxury or glass recommendations.",
-      "reason": "The red, electric-blue, and warm-white system is distinctive and aligned with a technical studio."
+      "decision": "Retain the existing editorial visual direction, on a light canvas, instead of adopting generic luxury or glass recommendations.",
+      "reason": "The red, electric-blue, and ink-on-white system is distinctive and aligned with a technical studio."
     },
     {
       "decision": "Prefer existing project primitives over catalog imports.",

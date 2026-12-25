@@ -1,5 +1,5 @@
 /* ---------- Services page: choose a service, read all of it, on one screen ---------- */
-.services-hero{--glow:color-mix(in srgb,var(--color-primary) 26%,transparent);position:relative;isolation:isolate;overflow:clip;padding-block:clamp(96px,13svh,124px) var(--spacing-8);background:var(--color-bg-red) radial-gradient(ellipse 56% 60% at 72% 50%,var(--glow),transparent)}
+.services-hero{--glow:color-mix(in srgb,var(--color-glow-red) 26%,transparent);position:relative;isolation:isolate;overflow:clip;padding-block:clamp(96px,13svh,124px) var(--spacing-8);background:var(--color-bg-red) radial-gradient(ellipse 56% 60% at 72% 50%,var(--glow),transparent)}
 .services-hero::before{--turn:92deg;right:-46vw;top:-30vw;width:92vw;aspect-ratio:1}
 .desk-panels::before,.desk-panels::after{display:none}
 .service-desk{display:grid;gap:var(--spacing-5)}
@@ -12,12 +12,12 @@
 .desk-tabs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-2)}
 @media(min-width:601px){.desk-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .desk-tabs button{min-height:52px;padding:8px 14px;border:1px solid var(--color-card-line);border-radius:12px;background:var(--color-card);color:var(--color-copy);font-size:16px;font-weight:550;letter-spacing:-.02em;line-height:1.2;text-align:left;cursor:pointer;transition:color var(--hover),background-color var(--hover),border-color var(--hover)}
-.desk-tabs button[aria-selected=true]{border-color:var(--color-primary);background:color-mix(in srgb,var(--color-primary) 30%,var(--color-card));color:var(--color-white)}
+.desk-tabs button[aria-selected=true]{border-color:var(--color-primary);background:color-mix(in srgb,var(--color-glow-red) 30%,var(--color-card));color:var(--color-text)}
 .desk-tabs small{display:none}
 
-.desk-panels{display:grid;border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:var(--color-card);box-shadow:0 40px 110px rgba(0,0,0,.6)}
-.desk-panel{--tone:var(--color-primary);container:service-panel/inline-size;grid-area:1/1;padding:clamp(16px,2.3vw,34px);border-radius:inherit;background:radial-gradient(ellipse 70% 62% at 100% 0,color-mix(in srgb,var(--tone) 30%,transparent),transparent);scroll-margin-top:88px}
-.desk-panel:nth-child(even){--tone:var(--color-secondary)}
+.desk-panels{display:grid;border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:var(--color-card);box-shadow:0 24px 70px var(--color-shadow)}
+.desk-panel{--tone:var(--color-glow-red);container:service-panel/inline-size;grid-area:1/1;padding:clamp(16px,2.3vw,34px);border-radius:inherit;background:radial-gradient(ellipse 70% 62% at 100% 0,color-mix(in srgb,var(--tone) 30%,transparent),transparent);scroll-margin-top:88px}
+.desk-panel:nth-child(even){--tone:var(--color-glow-blue)}
 .desk-top{display:grid;gap:var(--spacing-5)}
 /* On a phone the picture comes first, right under the button that was pressed. */
 .desk-picture{order:-1}
@@ -26,16 +26,16 @@
 .desk-panel h3{margin-bottom:var(--spacing-2);color:var(--color-muted);font-size:14px;font-weight:500;letter-spacing:0}
 .desk-get ul{display:grid;gap:7px;list-style:none;line-height:1.4}
 .desk-get li{display:grid;grid-template-columns:28px 1fr}
-.desk-get svg{margin-top:2px;color:var(--color-primary-bright)}
+.desk-get svg{margin-top:2px;color:var(--color-primary-text)}
 .desk-who p{color:var(--color-copy);line-height:1.5;text-wrap:pretty}
 
 /* Screenshots keep their own shape, 1.6 to 1, so nothing is cropped. */
 .desk-picture{position:relative;isolation:isolate;aspect-ratio:1.6;margin:0 3% 3% 0}
-.desk-shot{position:absolute;right:0;bottom:0;width:100%;aspect-ratio:1.6;overflow:hidden;border:1px solid var(--color-picture-line);border-radius:12px;background:var(--color-surface);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.desk-shot{position:absolute;right:0;bottom:0;width:100%;aspect-ratio:1.6;overflow:hidden;border:1px solid var(--color-picture-line);border-radius:12px;background:var(--color-surface);box-shadow:0 18px 44px var(--color-shadow)}
 .desk-shot img{object-fit:cover;object-position:left top}
 .desk-picture[data-pair] .desk-shot{width:80%}
-.desk-picture[data-pair] .desk-back{inset:0 auto auto 0;filter:brightness(.6)}
-.desk-phone{position:absolute;right:-3%;bottom:-6%;width:17%;aspect-ratio:.5;overflow:hidden;border:3px solid var(--color-phone);border-radius:12px;background:var(--color-surface);box-shadow:0 14px 34px rgba(0,0,0,.5);pointer-events:none}
+.desk-picture[data-pair] .desk-back{inset:0 auto auto 0;filter:var(--set-back)}
+.desk-phone{position:absolute;right:-3%;bottom:-6%;width:17%;aspect-ratio:.5;overflow:hidden;border:3px solid var(--color-phone);border-radius:12px;background:var(--color-surface);box-shadow:0 14px 34px var(--color-shadow);pointer-events:none}
 .desk-phone img{object-fit:cover;object-position:top}
 .desk-picture .tile-drawing{right:0;bottom:0;width:100%}
 .desk-picture .tile-drawing[viewBox="0 0 330 400"]{right:50%;bottom:-2%;width:auto;height:104%;translate:50% 0}
@@ -82,10 +82,10 @@
   .desk-tabs{--row:calc(100%/var(--count));grid-area:tabs;align-self:start;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:0}
   .desk-tabs button,.desk-tabs button[aria-selected=true]{position:relative;min-height:60px;padding:8px 16px 8px 20px;border:0;background:none;font-size:20px}
   .desk-tabs small{display:block;margin-top:2px;color:var(--color-muted);font-size:14px;font-weight:400;letter-spacing:0}
-  .desk-tabs button:hover{color:var(--color-white)}
+  .desk-tabs button:hover{color:var(--color-text)}
   .desk-tabs [aria-selected=true] small{color:var(--color-copy)}
   /* One marker slides to the chosen row. */
-  .desk-tabs::before{content:"";position:absolute;inset:0 0 auto;height:var(--row);translate:0 calc(var(--active)*100%);border-radius:12px;background:linear-gradient(var(--color-primary),var(--color-primary)) 0 50%/3px 56% no-repeat,linear-gradient(90deg,color-mix(in srgb,var(--color-primary) 30%,transparent),transparent)}
+  .desk-tabs::before{content:"";position:absolute;inset:0 0 auto;height:var(--row);translate:0 calc(var(--active)*100%);border-radius:12px;background:linear-gradient(var(--color-primary),var(--color-primary)) 0 50%/3px 56% no-repeat,linear-gradient(90deg,color-mix(in srgb,var(--color-glow-red) 34%,transparent),transparent)}
   .desk-panel{display:flex;flex-direction:column;scroll-margin-top:200px}
   .desk-steps{margin-top:auto;padding-top:var(--spacing-5)}
   .desk-next{display:none}
@@ -101,7 +101,7 @@
 
 @media(hover:hover) and (pointer:fine){
   .desk-shot{transition:filter var(--reveal) var(--ease-brand),scale var(--reveal) var(--ease-brand)}
-  .desk-picture:has(.desk-shot:hover) .desk-shot:not(:hover){filter:brightness(.5)}
+  .desk-picture:has(.desk-shot:hover) .desk-shot:not(:hover){filter:var(--faded)}
   .desk-picture[data-pair] .desk-shot:hover{z-index:1;filter:none}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -120,7 +120,7 @@
 @keyframes desk-line{from{scale:0}}
 
 /* ---------- Work page: two rows of two, each with the real page inside ---------- */
-.work-page{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(96px,13svh,124px) var(--spacing-section);background:var(--color-bg-red) radial-gradient(ellipse 60% 42% at 74% 30%,color-mix(in srgb,var(--color-primary) 24%,transparent),transparent)}
+.work-page{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(96px,13svh,124px) var(--spacing-section);background:var(--color-bg-red) radial-gradient(ellipse 60% 42% at 74% 30%,color-mix(in srgb,var(--color-glow-red) 24%,transparent),transparent)}
 /* One ribbon passes behind the first row, one comes round between the rows. */
 .work-page::before{--turn:96deg;right:-46vw;top:-24vw;width:92vw;aspect-ratio:1}
 .work-page::after{--turn:300deg;left:-60vw;top:42%;width:96vw;aspect-ratio:1}
@@ -138,11 +138,11 @@
 .work-row{display:grid;gap:clamp(16px,2vw,28px)}
 @media(min-width:761px){.work-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.work-item{--tone:var(--color-primary);container:work-item/inline-size;position:relative;padding:clamp(12px,1.7vw,24px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 90% 70% at 100% 100%,color-mix(in srgb,var(--tone) 32%,transparent),transparent),var(--color-card);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.work-item:nth-child(even){--tone:var(--color-secondary)}
+.work-item{--tone:var(--color-glow-red);container:work-item/inline-size;position:relative;padding:clamp(12px,1.7vw,24px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 90% 70% at 100% 100%,color-mix(in srgb,var(--tone) 32%,transparent),transparent) border-box,var(--color-card);box-shadow:0 20px 50px var(--color-shadow)}
+.work-item:nth-child(even){--tone:var(--color-glow-blue)}
 /* A window has the shape of a screen. The page in it has the window's full width, so nothing is cropped at the sides. */
 .work-screens{position:relative;aspect-ratio:1.6;margin:0 2% 0 0}
-.work-window{position:absolute;inset:0;container-type:size;overflow:hidden;border:1px solid var(--color-picture-line);border-radius:12px;background:var(--color-surface);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.work-window{position:absolute;inset:0;container-type:size;overflow:hidden;border:1px solid var(--color-picture-line);border-radius:12px;background:var(--color-surface);box-shadow:0 18px 44px var(--color-shadow)}
 .work-window img{display:block;width:100%;height:auto}
 .work-phone{inset:auto -2% -6% auto;width:17%;aspect-ratio:.47;border:clamp(3px,.35vw,5px) solid var(--color-phone);border-radius:clamp(11px,1.2vw,17px)}
 .work-second{inset:auto -2% -7% auto;width:52%;aspect-ratio:2.018}
@@ -152,11 +152,11 @@
 .work-text p{color:var(--color-copy);line-height:1.5;text-wrap:pretty}
 .work-text ul{display:grid;gap:7px;align-content:start;list-style:none;font-size:15px;line-height:1.35}
 .work-text li{display:grid;grid-template-columns:26px 1fr}
-.work-text li svg{margin-top:1px;color:var(--color-primary-bright)}
+.work-text li svg{margin-top:1px;color:var(--color-primary-text)}
 /* The name's link covers the card; the live website keeps its own link above it. */
 .work-text h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius-card)}
 .work-text h3 a:focus-visible{outline:0}
-.work-text h3 a:focus-visible::after{outline:2px solid var(--color-white);outline-offset:4px}
+.work-text h3 a:focus-visible::after{outline:2px solid var(--color-text);outline-offset:4px}
 .work-text .section-link{position:relative;z-index:1;justify-self:start;color:var(--color-text)}
 @container work-item (min-width:520px){.work-text{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--spacing-3) var(--spacing-6)}.work-text ul{padding-top:26px}}
 
@@ -181,8 +181,8 @@
 }
 @keyframes work-run{to{translate:0 calc(100cqh - 100%)}}
 @media(hover:hover) and (pointer:fine){
-  .work-page:has(.work-item:hover) .work-item:not(:hover){filter:brightness(.6)}
-  .work-item:hover{box-shadow:0 30px 90px color-mix(in srgb,var(--tone) 34%,transparent)}
+  .work-page:has(.work-item:hover) .work-item:not(:hover){filter:var(--faded)}
+  .work-item:hover{box-shadow:0 30px 90px color-mix(in srgb,var(--tone) 55%,transparent)}
 }
 
 /* ---------- Project screenshots ---------- */

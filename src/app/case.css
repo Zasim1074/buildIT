@@ -1,5 +1,8 @@
 /* ---------- Case study ---------- */
 .project-detail-hero{padding-bottom:var(--spacing-7)}
+/* The light and the ribbon run on behind the screens below. */
+.project-detail-hero.spotlight{overflow:clip visible;background:none}
+.project-detail-hero::before{inset:0 0 -60%}
 .case-facts{display:flex;flex-wrap:wrap;gap:var(--spacing-5) var(--spacing-8);margin-top:var(--spacing-7)}
 .case-facts dt{margin-bottom:var(--spacing-1);font-size:14px;color:var(--color-muted)}
 .case-facts dd{font-weight:500}
@@ -7,7 +10,7 @@
 /* The stage stays put while the pages inside the two frames scroll. */
 .tour{position:relative;height:300svh}
 .tour-stage{position:sticky;top:0;display:flex;align-items:center;height:100svh}
-.tour-desktop,.tour-phone{container-type:size;overflow:hidden;background:var(--color-surface);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.tour-desktop,.tour-phone{container-type:size;overflow:hidden;background:var(--color-surface);box-shadow:0 20px 50px var(--color-shadow)}
 .tour-desktop{width:min(86%,calc(82svh*1.6));aspect-ratio:1.6;border-radius:var(--radius-card)}
 .tour-phone{position:absolute;right:0;bottom:7svh;width:clamp(170px,19%,250px);aspect-ratio:.47;border:6px solid var(--color-phone);border-radius:34px}
 .tour-page img{display:block;width:100%;height:auto}

@@ -1,5 +1,5 @@
-/* The closing scene: same near-black and ribbons as the rest, with the strongest red light of the site behind the form. */
-.contact-block{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(48px,5vw,72px);border-top:1px solid var(--color-line);background:radial-gradient(ellipse 58% 82% at 74% 58%,color-mix(in srgb,var(--color-primary) 46%,transparent),transparent),var(--color-bg-red)}
+/* The closing scene: same near-white and ribbons as the rest, with the strongest red light of the site behind the form. */
+.contact-block{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(48px,5vw,72px);border-top:1px solid var(--color-line);background:radial-gradient(ellipse 58% 82% at 74% 58%,color-mix(in srgb,var(--color-glow-red) 46%,transparent),transparent),var(--color-bg-red)}
 /* One ribbon runs through the gap beside the form, one over its top edge. */
 .contact-block::before{--turn:158deg;left:27vw;top:-1vw;width:72vw;height:72vw}
 .contact-block::after{--turn:240deg;left:15.8vw;top:-17vw;width:36vw;height:62vw}
@@ -17,7 +17,7 @@
 /* The steps walk down, each one starting further in. */
 .contact-intro ol{display:grid;gap:clamp(8px,1vw,14px);margin-top:var(--spacing-6);list-style:none;font-size:clamp(18px,1.45vw,21px);line-height:1.45;font-weight:500}
 .contact-intro li{display:flex;align-items:center;gap:12px;margin-left:calc(var(--step)*clamp(8px,2.2vw,32px))}
-.contact-intro svg{flex:none;color:var(--color-primary-bright)}
+.contact-intro svg{flex:none;color:var(--color-primary-text)}
 /* Coming in from the left: the heading first, then one step after another. --from and --for are shares of the way up. */
 @media(prefers-reduced-motion:no-preference) and (scripting:enabled){
   .contact-intro :is(h2,li){--from:0;--for:.5;transform:translateX(calc((clamp(0,(var(--arrived,1) - var(--from))/var(--for),1) - 1)*max(60vw,125%)))}
@@ -30,7 +30,7 @@
 /* ---------- Form ---------- */
 .contact-form,.form-reply{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-4)}
 /* "to bottom right" keeps the middle red along the left edge, where the labels are, however tall the card gets. */
-.contact-form{padding:clamp(18px,2vw,28px);color:var(--color-white);background:radial-gradient(ellipse 80% 75% at 95% 0,color-mix(in srgb,var(--color-form-light) 36%,transparent),transparent),linear-gradient(to bottom right,var(--color-form-deep),var(--color-form) 50%,var(--color-form-bright));border:1px solid var(--color-form-line);border-radius:var(--radius-card);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.contact-form{padding:clamp(18px,2vw,28px);color:var(--color-white);background:radial-gradient(ellipse 80% 75% at 95% 0,color-mix(in srgb,var(--color-form-light) 36%,transparent),transparent),linear-gradient(to bottom right,var(--color-form-deep),var(--color-form) 50%,var(--color-form-bright));border:1px solid var(--color-form-line);border-radius:var(--radius-card);box-shadow:0 24px 60px var(--color-shadow)}
 .contact-form label,.service-picker{position:relative;display:flex;flex-direction:column;gap:var(--spacing-2);font-size:14px;font-weight:600}
 .contact-form :is(input,textarea):where(:not([type=checkbox])),.service-toggle{min-height:50px;padding:12px 14px;background-color:var(--color-field);border:1px solid var(--color-field-line);border-radius:var(--radius-field);color:var(--color-white);font-size:16px;font-weight:400;line-height:1.4;transition:border-color var(--hover),box-shadow var(--hover)}
 .contact-form textarea{min-height:88px;resize:vertical}
@@ -40,15 +40,17 @@
 .service-toggle{width:100%;padding-right:40px;text-align:left;cursor:pointer;background:var(--color-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
 .service-toggle span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* As wide as the form, so the list stays short enough to see whole. */
-.service-options{position:absolute;z-index:3;top:calc(100% + 8px);right:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:calc(200% + var(--spacing-4));padding:var(--spacing-2);scroll-margin-bottom:var(--spacing-4);background:var(--color-card);border:1px solid var(--color-form-line);border-radius:var(--radius-field);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.service-options{position:absolute;z-index:3;top:calc(100% + 8px);right:0;display:grid;grid-template-columns:1fr 1fr;gap:2px;width:calc(200% + var(--spacing-4));padding:var(--spacing-2);scroll-margin-bottom:var(--spacing-4);background:var(--color-card);color:var(--color-text);border:1px solid var(--color-card-line);border-radius:var(--radius-field);box-shadow:0 24px 60px var(--color-shadow)}
 .service-options label{flex-direction:row;align-items:center;gap:var(--spacing-2);min-height:44px;padding:6px 8px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer}
-.service-options label:has(:checked){background:color-mix(in srgb,var(--color-primary) 26%,transparent)}
+.service-options label:has(:checked){background:color-mix(in srgb,var(--color-glow-red) 30%,transparent)}
 .service-options input{flex:none;width:20px;height:20px;accent-color:var(--color-primary);cursor:pointer}
-@media(hover:hover){.service-options label:not(:has(:checked)):hover{background:rgba(255,255,255,.08)}}
+@media(hover:hover){.service-options label:not(:has(:checked)):hover{background:var(--color-hover)}}
 .contact-form ::placeholder{color:var(--color-placeholder);font-weight:400;opacity:1}
-.contact-form [aria-invalid]{border-color:var(--color-error);box-shadow:0 0 0 1px var(--color-error)}
+.contact-form [aria-invalid]{border-color:var(--color-error-line);box-shadow:0 0 0 1px var(--color-error-line)}
+.contact-form :focus-visible{outline-color:var(--color-white)}
+.service-options :focus-visible{outline-color:var(--color-text)}
 .contact-form :is(input,textarea):where(:not([type=checkbox])):focus,.service-toggle:focus{border-color:var(--color-white);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-white) 45%,transparent);outline:0}
-/* On its own dark strip: pink on red would be hard to read. */
+/* On its own light strip: red on red would be hard to read. */
 .contact-form .field-error{justify-self:start;width:fit-content;max-width:520px;margin:-8px 0 0;padding:6px 10px;border-radius:8px;background:var(--color-error-bg);color:var(--color-error);font-size:14px}
 .form-reply{min-width:0}
 .form-reply .field-error{margin-top:var(--spacing-2)}
@@ -57,7 +59,7 @@
 .form-details label{margin-top:var(--spacing-3)}
 .form-details label+label{margin-top:var(--spacing-4)}
 .submit-button{display:flex;align-items:center;justify-content:center;align-self:center;justify-self:end;cursor:pointer}
-.contact-form .submit-button{border-color:transparent;background:var(--color-white);color:var(--color-bg);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.contact-form .submit-button{border-color:transparent;background:var(--color-white);color:var(--color-text);box-shadow:0 14px 30px var(--color-shadow)}
 .contact-form .submit-button:hover{background:color-mix(in srgb,var(--color-white) 88%,var(--color-primary))}
 @media(min-width:601px){.form-details[open]+.submit-button{grid-column:2}}
 .submit-button:disabled{opacity:.8}
@@ -65,15 +67,15 @@
 @media(max-width:480px){.submit-button,.whatsapp-actions a{width:100%}}
 
 /* ---------- Result message ---------- */
-.whatsapp-result{--color-copy:var(--color-white);position:fixed;z-index:1000;top:100px;right:24px;display:grid;gap:10px;width:min(420px,calc(100vw - 32px));padding:16px 18px;overflow:hidden;background:var(--color-success-bg);border:1px solid var(--color-success-line);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.whatsapp-result{--color-copy:var(--color-text);position:fixed;z-index:1000;top:100px;right:24px;display:grid;gap:10px;width:min(420px,calc(100vw - 32px));padding:16px 18px;overflow:hidden;background:var(--color-success-bg);border:1px solid var(--color-success-line);border-radius:12px;box-shadow:0 20px 60px var(--color-shadow)}
 .whatsapp-result.is-error{background:var(--color-error-bg);border-color:var(--color-error-line)}
 .form-status{display:flex;align-items:flex-start;gap:var(--spacing-2);padding-right:24px}
 .form-status svg{flex-shrink:0;color:var(--color-success)}
 .is-error .form-status svg{color:var(--color-error)}
 .whatsapp-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-3)}
-.whatsapp-actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 16px;background:var(--color-whatsapp-bg);border:1px solid var(--color-whatsapp-line);border-radius:var(--radius-pill);color:var(--color-white);font-size:13px;font-weight:600}
-.result-close{position:absolute;right:12px;top:9px;color:var(--color-white);font-size:25px;line-height:1;cursor:pointer}
-.result-close:focus-visible{outline:2px solid var(--color-white);outline-offset:3px}
+.whatsapp-actions a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 16px;background:var(--color-whatsapp-bg);border:1px solid var(--color-whatsapp-line);border-radius:var(--radius-pill);color:var(--color-text);font-size:13px;font-weight:600}
+.result-close{position:absolute;right:12px;top:9px;color:var(--color-text);font-size:25px;line-height:1;cursor:pointer}
+.result-close:focus-visible{outline:2px solid var(--color-text);outline-offset:3px}
 .result-progress{position:absolute;bottom:0;width:100%;height:3px;background:var(--color-success);transform-origin:left;animation:result-countdown 10s linear forwards}
 @keyframes result-countdown{to{transform:scaleX(0)}}
 @media(max-width:480px){.whatsapp-result{top:80px;right:16px}}

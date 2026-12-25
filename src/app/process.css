@@ -1,5 +1,5 @@
 /* ---------- How we come up with a solution (/process) ---------- */
-.process-hero{overflow-x:clip;padding-block:clamp(112px,10vw,150px) clamp(56px,6vw,96px);background:var(--color-bg-red) radial-gradient(ellipse 48% 62% at 72% 56%,color-mix(in srgb,var(--color-primary) 20%,transparent),transparent)}
+.process-hero{overflow-x:clip;padding-block:clamp(112px,10vw,150px) clamp(56px,6vw,96px);background:var(--color-bg-red) radial-gradient(ellipse 48% 62% at 72% 56%,color-mix(in srgb,var(--color-glow-red) 20%,transparent),transparent)}
 .process-hero>.container{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1fr);align-items:center;gap:var(--spacing-7)}
 .process-hero .breadcrumbs{margin-bottom:var(--spacing-3)}
 .process-hero h1{font-size:clamp(40px,4.7vw,72px)}
@@ -16,7 +16,7 @@
 
 /* Six steps, all visible: the picture says it first, one sentence explains it. */
 .process-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-8) var(--spacing-5)}
-.process-steps .process-picture{padding:clamp(18px,2vw,28px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:var(--color-bg-red) radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--color-primary) 16%,transparent),transparent 70%)}
+.process-steps .process-picture{padding:clamp(18px,2vw,28px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:var(--color-bg-red) radial-gradient(ellipse at 50% 100%,color-mix(in srgb,var(--color-glow-red) 16%,transparent),transparent 70%)}
 .process-steps .process-stage{aspect-ratio:1.16}
 .process-steps h3{margin-block:var(--spacing-5) var(--spacing-2);font-size:clamp(26px,2.5vw,36px);font-weight:400;letter-spacing:-.045em}
 .process-steps h3 span{margin-right:.2em;color:var(--color-primary)}
@@ -32,7 +32,8 @@
 .process-stage p{font-size:inherit;line-height:inherit;letter-spacing:normal}
 .process-stage svg{flex:none;width:1.15em;height:1.15em}
 .process-window,.process-part{position:absolute;left:0;top:0;translate:calc(var(--x)*1cqw) calc(var(--y)*1cqh);width:var(--w);height:var(--h);transition:translate var(--move),width var(--move),height var(--move),background-color .45s,border-color .45s,opacity .45s,box-shadow .45s}
-.process-window{--x:0;--y:0;--w:100%;--h:100%;border:1.5px solid transparent;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.process-window{--x:0;--y:0;--w:100%;--h:100%;border:1.5px solid transparent;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 60px var(--color-shadow)}
+.process-steps .process-window{box-shadow:0 10px 26px var(--color-shadow)}
 .process-window>*{position:absolute;transition:opacity .4s}
 .process-window>strong{top:7%;left:7%;font-size:clamp(17px,3.5cqw,27px);font-weight:600;letter-spacing:-.04em;opacity:0}
 .process-window>small{left:7%;bottom:7%;font-size:inherit;color:var(--soft);opacity:0}
@@ -57,10 +58,10 @@
 [data-part=coming]{--x:62;--y:71;--w:33%;--h:23.5%}
 .process-part .is-said{display:flex;flex-direction:column;justify-content:center;padding-inline:clamp(12px,4cqw,16px);font-size:clamp(12px,3.9cqw,18px)}
 .process-part .is-said b{margin-bottom:3px;font-size:13px;font-weight:500;color:var(--color-muted)}
-.process-part mark{background:linear-gradient(var(--color-primary),var(--color-primary)) 0 100%/100% 2px no-repeat;color:#fff}
+.process-part mark{background:linear-gradient(var(--color-primary),var(--color-primary)) 0 100%/100% 2px no-repeat;color:var(--ink)}
 .process-part .is-agreed{display:flex;align-items:center;gap:10px;padding-inline:clamp(9px,3.6cqw,14px);font-size:clamp(12px,3.9cqw,17px);font-weight:600;color:var(--ink);white-space:nowrap}
 .process-part .is-agreed svg{padding:2px;border-radius:50%;background:var(--color-secondary);color:#fff;stroke-width:3}
-.process-part .is-drawn{display:grid;place-items:center;color:#c9cede}
+.process-part .is-drawn{display:grid;place-items:center;color:var(--soft)}
 .process-part .is-made{--clay:#a8431f;display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1.9cqw,14px);padding:0 clamp(10px,2.2cqw,18px);border-radius:12px;opacity:1}
 .is-made b{font-size:clamp(13px,2.1cqw,16px)}
 .is-made p>span{display:block;margin-top:2px}
@@ -96,7 +97,7 @@
 /* 1 Talk: only what people say. */
 [data-step="0"]{
   .process-window{--x:12;--y:8;--w:76%;--h:84%;opacity:0}
-  .process-part{border-color:var(--color-card-line);box-shadow:none;border-radius:20px 20px 20px 5px;background:#1c202d;color:var(--color-copy)}
+  .process-part{border-color:var(--color-card-line);box-shadow:none;border-radius:20px 20px 20px 5px;background:var(--color-white);color:var(--color-copy)}
   [data-part=timetable]{--x:0;--y:10;--w:60%;--h:21%}
   [data-part=booking]{--x:34;--y:39;--w:66%;--h:21%}
   [data-part=coming]{--x:9;--y:68;--w:58%;--h:21%}
@@ -112,15 +113,15 @@
 }
 /* 3 Design: the same three, drawn as places on a page. */
 [data-step="2"]{
-  .process-window{border:1.5px dashed rgba(255,255,255,.4);background:#0d1018 radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.5px) 0 0/22px 22px;color:#c9cede;box-shadow:none}
-  .process-bar{color:#c9cede;i{background:rgba(255,255,255,.3)}span{background:rgba(255,255,255,.08)}}
-  .process-banner{border-block:1.5px dashed rgba(255,255,255,.4);background:none;color:#c9cede;img,&::after{opacity:0}small{opacity:1}p span{color:inherit}}
-  .process-part{border:1.5px dashed #7d93ff;box-shadow:none;background:#111a38}
+  .process-window{border:1.5px dashed #9aa1b5;background:var(--color-white) radial-gradient(rgba(20,22,31,.16) 1px,transparent 1.5px) 0 0/22px 22px;color:var(--soft);box-shadow:none}
+  .process-bar{color:var(--soft)}
+  .process-banner{border-block:1.5px dashed #9aa1b5;background:none;color:var(--soft);img,&::after{opacity:0}small{opacity:1}p span{color:inherit}}
+  .process-part{border:1.5px dashed var(--color-secondary);box-shadow:none;background:#eef2ff}
 }
 /* 4 Build: in small parts. Two stand, the third is still a drawing. */
 [data-step="3"]{
   [data-part=booking],[data-part=booking]>*{transition-delay:.25s}
-  [data-part=coming]{border:1.5px dashed var(--color-secondary);background:#eef2ff;.is-drawn{opacity:1;color:var(--soft)}.is-made{opacity:0}}
+  [data-part=coming]{border:1.5px dashed var(--color-secondary);background:#eef2ff;.is-drawn{opacity:1}.is-made{opacity:0}}
 }
 [data-step="0"] .is-said,[data-step="1"] .is-agreed,[data-step="2"] .is-drawn,[data-step="4"] .is-tested{opacity:1}
 .process-picture:is([data-step="0"],[data-step="1"],[data-step="2"]) .is-made{opacity:0}

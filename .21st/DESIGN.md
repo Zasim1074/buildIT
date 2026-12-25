@@ -8,7 +8,7 @@ Generated from project sources at 2026-11-21T09:56:55.772Z.
 - Name: build-it-site
 - Product type: Premium software engineering studio
 - Stack: nextjs, react, tailwind-v4
-- Color mode: dark
+- Color mode: light
 - Density: spacious editorial marketing
 
 ## Sources
@@ -27,11 +27,11 @@ Generated from project sources at 2026-11-21T09:56:55.772Z.
 
 ### Colors
 
-- `--color-muted`: `#b6b7bd` (src/app/tailwind.css)
+- `--color-muted`: `#5a5e6d` (src/app/tailwind.css)
 
 ### Typography
 
-- `--color-text`: `#f2f0ea` (src/app/tailwind.css)
+- `--color-text`: `#14161f` (src/app/tailwind.css)
 
 ### Radius
 
@@ -45,7 +45,7 @@ Generated from project sources at 2026-11-21T09:56:55.772Z.
 
 ### Must
 
-- Preserve the Build IT red-led dark technical identity
+- Preserve the Build IT red-led technical identity on a light canvas
 - Use existing tokens and primitives before adding alternatives
 - Maintain visible focus, keyboard access, and reduced-motion support
 
@@ -57,7 +57,7 @@ Generated from project sources at 2026-11-21T09:56:55.772Z.
 
 ## Decisions
 
-- Retain the existing editorial dark direction instead of generic luxury/glass recommendations.
+- Retain the existing editorial direction, on a light canvas, instead of generic luxury/glass recommendations.
 - Prefer existing project primitives over catalog imports when they already meet the need.
 - Keep the header fixed, use homepage section anchors, and make the compact navigation panel opaque.
 

@@ -1,7 +1,7 @@
 /* ---------- Home: services, all on one screen ---------- */
 /* Phones, tablets and short windows: the heading, then a small grid. */
 .ring-copy p{max-width:460px;margin-top:22px;color:var(--color-copy)}
-.ring-copy .section-link{margin-top:var(--spacing-3);color:var(--color-primary-bright)}
+.ring-copy .section-link{margin-top:var(--spacing-3);color:var(--color-primary-text)}
 .ring-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:var(--spacing-6);list-style:none}
 /* --text is the room kept for the title and its line; the picture takes what is left. */
 .tile-place{--text:80px;container-type:size;aspect-ratio:1}
@@ -9,38 +9,38 @@
 @media(min-width:601px){.ring-tiles{gap:32px 24px}.tile-place{aspect-ratio:1.3}}
 @media(min-width:760px){.ring-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.service-tile{position:relative;display:block;height:100%;padding:clamp(12px,1.1vw,20px) clamp(13px,1.2vw,22px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-primary) 34%,transparent),transparent),var(--color-card);box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.ring-tiles>li:is(:nth-child(2),:nth-child(3),:nth-child(6)) .service-tile{background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-secondary) 38%,transparent),transparent),var(--color-card)}
+.service-tile{position:relative;display:block;height:100%;padding:clamp(12px,1.1vw,20px) clamp(13px,1.2vw,22px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-glow-red) 34%,transparent),transparent) border-box,var(--color-card);box-shadow:0 20px 50px var(--color-shadow)}
+.ring-tiles>li:is(:nth-child(2),:nth-child(3),:nth-child(6)) .service-tile{background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-glow-blue) 38%,transparent),transparent) border-box,var(--color-card)}
 .service-tile h3{font-size:clamp(15px,4.1vw,17px);line-height:1.15;font-weight:550;letter-spacing:-.03em}
 .service-tile p{margin-top:4px;color:var(--color-copy);font-size:clamp(13px,.95vw,17px);line-height:1.35}
 /* The picture hangs over the corner of its card. Screenshots and their frames are both 1.6:1, so nothing is cropped. */
-.tile-shot{position:absolute;right:-5%;bottom:-7%;width:min(80cqw,(107cqh - var(--text))*1.6);aspect-ratio:1.6;overflow:hidden;border:1px solid var(--color-picture-line);border-radius:clamp(7px,.7vw,11px);background:var(--color-surface);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tile-shot{position:absolute;right:-5%;bottom:-7%;width:min(80cqw,(107cqh - var(--text))*1.6);aspect-ratio:1.6;overflow:hidden;border:1px solid var(--color-picture-line);border-radius:clamp(7px,.7vw,11px);background:var(--color-surface);box-shadow:0 14px 34px var(--color-shadow)}
 .tile-shot img{object-fit:cover;object-position:left top}
 .tile-shot:has(+.tile-phone){right:4%}
 .tile-back{right:auto;left:6%;bottom:9%;width:min(56cqw,(91cqh - var(--text))*1.6)}
 .tile-back+.tile-shot{width:min(66cqw,(107cqh - var(--text))*1.6)}
-.tile-phone{position:absolute;right:-5%;bottom:-9%;width:17%;aspect-ratio:.5;overflow:hidden;border:clamp(2px,.2vw,3px) solid var(--color-phone);border-radius:clamp(7px,.75vw,12px);background:var(--color-surface);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tile-phone{position:absolute;right:-5%;bottom:-9%;width:17%;aspect-ratio:.5;overflow:hidden;border:clamp(2px,.2vw,3px) solid var(--color-phone);border-radius:clamp(7px,.75vw,12px);background:var(--color-surface);box-shadow:0 14px 34px var(--color-shadow)}
 .tile-phone img{object-fit:cover;object-position:top}
 /* A phone waits for its screen to arrive, and leaves with it. */
 .tile-shot[data-away]+.tile-phone{opacity:0!important}
-.tile-drawing{position:absolute;right:-5%;bottom:-7%;width:min(80cqw,(107cqh - var(--text))*1.6);height:auto;font-family:inherit;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.tile-drawing{position:absolute;right:-5%;bottom:-7%;width:min(80cqw,(107cqh - var(--text))*1.6);height:auto;font-family:inherit;filter:drop-shadow(0 14px 24px var(--color-shadow))}
 .tile-drawing[viewBox="0 0 330 400"]{right:4%;bottom:-8%;width:auto;height:min(68cqh,108cqh - var(--text))}
 
 /* The card under the pointer comes forward and the others step back, as on the opening screen. */
 @media(hover:hover) and (pointer:fine){
   .service-tile{transition:scale var(--reveal) var(--ease-brand),filter var(--reveal) var(--ease-brand),box-shadow var(--reveal) var(--ease-brand)}
   .ring-tiles>li:is(:hover,[data-open])>.tile-place{z-index:1}
-  .ring-tiles:has(>li:is(:hover,[data-open]))>li:not(:hover,[data-open]) .service-tile{filter:brightness(.55)}
+  .ring-tiles:has(>li:is(:hover,[data-open]))>li:not(:hover,[data-open]) .service-tile{filter:var(--faded)}
   .ring-tiles>li:is(:hover,[data-open]) .service-tile{box-shadow:0 24px 80px color-mix(in srgb,var(--color-primary) 45%,transparent)}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.ring-tiles>li:is(:hover,[data-open]) .service-tile{scale:1.08}}
 
-/* The ring: near-black, lit from behind the heading, with the ribbons running around it and behind the cards. */
+/* The ring: near-white, lit from behind the heading, with the ribbons running around it and behind the cards. */
 @media(min-width:1025px) and (min-height:600px){
   #services{scroll-margin-top:0}
   .services-section{z-index:1;padding-block:0}
   .service-ring{position:relative}
-  .ring-stage{position:relative;isolation:isolate;container-type:size;width:100%;max-width:none;height:100svh;overflow:clip;background:radial-gradient(ellipse 44% 56% at 50% 55%,color-mix(in srgb,var(--color-primary) 26%,transparent),transparent)}
+  .ring-stage{position:relative;isolation:isolate;container-type:size;width:100%;max-width:none;height:100svh;overflow:clip;background:radial-gradient(ellipse 44% 56% at 50% 55%,color-mix(in srgb,var(--color-glow-red) 26%,transparent),transparent)}
   /* 36px is half the header, so the ring is centred on what is visible. */
   .ring-stage::before,.ring-stage::after{left:50%;top:calc(50% + 36px);width:62vw;height:calc(100svh - 96px);translate:-50% -50%}
   .ring-stage::before{--turn:172deg}
@@ -63,10 +63,10 @@
   .ring-tiles>li:nth-child(n+5){--row:1;--x:12.5%}
 
   /* The details open from the side of their card, over the heading. */
-  .service-pop{--beside:calc(var(--x) + var(--w) + 1.6cqw);--glow:var(--color-primary);position:absolute;z-index:2;top:calc(50% + 36px);display:block;width:clamp(560px,48cqw,860px);max-height:calc(100cqh - 104px);overflow:auto;padding:clamp(20px,2vw,34px);translate:0 -50%;border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 80% 70% at 100% 100%,color-mix(in srgb,var(--glow) 30%,transparent),transparent),var(--color-card);box-shadow:0 40px 110px rgba(0,0,0,.7);visibility:hidden;opacity:0;transition:opacity .16s,visibility .16s}
+  .service-pop{--beside:calc(var(--x) + var(--w) + 1.6cqw);--glow:var(--color-glow-red);position:absolute;z-index:2;top:calc(50% + 36px);display:block;width:clamp(560px,48cqw,860px);max-height:calc(100cqh - 104px);overflow:auto;padding:clamp(20px,2vw,34px);translate:0 -50%;border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 80% 70% at 100% 100%,color-mix(in srgb,var(--glow) 30%,transparent),transparent) border-box,var(--color-card);box-shadow:0 24px 70px var(--color-shadow);visibility:hidden;opacity:0;transition:opacity .16s,visibility .16s}
   .ring-tiles>li:nth-child(odd)>.service-pop{left:var(--beside);transform-origin:0 calc(50% + var(--row)*36%)}
   .ring-tiles>li:nth-child(even)>.service-pop{right:var(--beside);transform-origin:100% calc(50% + var(--row)*36%)}
-  .ring-tiles>li:is(:nth-child(2),:nth-child(3),:nth-child(6))>.service-pop{--glow:var(--color-secondary)}
+  .ring-tiles>li:is(:nth-child(2),:nth-child(3),:nth-child(6))>.service-pop{--glow:var(--color-glow-blue)}
   .ring-tiles>li[data-open]>.service-pop{visibility:visible;opacity:1}
   .ring-copy{transition:opacity var(--hover)}
   .service-ring:has([data-open]) .ring-copy{opacity:.2}
@@ -77,9 +77,9 @@
   .pop-facts h4{margin-bottom:var(--spacing-2);color:var(--color-muted);font-size:14px;font-weight:500}
   .pop-facts :is(ul,ol){display:grid;gap:6px;list-style:none;line-height:1.4}
   .pop-facts li{display:grid;grid-template-columns:26px 1fr}
-  .pop-facts li svg{margin-top:3px;color:var(--color-primary-bright)}
+  .pop-facts li svg{margin-top:3px;color:var(--color-primary-text)}
   .pop-facts ol{counter-reset:step}
-  .pop-facts ol li::before{counter-increment:step;content:counter(step);color:var(--color-primary-bright)}
+  .pop-facts ol li::before{counter-increment:step;content:counter(step);color:var(--color-primary-text)}
   .pop-audience{grid-column:1/-1}
   .pop-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-2) var(--spacing-5);margin-top:var(--spacing-4)}
   .pop-links .section-link{color:var(--color-text)}

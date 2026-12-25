@@ -76,8 +76,8 @@ function Orders() {
           </g>
         ))}
       </g>
-      <rect x="314" y="232" width="325" height="167" rx="18" fill="var(--color-card)" stroke="var(--color-picture-line)" strokeWidth="2" />
-      <g fill="var(--color-text)">
+      <rect x="314" y="232" width="325" height="167" rx="18" fill="var(--color-demo-ink)" />
+      <g fill="var(--color-white)">
         {text(338, 270, 21, "Done for you", { fontWeight: 700 })}
         {["Stock updated for 1042", "Invoice sent for 1041", "Stock updated for 1041"].map((line, row) => (
           <g key={line} transform={`translate(338 ${304 + row * 32})`}>
