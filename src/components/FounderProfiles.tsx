@@ -19,30 +19,32 @@ export function FounderProfiles() {
               src={founderPortraits[founder.id]}
               alt={founder.name}
               fill
-              sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 260px"
+              sizes="(max-width: 700px) 100vw, (max-width: 1024px) 50vw, 420px"
               className="portrait-image"
             />
           </div>
-          <h3>{founder.name}</h3>
-          <b>{founder.role}</b>
-          <p>{founder.description}</p>
-          <div className="founder-profile-links">
-            <a
-              href={`mailto:${founder.email}`}
-              aria-label={`Email ${founder.name}`}
-            >
-              <Mail size={15} aria-hidden="true" />
-              <span>{founder.email}</span>
-            </a>
-            <a
-              href={founder.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`LinkedIn profile for ${founder.name}`}
-            >
-              <Linkedin size={15} aria-hidden="true" />
-              <span>LinkedIn</span>
-            </a>
+          <div className="founder-text">
+            <h3>{founder.name}</h3>
+            <b>{founder.role}</b>
+            <p>{founder.description}</p>
+            <div className="founder-profile-links">
+              <a
+                href={`mailto:${founder.email}`}
+                aria-label={`Email ${founder.name}`}
+              >
+                <Mail size={15} aria-hidden="true" />
+                <span>Email</span>
+              </a>
+              <a
+                href={founder.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`LinkedIn profile for ${founder.name}`}
+              >
+                <Linkedin size={15} aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+            </div>
           </div>
         </article>
       ))}

@@ -249,8 +249,8 @@ export const projects: Project[] = [
 ];
 
 export const founders = [
-  { id:"jaseem", initials:"JQ", name:"Jaseem Quraishi", role:"Co-Founder & Technical Lead", email:"jaseem1quraishi@gmail.com", linkedin:"https://www.linkedin.com/in/jaseem-quraishi/", phone:"+91 9555917856", whatsapp:"919555917856", description:"Jaseem leads technical direction from early architecture through production. His work spans frontend and backend engineering, AI integration, deployment and technical quality, with an emphasis on maintainable systems and clear engineering trade-offs." },
-  { id:"dhruv", initials:"DMV", name:"Dhruv Moses Vats", role:"Co-Founder & Business Development Lead", email:"dhruvmoses15@gmail.com", linkedin:"https://www.linkedin.com/in/dhruvmoses/", phone:"+91 9555985754", whatsapp:"919555985754", description:"Dhruv leads business development and client discovery, helping clarify goals, users and constraints before work begins. He coordinates requirements and communication through delivery so scope, decisions and next steps stay clear." },
+  { id:"jaseem", initials:"JQ", name:"Jaseem Quraishi", role:"Co-Founder & Technical Lead", email:"jaseem1quraishi@gmail.com", linkedin:"https://www.linkedin.com/in/jaseem-quraishi/", phone:"+91 9555917856", whatsapp:"919555917856", description:"Leads the technical work from early architecture to production: frontend, backend, AI integration and deployment." },
+  { id:"dhruv", initials:"DMV", name:"Dhruv Moses Vats", role:"Co-Founder & Business Development Lead", email:"dhruvmoses15@gmail.com", linkedin:"https://www.linkedin.com/in/dhruvmoses/", phone:"+91 9555985754", whatsapp:"919555985754", description:"Leads client discovery, then keeps scope, decisions and next steps clear all the way through delivery." },
 ] as const;
 
 export const processSteps = [

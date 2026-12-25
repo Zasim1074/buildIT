@@ -10,7 +10,6 @@ import { ProcessSteps } from "@/components/motion/ProcessSteps";
 import { ProjectGallery } from "@/components/motion/ProjectGallery";
 import { Reveal } from "@/components/motion/Reveal";
 import { ServiceScenes } from "@/components/motion/ServiceScenes";
-import { ScrollText } from "@/components/motion/ScrollText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { about, faqs, hero, services, projects } from "@/data/data";
 import type { ProjectSlug, Service } from "@/types";
@@ -48,10 +47,10 @@ export default function Home() {
     </section>
     <section className="section process-section"><Container className="home-process"><Reveal><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
     <section className="section founders-section" id="about" aria-labelledby="about-heading">
-      <Container>
-        <Reveal><h2 id="about-heading"><span className="accent">Know us</span> before you work with us.</h2></Reveal>
-        <ScrollText className="founders-statement">{about}</ScrollText>
-        <Reveal><FounderProfiles /></Reveal>
+      <Container className="founders-layout">
+        <Reveal className="founders-intro"><h2 id="about-heading"><span className="accent">Know us</span> before you work with us.</h2><p className="founders-statement">{about}</p></Reveal>
+        {/* No Reveal here: the portraits never move. */}
+        <FounderProfiles />
       </Container>
     </section>
     <section className="section faq-section" aria-labelledby="faq-heading">
