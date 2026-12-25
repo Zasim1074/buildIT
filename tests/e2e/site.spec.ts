@@ -196,8 +196,8 @@ test("project showcase pins on desktop and swipes elsewhere", async ({ page }, t
     const gap = await page.locator(".services-section .container").evaluate((element) => element.getBoundingClientRect().left)
       - await track.evaluate((element) => element.getBoundingClientRect().left);
     expect(Math.abs(gap)).toBeLessThanOrEqual(1);
-    for (const [index, title] of ["Hotel Sanwariya", "TrackHire", "Blue Ribbon Bakery", "LLM Reliability Lab"].entries()) {
-      await gallery.getByRole("button", { name: `Show ${title}` }).click();
+    for (const index of [0, 1, 2, 3]) {
+      await gallery.evaluate((element, at) => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY + (element.clientHeight - window.innerHeight) * at / 3, behavior: "instant" }), index);
       const card = cards.nth(index);
       await expect(card).toHaveAttribute("data-active", "true");
       await expect(card.locator(".gallery-copy")).toHaveCSS("opacity", "1");
@@ -337,12 +337,12 @@ test("project images exist at the size the page reserves", async ({ page }) => {
   }
 });
 
-test("bakery concept is clearly labelled and has a case study", async ({ page }) => {
+test("bakery is labelled as a client project and has a case study", async ({ page }) => {
   await page.goto("/work/blue-ribbon-bakery");
   await expect(page.getByRole("heading", { level: 1, name: "Blue Ribbon Bakery" })).toBeVisible();
-  await expect(page.getByText("Concept study", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Client project", { exact: true })).toBeVisible();
   await expect(page.getByRole("img", { name: "Blue Ribbon Bakery homepage on a phone" })).toBeVisible();
-  await expect(page.getByText("This is a concept study, not a client project.", { exact: false })).toBeVisible();
+  await expect(page.getByText("The customer reviews on the site are sample text.", { exact: false })).toBeVisible();
 });
 
 test("contact form has accessible labels and validates required input", async ({ page }) => {

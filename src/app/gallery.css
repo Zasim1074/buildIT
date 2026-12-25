@@ -43,9 +43,6 @@
   .gallery-copy h3{font-size:clamp(26px,2.6vw,40px);line-height:1.1}
   /* Before hydration only the first project shows. */
   .gallery[data-pinned=false] .gallery-card:not(:first-child){visibility:hidden}
-  .gallery-rail{position:absolute;inset:auto var(--gutter) 24px;display:flex;border-top:1px solid var(--color-line)}
-  .gallery-rail button{flex:1;min-height:48px;text-align:left;font-size:14px;color:var(--color-muted);cursor:pointer;transition:color var(--hover)}
-  .gallery-rail button:is(:hover,[aria-current]){color:var(--color-text)}
-  .gallery-progress{position:absolute;left:0;right:0;top:-1px;height:2px}
-  .gallery-progress i{display:block;height:100%;background:var(--color-red);transform-origin:left}
+  .gallery-rail{position:absolute;inset:auto var(--gutter) 72px;display:block;height:2px;background:linear-gradient(var(--color-line),var(--color-line)) 0 0/100% 1px no-repeat}
+  .gallery-rail i{display:block;height:100%;background:var(--color-red);transform-origin:left}
 }

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useRef, type FocusEvent } from "react";
+import { Fragment, useRef, type FocusEvent } from "react";
 import { serviceDemos } from "@/components/motion/ServiceDemos";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { Project, Service } from "@/types";
@@ -13,6 +13,12 @@ type Item = { service: Service; examples: Project[] };
 // Scroll between two scenes, in scene heights. Keep in step with the pinned block in scenes.css.
 const step = 1.25;
 
+const shownAs = (examples: Project[]) => {
+  const clients = examples.filter((example) => example.status === "Client project").length;
+  const kind = clients === examples.length ? "Client project" : clients ? "Project" : "Our project";
+  return examples.length > 1 ? `${kind}s` : kind;
+};
+
 function Scene({ item: { service, examples }, index, at }: { item: Item; index: number; at: MotionValue<number> }) {
   // 0 when this scene has just filled the screen, 1 when the next one has covered it.
   const covered = useTransform(at, [index + 0.2, index + 1], [0, 1]);
@@ -20,7 +26,6 @@ function Scene({ item: { service, examples }, index, at }: { item: Item; index: 
   const shade = useTransform(covered, [0, 1], [0, 0.7]);
   const demo = serviceDemos[service.slug];
   const [main, second] = examples;
-  const phone = second ? undefined : main?.tour.phone;
   const [first, ...rest] = service.shortTitle.split(" ");
 
   return (
@@ -30,16 +35,19 @@ function Scene({ item: { service, examples }, index, at }: { item: Item; index: 
         <p>{service.benefit}</p>
         <ul>{service.deliverables.slice(0, 3).map((line) => <li key={line}>{line}</li>)}</ul>
         <ButtonLink href={`/services#${service.slug}`}>See what’s included<span className="sr-only"> in {service.title}</span></ButtonLink>
-        <small>{demo ? demo.hint : `${second ? "Our projects" : "Our project"}: ${examples.map((example) => example.title).join(", ")}`}</small>
+        <small>{demo ? demo.hint : `${shownAs(examples)}: ${examples.map((example) => example.title).join(", ")}`}</small>
       </div>
       <div className="scene-stage">
         {demo?.demo}
         {main && (
-          <div className="scene-work" data-with={second ? "second" : phone ? "phone" : undefined}>
-            <Link href={`/work/${main.slug}`} aria-label={`${main.title} case study`} className="hero-screen scene-screen" data-fly={index === 0 ? main.slug : undefined}><Image src={main.image} alt="" fill sizes="(max-width: 1024px) 92vw, 50vw" /></Link>
-            {second && <Link href={`/work/${second.slug}`} aria-label={`${second.title} case study`} className="hero-screen scene-second" data-fly={index === 0 ? second.slug : undefined}><Image src={second.image} alt="" fill sizes="50vw" /></Link>}
-            {/* Same destination as the screen behind it, so keyboards and screen readers get one link, not two. */}
-            {phone && <Link href={`/work/${main.slug}`} tabIndex={-1} aria-hidden="true" className="hero-screen hero-phone"><Image src={phone.src} alt="" fill sizes="200px" /></Link>}
+          <div className="scene-work" data-with={second ? "second" : main.tour.phone ? "phone" : undefined}>
+            {examples.slice(0, 2).map((project, place) => (
+              <Fragment key={project.slug}>
+                <Link href={`/work/${project.slug}`} aria-label={`${project.title} case study`} className={`hero-screen ${place ? "scene-second" : "scene-screen"}`} data-fly={index === 0 ? project.slug : undefined}><Image src={project.image} alt="" fill sizes={place ? "50vw" : "(max-width: 1024px) 92vw, 50vw"} /></Link>
+                {/* Same destination as the screen before it, so keyboards and screen readers get one link, not two. */}
+                {project.tour.phone && <Link href={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true" className="hero-screen hero-phone"><Image src={project.tour.phone.src} alt="" fill sizes="200px" /></Link>}
+              </Fragment>
+            ))}
           </div>
         )}
       </div>

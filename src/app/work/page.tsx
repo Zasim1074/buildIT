@@ -21,7 +21,7 @@ export default function WorkPage() {
     <>
       <PageHero
         title="Look at what we have built."
-        copy="One client website, two products of our own and a concept study. Each is labelled for what it is, and each case study shows the real screens."
+        copy="Two client websites and two products of our own. Each is labelled for what it is, and each case study shows the real screens."
         breadcrumbs={breadcrumbs}
       />
       <section className="section">

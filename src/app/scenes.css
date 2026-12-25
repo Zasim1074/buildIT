@@ -23,13 +23,32 @@
 /* Whole screenshots, as large as the space allows. --shape is the outline of the group: the screen plus what hangs off its corner. */
 .scene-stage:has(.scene-work){container-type:size;display:grid;place-items:center;height:auto;aspect-ratio:1.45;margin-bottom:var(--spacing-6)}
 .scene-work{--shape:1.6;position:relative;isolation:isolate;width:min(100cqw,calc(100cqh*var(--shape)));aspect-ratio:var(--shape)}
-.scene-work[data-with]{--shape:1.45}
+.scene-work[data-with=phone]{--shape:1.45}
 .scene-screen{left:0;top:0;width:100%;aspect-ratio:1.6}
 .scene-work[data-with] .scene-screen{width:91%}
-.scene-second{right:0;bottom:0;width:44%;aspect-ratio:1.6;border-radius:8px}
 .scene-work .hero-phone{right:0;width:20%}
-/* Under the pointer the small picture grows to the size of the big one, from the corner it sits in. The phone matches its height. */
+/* Two projects. Touch screens cannot hover, so both are shown with their phone, one below the other. */
+.scene-stage:has([data-with=second]){aspect-ratio:1.2}
+.scene-work[data-with=second]{--shape:1.2}
+.scene-work[data-with=second] .scene-screen{width:84%}
+.scene-second{left:10%;bottom:0;width:58%;aspect-ratio:1.6;border-radius:8px}
+.scene-work[data-with=second] .hero-phone{top:27%;right:1%;bottom:auto;width:16%;border-width:clamp(3px,.35vw,5px);border-radius:clamp(10px,1.2vw,17px)}
+.scene-work[data-with=second] .scene-second+.hero-phone{top:auto;right:16%;bottom:0;width:15%}
+/* A phone waits for its screen to arrive, and leaves with it. */
+.scene-work [data-away]+.hero-phone{opacity:0!important}
+/* With a mouse: the second project sits small in the corner, and a picture brings its phone along when pointed at. */
+@media(hover:hover) and (pointer:fine){
+  .scene-stage:has([data-with=second]){aspect-ratio:1.45}
+  .scene-work[data-with=second]{--shape:1.45}
+  .scene-work[data-with=second] .scene-screen{width:91%}
+  .scene-second{left:auto;right:0;width:44%}
+  .scene-work[data-with=second] .hero-phone{top:auto;right:3%;bottom:5%;width:17%;opacity:0;pointer-events:none;transition:opacity .3s,translate var(--reveal) var(--ease-brand)}
+  .scene-work[data-with=second] .scene-second+.hero-phone{right:auto;left:-2.5%;bottom:-4%;width:17%}
+  .scene-work[data-with] :is(.scene-screen,.scene-second):is(:hover,:focus-visible)+.hero-phone{z-index:2;opacity:1;translate:none;filter:none}
+}
+/* Under the pointer the small picture grows to the size of the big one, from the corner it sits in. TrackHire's phone matches its height. */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .scene-work[data-with=second] .hero-phone{translate:0 26px}
   .scene-work :is(.scene-second,.hero-phone){transform-origin:100% 100%}
   .scene-work .scene-second:is(:hover,:focus-visible){scale:calc(91/44);box-shadow:0 15px 45px rgba(240,68,50,.45)}
   .scene-work .hero-phone:is(:hover,:focus-visible){scale:calc((91/1.6)/(20/.5))}
@@ -171,11 +190,11 @@
   .scene-stage,.scene-stage:has(.scene-work){height:auto;aspect-ratio:auto}
   .scene-stage:has(.demo-orders,.demo-phones){display:grid;grid-template-rows:minmax(0,1fr);padding-bottom:var(--spacing-5)}
 }
-/* Short phones: the demo needs the room, and the same list is behind the button. */
+/* Short phones: the pictures need the room, and the same list is behind the button. */
 @media(max-width:700px) and (min-height:700px) and (max-height:819px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
-  .scene:has(.demo-orders,.demo-phones) .scene-copy ul{display:none}
-  .scene:has(.demo-orders,.demo-phones) .scene-copy>p{margin-block:10px 14px}
-  .scene:has(.demo-orders,.demo-phones){gap:var(--spacing-3)}
+  .scene .scene-copy ul{display:none}
+  .scene .scene-copy>p{margin-block:10px 14px}
+  .scene{gap:var(--spacing-3)}
   .scene-stage:has(.demo-orders,.demo-phones){padding-bottom:var(--spacing-4)}
 }
 /* Anywhere the scenes are not pinned, nothing moves. */

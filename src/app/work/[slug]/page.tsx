@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p>{project.summary}</p>
           {project.liveUrl && (
             <a className="button button-primary" href={project.liveUrl} target="_blank" rel="noreferrer">
-              {project.status === "Concept study" ? "Open the demo" : "Visit live website"} <ArrowUpRight aria-hidden="true" size={17}/>
+              Visit live website <ArrowUpRight aria-hidden="true" size={17}/>
             </a>
           )}
           <dl className="case-facts">

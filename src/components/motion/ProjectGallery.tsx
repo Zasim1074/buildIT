@@ -108,12 +108,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
             <Card key={project.slug} project={project} index={index} count={projects.length} at={at} pinned={pinned} active={index === active} near={near} onFocus={bringIntoView(index)} />
           ))}
         </ul>
-        <div className="gallery-rail">
-          <span className="gallery-progress" aria-hidden="true"><motion.i style={{ scaleX: smooth }} /></span>
-          {projects.map((project, index) => (
-            <button key={project.slug} type="button" aria-label={`Show ${project.title}`} aria-current={index === active || undefined} onClick={() => show(index)}>{project.title}</button>
-          ))}
-        </div>
+        <div className="gallery-rail" aria-hidden="true"><motion.i style={{ scaleX: smooth }} /></div>
       </div>
     </div>
   );

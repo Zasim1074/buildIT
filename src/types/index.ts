@@ -35,7 +35,7 @@ export type Project = {
   slug: ProjectSlug;
   title: string;
   type: string;
-  status: "Client project" | "Independent project" | "Concept study";
+  status: "Client project" | "Independent project";
   summary: string;
   /** What Build IT did. */
   role: string;

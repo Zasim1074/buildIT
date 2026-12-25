@@ -212,8 +212,8 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "blue-ribbon-bakery", title: "Blue Ribbon Bakery", type: "Bakery storefront", status: "Concept study",
-    summary: "A storefront concept for a neighbourhood bakery in Old Delhi, built around browsing cakes and ordering a custom one.",
+    slug: "blue-ribbon-bakery", title: "Blue Ribbon Bakery", type: "Bakery storefront", status: "Client project",
+    summary: "A storefront for a neighbourhood bakery in Old Delhi, built around browsing cakes and ordering a custom one.",
     role: "Design and development",
     problem: "Choosing a cake is visual, and ordering a custom one takes a long back-and-forth. Both should be easy on a phone.",
     decisions: [
@@ -222,8 +222,8 @@ export const projects: Project[] = [
     ],
     architecture: "A Next.js storefront. The catalogue and bakery details live in one file, separate from the design.",
     technologies: ["Next.js", "React", "Responsive design"],
-    note: "This is a concept study, not a client project. The checkout is a demo and the customer reviews on the site are illustrative.",
-    image: "/projects/blue-ribbon-bakery/home.webp", imageAlt: "Blue Ribbon Bakery storefront concept homepage", imageWidth: 1440, imageHeight: 900,
+    note: "Online ordering is still in demo mode: it prepares a WhatsApp message to the bakery and takes no payment. The customer reviews on the site are sample text.",
+    image: "/projects/blue-ribbon-bakery/home.webp", imageAlt: "Blue Ribbon Bakery storefront homepage", imageWidth: 1440, imageHeight: 900,
     tour: {
       desktop: { src: "/projects/blue-ribbon-bakery/page.webp", alt: "Blue Ribbon Bakery homepage on a computer", width: 1440, height: 1500 },
       phone: { src: "/projects/blue-ribbon-bakery/phone.webp", alt: "Blue Ribbon Bakery homepage on a phone", width: 600, height: 1298 },
@@ -281,7 +281,7 @@ export const inquiry = {
 export const homeContent = {
   intro: { eyebrow: "A small studio for big ideas", title: "Made with care. Built to work.", description: "From the first conversation to the final handover, we turn your business needs into a digital experience people want to use." },
   services: { eyebrow: "What we do", title: "The right tools for what comes next.", description: "Whether you are starting fresh or improving what you have, we begin with the problem and build around your goals." },
-  work: { eyebrow: "Selected work", title: "Ideas, made real.", description: "A selection of client work, independent projects and concepts. Each is clearly labelled." },
+  work: { eyebrow: "Selected work", title: "Ideas, made real.", description: "A selection of client work and independent projects. Each is clearly labelled." },
   process: { eyebrow: "How we work", title: "A clear path from idea to launch.", description: "Direct communication, thoughtful decisions and a scope you can understand." },
   budget: { eyebrow: "Working together", title: "A good fit starts with a conversation.", description: "We work with growing businesses to define a suitable scope. Timing and costs are agreed before work begins." },
 } as const;
