@@ -17,7 +17,7 @@ button,a{touch-action:manipulation}
 /* ---------- Type ---------- */
 h1{font-size:var(--text-h1);line-height:1.02;font-weight:350;letter-spacing:-.055em;text-wrap:balance}
 main h2{font-size:var(--text-h2);line-height:1.06;font-weight:450;letter-spacing:-.045em;text-wrap:balance}
-main h3,main .work-card h2{font-size:var(--text-h3);line-height:1.2;font-weight:650;letter-spacing:-.03em}
+main h3{font-size:var(--text-h3);line-height:1.2;font-weight:650;letter-spacing:-.03em}
 main p,main li{font-size:var(--text-body);line-height:1.65}
 .accent{color:var(--color-primary)}
 .eyebrow,.hero-label,.breadcrumbs,.footer-label{font-size:var(--text-small);letter-spacing:0;font-weight:600;color:var(--color-muted)}

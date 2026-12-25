@@ -1,6 +1,6 @@
 /* Ribbons: a thin slice of a ring in brand red running into blue, with its glow in the same mask.
    --turn aims the coloured part, --band is its thickness. */
-.spotlight::after,.hero-inner::before,.hero-inner::after,.gallery::before,.ring-stage::before,.ring-stage::after,.founders-section::before,.process-hero figure::before,.services-hero::before,.desk-panels::before,.desk-panels::after,.faq-section::before,.faq-section::after,.contact-block::before,.contact-block::after{
+.spotlight::after,.hero-inner::before,.hero-inner::after,.gallery::before,.ring-stage::before,.ring-stage::after,.founders-section::before,.process-hero figure::before,.services-hero::before,.desk-panels::before,.desk-panels::after,.work-page::before,.work-page::after,.faq-section::before,.faq-section::after,.contact-block::before,.contact-block::after{
   --band:clamp(24px,3.8vw,58px);--halo:clamp(20px,3.4vw,54px);
   content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
   background:conic-gradient(from var(--turn,190deg),transparent 0 41%,var(--color-primary) 57%,var(--color-primary-bright) 61%,var(--color-secondary) 65%,transparent 69%);

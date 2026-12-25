@@ -192,6 +192,17 @@ test("every reveal is readable with reduced motion", async ({ page }) => {
   }
 });
 
+test("work page groups the projects and keeps each card's two links apart", async ({ page }) => {
+  await page.goto("/work");
+  const clients = page.getByRole("region", { name: "Client projects" });
+  await expect(clients.getByRole("article")).toHaveCount(2);
+  await expect(page.getByRole("region", { name: "Independent projects" }).getByRole("article")).toHaveCount(2);
+  const hotel = clients.getByRole("article").first();
+  await expect(hotel.getByRole("link", { name: /Visit live website/ })).toHaveAttribute("href", "https://sanwariyahotel.com/");
+  await hotel.locator(".work-screens").click({ position: { x: 40, y: 40 } });
+  await expect(page).toHaveURL(/\/work\/hotel-sanwariya$/);
+});
+
 test("services page opens one service at a time and carries it to the form", async ({ page }) => {
   await page.goto("/services#redesigns");
   const panel = page.getByRole("tabpanel");
