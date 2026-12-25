@@ -80,6 +80,7 @@ test("hero ribbons drift while the navbar globe and progress track scroll", asyn
 
 test("header hides on scroll down and returns on scroll up", async ({ page }) => {
   await page.goto("/");
+  await page.locator("html[data-hydrated]").waitFor();
   const top = () => page.locator(".site-header").evaluate((element) => Math.round(element.getBoundingClientRect().bottom));
   await page.mouse.move(200, 400);
   await page.evaluate(() => window.scrollTo({ top: 400, behavior: "instant" }));
@@ -323,10 +324,12 @@ for (const [kind, value] of [["phone", "+91 9876543210"], ["email", "alex@exampl
   });
 }
 
-test("contact API needs a way to reply", async ({ request }) => {
+test("contact API needs a way to reply", async ({ request }, testInfo) => {
+  // The projects share one server, so each needs its own address for the rate limiter.
+  const headers = { "x-forwarded-for": `test-${testInfo.project.name}-${testInfo.retry}-${Date.now()}` };
   const data = { name: "Alex Example", services: ["SaaS Product Development"] };
-  expect((await request.post("/api/contact", { data })).status()).toBe(400);
-  expect((await request.post("/api/contact", { data: { ...data, phone: "abc" } })).status()).toBe(400);
+  expect((await request.post("/api/contact", { data, headers })).status()).toBe(400);
+  expect((await request.post("/api/contact", { data: { ...data, phone: "abc" }, headers })).status()).toBe(400);
 });
 
 test("homepage follows the agreed order and introduces both founders", async ({ page }) => {

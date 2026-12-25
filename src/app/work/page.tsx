@@ -27,14 +27,16 @@ export default function WorkPage() {
       />
       <section className="section">
         <Container><RevealGroup className="work-grid">
-          {projects.map((project, index) => (
-            <RevealItem key={project.slug}><Link className="work-card" href={`/work/${project.slug}`}>
+          {projects.map((project, index) => {
+            // The first row can be on the first screen, so it must paint at once.
+            const Cell = index < 2 ? "div" : RevealItem;
+            return <Cell key={project.slug}><Link className="work-card" href={`/work/${project.slug}`}>
               <ProjectVisual project={project} priority={index === 0} />
               <span className="eyebrow">{project.status}</span>
               <h2>{project.title}</h2>
               <p>{project.summary}</p>
-            </Link></RevealItem>
-          ))}
+            </Link></Cell>;
+          })}
         </RevealGroup></Container>
       </section>
       <JsonLd

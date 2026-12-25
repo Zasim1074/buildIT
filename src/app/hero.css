@@ -48,5 +48,6 @@
 }
 @media(prefers-reduced-motion:reduce){.hero-magnet-content{transform:none!important}}
 @keyframes hero-rise{from{transform:translateY(100%)}}
-@keyframes hero-follow{from{opacity:0;transform:translateY(20px)}}
+/* Starts faint, not hidden: browsers count hidden text as not painted, which delayed LCP by seconds. */
+@keyframes hero-follow{from{opacity:.3;transform:translateY(20px)}}
 @keyframes hero-drift{to{translate:10px -8px;rotate:5deg}}
