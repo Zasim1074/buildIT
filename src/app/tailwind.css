@@ -2,6 +2,7 @@
 @import "tailwindcss";
 @import "./globals.css" layer(components);
 @import "./header.css" layer(components);
+@import "./stage.css" layer(components);
 @import "./hero.css" layer(components);
 @import "./gallery.css" layer(components);
 @import "./contact.css" layer(components);

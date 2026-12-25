@@ -34,9 +34,11 @@ export const hero = {
   eyebrow: "Build IT · Delhi, India",
   heading: "You imagine it.",
   headingEmphasis: "We build IT.",
-  description: "We build websites and digital products designed to help your business reach more customers, work smarter and grow. Clear scope, thoughtful delivery and a direct line to the people building it.",
+  description: "Websites, SaaS products and custom software that help your business reach more customers, work smarter and grow.",
   primaryCta: "Discuss your product", secondaryCta: "View our work",
 };
+
+export const about = "Build IT is a two-founder studio creating websites, digital products and software. We work closely with you from the first conversation to the final handover. We listen first, make every detail count and build for the real world.";
 
 const saasService: Service = {
   slug: "saas-development",

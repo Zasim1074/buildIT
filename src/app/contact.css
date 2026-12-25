@@ -1,11 +1,9 @@
-.contact-block{--color-line:rgba(255,255,255,.25);--color-muted:#d8dfd6;position:relative;isolation:isolate;overflow:clip;padding-block:var(--spacing-section);border-top:1px solid var(--color-line);background:radial-gradient(ellipse at 12% 18%,rgba(240,68,50,.2),transparent 46%),#0b0d12}
-.contact-route .contact-block{padding-top:clamp(128px,12vw,176px);border:0}
+.contact-block{--color-line:rgba(255,255,255,.25);--color-muted:#d8dfd6;position:relative;isolation:isolate;overflow:clip;padding-block:var(--spacing-section)}
+.contact-route .contact-block{padding-top:clamp(128px,12vw,176px)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
-.contact-grid :is(h1,h2){max-width:600px;margin:var(--spacing-4) 0 var(--spacing-5);text-wrap:balance}
+.contact-grid :is(h1,h2){max-width:600px;margin:0 0 var(--spacing-5);text-wrap:balance}
 .contact-grid p{max-width:480px;color:#c5c6ce}
-.contact-scene{opacity:.22;mask-image:linear-gradient(to right,#000 28%,transparent 52%)}
 @media(max-width:1024px){.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-7)}}
-@media(max-width:700px){.contact-scene{mask-image:linear-gradient(to bottom,#000,transparent 40%)}}
 
 /* ---------- Form ---------- */
 .contact-form{display:flex;flex-direction:column;gap:20px;padding:var(--spacing-6);background:var(--color-card);border:1px solid var(--color-card-line);border-radius:var(--radius-card)}

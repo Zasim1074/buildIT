@@ -41,41 +41,41 @@ test("home page exposes its primary content and navigation", async ({ page }) =>
   expect(consoleErrors).toEqual([]);
 });
 
-test("hero provides a reduced-motion fallback", async ({ page }) => {
+test("with reduced motion the mark is already built and nothing is pinned", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".hero-art .abstract-visual .arc")).toHaveCount(3);
-  await expect(page.locator(".hero-art .arc-one")).toHaveCSS("animation-name", "none");
-  await expect(page.locator("#services .services-intro")).toHaveCSS("opacity", "1");
-  await expect(page.locator(".abstract-visual canvas")).toHaveCount(0);
+  const stage = page.locator(".build-stage");
+  await expect(stage).toHaveAttribute("aria-hidden", "true");
+  await expect(stage).toHaveCSS("position", "absolute");
+  await expect(stage).toHaveCSS("background-image", /build-mark\.webp/);
+  await expect(page.locator(".hero-emphasis")).toHaveCSS("color", /^(rgb\(240, 68, 50\)|oklab\(0\.6[34])/);
+  const extra = await page.locator(".hero").evaluate((element) => element.clientHeight - window.innerHeight);
+  expect(extra).toBeLessThanOrEqual(1);
 });
 
-test("inner page 3D background respects reduced motion", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/services");
-  const canvas = page.locator(".scroll-scene");
-  await expect(canvas).toHaveAttribute("aria-hidden", "true");
-  await expect(canvas).toBeHidden();
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-});
-
-test("hero ribbons drift while the navbar globe and progress track scroll", async ({ page }) => {
+test("scrolling builds the mark and tracks progress in the header", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const ribbons = page.locator(".hero-art .hero-magnet-content");
+  const built = () => page.locator(".hero").evaluate((element) => Number(getComputedStyle(element).getPropertyValue("--built")));
   const core = page.locator(".site-header .nav-brand-globe span > span");
   const progress = page.locator(".nav-scroll-progress > span");
-  await expect(ribbons.locator(".arc")).toHaveCount(3);
-  await expect(ribbons).toHaveCSS("animation-name", "hero-drift");
+  await expect.poll(built).toBe(0);
   await expect(progress).toHaveCSS("transform", "matrix(0, 0, 0, 1, 0, 0)");
-  const initialAngle = await core.evaluate(element => getComputedStyle(element).transform);
+  const initialAngle = await core.evaluate((element) => getComputedStyle(element).transform);
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await expect.poll(built).toBe(1);
   await expect(core).not.toHaveCSS("transform", initialAngle);
   await expect(progress).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+});
 
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(ribbons).toHaveCSS("animation-name", "none");
-  await expect(core).toHaveCSS("transform", "none");
+test("the page works without WebGL", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
+  await page.goto("/");
+  await page.locator("#services").scrollIntoViewIfNeeded();
+  await expect(page.getByRole("heading", { name: "Services we provide." })).toBeVisible();
+  expect(errors).toEqual([]);
 });
 
 test("header hides on scroll down and returns on scroll up", async ({ page }) => {
@@ -134,7 +134,7 @@ test("project links stay keyboard accessible in the scrolling showcase", async (
   await expect(page).toHaveURL(/\/work\/blue-ribbon-bakery$/);
 });
 
-test("project gallery pins on desktop with no dead scroll and swipes elsewhere", async ({ page }, testInfo) => {
+test("project showcase pins on desktop and swipes elsewhere", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const gallery = page.locator(".gallery");
@@ -144,32 +144,19 @@ test("project gallery pins on desktop with no dead scroll and swipes elsewhere",
   await expect(gallery).toHaveAttribute("data-pinned", String(desktop));
 
   if (desktop) {
-    const size = await gallery.evaluate((element) => {
-      const trackElement = element.querySelector(".gallery-track") as HTMLElement;
-      return { scroll: element.clientHeight - window.innerHeight, travel: trackElement.scrollWidth - element.clientWidth };
-    });
-    expect(Math.abs(size.scroll - size.travel)).toBeLessThanOrEqual(1);
-
-    const margin = await page.locator(".services-section .container").evaluate((element) => {
-      const { left, right } = element.getBoundingClientRect();
-      return { left, right };
-    });
-    const scrollToEdge = (edge: "start" | "end") => gallery.evaluate((element, to) => window.scrollTo({
-      top: element.getBoundingClientRect().top + window.scrollY + (to === "end" ? element.clientHeight - window.innerHeight : 0),
-      behavior: "instant",
-    }), edge);
-    const edgeOf = (card: typeof cards, side: "left" | "right") =>
-      card.evaluate((element, key) => element.getBoundingClientRect()[key], side);
-
-    await scrollToEdge("start");
-    await expect.poll(async () => Math.abs(await edgeOf(cards.first(), "left") - margin.left)).toBeLessThanOrEqual(1);
-    const gapBelow = await cards.first().evaluate((element) => window.innerHeight - element.getBoundingClientRect().bottom);
-    expect(gapBelow).toBeLessThan(90);
-    await scrollToEdge("end");
-    await expect.poll(async () => Math.abs(await edgeOf(cards.last(), "right") - margin.right)).toBeLessThanOrEqual(1);
+    const gap = await page.locator(".services-section .container").evaluate((element) => element.getBoundingClientRect().left)
+      - await track.evaluate((element) => element.getBoundingClientRect().left);
+    expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+    for (const [index, title] of ["Hotel Sanwariya", "TrackHire", "LLM Reliability Lab", "Blue Ribbon Bakery"].entries()) {
+      await gallery.getByRole("button", { name: `Show ${title}` }).click();
+      const card = cards.nth(index);
+      await expect(card).toHaveAttribute("data-active", "true");
+      await expect(card.locator(".gallery-copy")).toHaveCSS("opacity", "1");
+      await expect(card.locator(".gallery-media")).toHaveCSS("clip-path", /^inset\(0(px|%)/);
+    }
   } else {
     await gallery.scrollIntoViewIfNeeded();
-    await gallery.locator(".gallery-viewport").evaluate((element) => element.scrollTo({ left: element.scrollWidth, behavior: "instant" }));
+    await track.evaluate((element) => element.scrollTo({ left: element.scrollWidth, behavior: "instant" }));
     await expect(cards.last()).toBeInViewport({ ratio: 0.5 });
   }
   await expect.poll(() => cards.locator("img").evaluateAll((images) =>
@@ -179,7 +166,7 @@ test("project gallery pins on desktop with no dead scroll and swipes elsewhere",
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   await expect(gallery).toHaveAttribute("data-pinned", "false");
-  await expect(track).toHaveCSS("transform", "none");
+  await expect(cards.last().locator(".gallery-media")).toHaveCSS("clip-path", "none");
 });
 
 test("deep links land on their section after the gallery pins", async ({ page }) => {
