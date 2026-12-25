@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const productionOrigin = process.env.NEXT_PUBLIC_SITE_URL || "https://build-it-ruddy-eight.vercel.app";
 const publicRouteImages = {
@@ -41,17 +41,62 @@ test("home page exposes its primary content and navigation", async ({ page }) =>
   expect(consoleErrors).toEqual([]);
 });
 
-test("the opening shows real work, and rests under reduced motion", async ({ page }) => {
+const scrollTo = (page: Page, top: number) => page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), top);
+/** Scrolls until the element sits in the middle of the screen. */
+const centre = (page: Page, selector: string) => page.locator(selector).first().evaluate((element) => {
+  const box = element.getBoundingClientRect();
+  window.scrollTo({ top: box.top + box.height / 2 + window.scrollY - window.innerHeight / 2, behavior: "instant" });
+});
+
+test("the opening screens travel to the work section and back", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const start = page.locator(".hero-work .hero-front");
+  const landed = page.locator(".gallery-media").first();
+  const flying = page.locator(".flight").filter({ visible: true });
+  await expect(page.locator(".hero-screen:visible").first()).toBeVisible();
+  await expect(landed).toHaveCSS("opacity", "0");
+
+  for (const direction of ["down", "back up", "down again"]) {
+    await scrollTo(page, 160);
+    await expect(start, direction).toHaveCSS("opacity", "0");
+    await expect(landed, direction).toHaveCSS("opacity", "0");
+    // Hotel, TrackHire, bakery and the phone.
+    await expect(flying, direction).toHaveCount(4);
+    if (direction === "back up") {
+      await scrollTo(page, 0);
+      await expect(start).toHaveCSS("opacity", "1");
+      await expect(flying).toHaveCount(0);
+    } else {
+      await centre(page, ".gallery-media");
+      await expect(landed).toHaveCSS("opacity", "1");
+      await expect(start).toHaveCSS("opacity", "0");
+      await expect(flying).toHaveCount(0);
+    }
+  }
+});
+
+test("every travelling picture ends in its last section", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.locator("html[data-hydrated]").waitFor();
+  const shots = page.locator(".service-shots > span");
+  await expect(shots).toHaveCount(4);
+  await scrollTo(page, 100_000);
+  await expect(page.locator(".flight").filter({ visible: true })).toHaveCount(0);
+  for (const shot of await shots.all()) await expect(shot).toHaveCSS("opacity", "1");
+  // The founders stay where they are.
+  await expect(page.locator(".portrait[data-fly]")).toHaveCount(0);
+});
+
+test("nothing travels under reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".hero-screen")).toHaveCount(3);
-  for (const screen of await page.locator(".hero-screen").all()) await expect(screen).toHaveCSS("transform", "none");
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.reload();
-  // No 3D or particle layer anywhere.
+  await page.locator("html[data-hydrated]").waitFor();
+  await scrollTo(page, 300);
+  await expect(page.locator(".hero-screen").first()).toBeVisible();
+  await expect(page.locator("[data-away], .flight")).toHaveCount(0);
   await expect(page.locator("canvas")).toHaveCount(0);
-  await page.locator(".hero-work").evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY + 200, behavior: "instant" }));
-  await expect(page.locator(".hero-phone")).not.toHaveCSS("transform", "none");
 });
 
 test("header line tracks reading progress", async ({ page }) => {
@@ -136,7 +181,9 @@ test("project showcase pins on desktop and swipes elsewhere", async ({ page }, t
       const card = cards.nth(index);
       await expect(card).toHaveAttribute("data-active", "true");
       await expect(card.locator(".gallery-copy")).toHaveCSS("opacity", "1");
-      await expect(card.locator(".gallery-media")).toHaveCSS("clip-path", /^inset\(0(px|%)/);
+      await expect(card.locator(".gallery-media")).toHaveCSS("filter", "brightness(1)");
+      // Everything has landed: no travelling copy is left over the deck.
+      await expect(page.locator(".flight").filter({ visible: true })).toHaveCount(0);
     }
   } else {
     await gallery.scrollIntoViewIfNeeded();
@@ -150,7 +197,7 @@ test("project showcase pins on desktop and swipes elsewhere", async ({ page }, t
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   await expect(gallery).toHaveAttribute("data-pinned", "false");
-  await expect(cards.last().locator(".gallery-media")).toHaveCSS("clip-path", "none");
+  await expect(cards.last().locator(".gallery-media")).toHaveCSS("filter", "none");
 });
 
 test("deep links land on their section after the gallery pins", async ({ page }) => {

@@ -28,6 +28,12 @@ main p,main li{font-size:var(--text-body);line-height:1.65}
 /* ---------- Sections ---------- */
 .section{position:relative;padding-block:var(--spacing-section);overflow-x:clip}
 
+/* ---------- Pictures that travel between sections ---------- */
+main{position:relative}
+.flights{position:absolute;inset:0;z-index:5;overflow:clip;pointer-events:none}
+.flight{position:absolute;left:0;top:0;visibility:hidden;contain:strict;will-change:transform;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+[data-away]{opacity:0!important}
+
 /* ---------- Buttons ---------- */
 .button,.submit-button{min-height:48px;padding:0 var(--spacing-5);border-radius:var(--radius-pill);font-size:15px;font-weight:650;gap:var(--spacing-3)}
 .button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--color-line);letter-spacing:.01em}
@@ -54,16 +60,21 @@ main p,main li{font-size:var(--text-body);line-height:1.65}
 @media(max-width:700px){.page-hero,.detail-hero{padding:125px 0 58px}}
 
 /* ---------- Home: services ---------- */
-.services-intro{display:flex;justify-content:space-between;align-items:end;gap:var(--spacing-7);margin-bottom:var(--spacing-8)}
-.services-intro>p{max-width:360px;margin-bottom:7px;color:var(--color-copy)}
-.service-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 28px;gap:var(--spacing-5);align-items:center;padding:clamp(18px,2vw,28px) 0;border-top:1px solid var(--color-line);transition:opacity var(--hover)}
+/* Text on the left only: the project screens come down on the right. */
+.services-intro{margin-bottom:var(--spacing-8)}
+.services-intro>p{max-width:460px;margin-top:22px;color:var(--color-copy)}
+.service-row{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,.9fr) 210px 28px;gap:var(--spacing-5);align-items:center;padding:clamp(18px,2vw,28px) 0;border-top:1px solid var(--color-line);transition:opacity var(--hover)}
 .home-services>:last-child .service-row{border-bottom:1px solid var(--color-line)}
 .service-row h3{font-size:clamp(26px,3.7vw,56px);line-height:1.08;letter-spacing:-.045em;font-weight:650}
 .service-row p{color:var(--color-copy)}
+.service-shots{display:flex;justify-content:flex-end;gap:10px}
+.service-shots>span{position:relative;width:100px;aspect-ratio:1.55;overflow:hidden;background:var(--color-surface);border:1px solid rgba(255,255,255,.14);border-radius:8px}
+.service-shots img{object-fit:cover;object-position:left top}
 .service-row svg{width:28px;height:28px;color:var(--color-muted);transition:transform var(--hover) var(--ease-brand),color var(--hover)}
 .service-row:is(:hover,:focus-visible) svg{transform:translate(3px,-3px);color:var(--color-text)}
 @media(hover:hover){.home-services:hover .service-row:not(:hover){opacity:.5}}
-@media(max-width:700px){.services-intro{display:block;margin-bottom:var(--spacing-6)}.services-intro>p{margin-top:22px}.service-row{grid-template-columns:minmax(0,1fr) 24px;gap:var(--spacing-2) var(--spacing-3)}.service-row p{grid-row:2}.service-row svg{width:22px;height:22px}}
+@media(max-width:700px){.services-intro{margin-bottom:var(--spacing-6)}.service-row{grid-template-columns:minmax(0,1fr) 24px;gap:var(--spacing-2) var(--spacing-3)}.service-row p{grid-row:2;grid-column:1/-1}.service-row svg{grid-row:1;grid-column:2;width:22px;height:22px}.service-shots{grid-column:1/-1;justify-content:flex-start;margin-top:var(--spacing-2)}.service-shots:empty{display:none}}
+@media(min-width:701px) and (max-width:1024px){.service-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 150px 24px}.service-shots>span{width:70px}}
 
 /* ---------- Home: process ---------- */
 .home-process{display:grid;grid-template-columns:.7fr 1.3fr;gap:10%}

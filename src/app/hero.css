@@ -20,6 +20,7 @@
 .hero-screen img{object-fit:cover;object-position:left top}
 .hero-front{left:0;bottom:13%;width:82%;aspect-ratio:1.55}
 .hero-back{right:0;top:3%;width:70%;aspect-ratio:1.55;filter:brightness(.62)}
+.hero-hidden{position:absolute;left:6%;bottom:18%;width:70%;aspect-ratio:1.55;border-radius:16px;pointer-events:none}
 .hero-phone{right:1%;bottom:0;width:25%;aspect-ratio:.48;border:5px solid #262626;border-radius:clamp(20px,2.4vw,34px)}
 
 @media(max-width:1024px){

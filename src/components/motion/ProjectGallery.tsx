@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useInView, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
@@ -13,22 +14,37 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => t * t * (3 - 2 * t);
 
 type CardProps = {
-  project: Project; index: number; at: MotionValue<number>; pinned: boolean; active: boolean; near: boolean;
+  project: Project; index: number; count: number; at: MotionValue<number>; pinned: boolean; active: boolean; near: boolean;
   onFocus: (event: FocusEvent<HTMLAnchorElement>) => void;
 };
 
-function Card({ project, index, at, pinned, active, near, onFocus }: CardProps) {
-  // The next screen wipes up over the last one.
-  const clipPath = useTransform(at, (value) => `inset(${(1 - clamp(1 + value - index)) * 100}% 0% 0% 0% round 18px)`);
+function Card({ project, index, count, at, pinned, active, near, onFocus }: CardProps) {
+  // Depth in the deck: 0 is in front, 1 and 2 peek out behind, below 0 is lifting away. A card that has left rejoins at the back.
+  const depth = useTransform(at, (value) => index - value <= -1 ? index - value + count : index - value);
+  const media = {
+    y: useTransform(depth, (value) => value < 0 ? `${value * 150}%` : `${Math.min(2, value) * -4.6}%`),
+    scale: useTransform(depth, (value) => 1 - clamp(value / 2) * 0.12),
+    filter: useTransform(depth, (value) => `brightness(${1 - clamp(value / 2) * 0.6})`),
+    opacity: useTransform(depth, (value) => clamp(3 - value)),
+  };
+  const zIndex = useTransform(depth, (value) => count - Math.ceil(value));
   const opacity = useTransform(at, (value) => clamp(1 - Math.abs(value - index) * 2.4));
   const y = useTransform(at, (value) => (index - value) * 48);
+  const phoneY = useTransform(at, (value) => (index - value) * 160);
+  const phone = project.tour.phone;
 
   return (
-    <li className="gallery-card" data-active={active || undefined}>
+    <motion.li className="gallery-card" data-active={active || undefined} style={pinned ? { zIndex } : undefined}>
       <Link href={`/work/${project.slug}`} onFocus={onFocus}>
-        <motion.div className="gallery-media" style={pinned ? { clipPath } : undefined}>
-          <div className="gallery-picture"><ProjectVisual project={project} priority={near} /></div>
-        </motion.div>
+        <div className="gallery-picture" data-landing>
+          <motion.div className="gallery-media" data-fly={project.slug} style={pinned ? media : undefined}><ProjectVisual project={project} priority={near} /></motion.div>
+          {phone && (
+            <motion.div className="gallery-phone" style={pinned ? { opacity, y: phoneY } : undefined}>
+              {/* The phone from the opening lands on the first project. */}
+              <div className="hero-screen hero-phone" data-fly={index === 0 ? "phone" : undefined}><Image src={phone.src} alt="" fill sizes="200px" loading={near ? "eager" : "lazy"} /></div>
+            </motion.div>
+          )}
+        </div>
         <motion.div className="gallery-copy" style={pinned ? { opacity, y } : undefined}>
           <span>{project.type} · {project.status}</span>
           <h3>{project.title}</h3>
@@ -36,7 +52,7 @@ function Card({ project, index, at, pinned, active, near, onFocus }: CardProps) 
           <b>Read case study <ArrowUpRight size={16} aria-hidden="true" /></b>
         </motion.div>
       </Link>
-    </li>
+    </motion.li>
   );
 }
 
@@ -89,7 +105,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
         </div>
         <ul className="gallery-track">
           {projects.map((project, index) => (
-            <Card key={project.slug} project={project} index={index} at={at} pinned={pinned} active={index === active} near={near} onFocus={bringIntoView(index)} />
+            <Card key={project.slug} project={project} index={index} count={projects.length} at={at} pinned={pinned} active={index === active} near={near} onFocus={bringIntoView(index)} />
           ))}
         </ul>
         <div className="gallery-rail">

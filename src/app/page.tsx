@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { FounderProfiles } from "@/components/FounderProfiles";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ContactBlock } from "@/components/sections/ContactBlock";
 import { Container } from "@/components/ui/Container";
+import { Flights } from "@/components/motion/Flights";
 import { HeroWork } from "@/components/motion/HeroWork";
 import { ProcessSteps } from "@/components/motion/ProcessSteps";
 import { ProjectGallery } from "@/components/motion/ProjectGallery";
@@ -11,12 +13,15 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { ScrollText } from "@/components/motion/ScrollText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { about, faqs, hero, services, projects } from "@/data/data";
-import type { ProjectSlug } from "@/types";
+import type { ProjectSlug, Service } from "@/types";
 import { absoluteUrl } from "@/config/seo";
 import { pageSeo } from "@/config/seo-content";
 import { webPageSchema, websiteSchema } from "@/lib/structured-data";
 
 const project = (slug: ProjectSlug) => projects.find((item) => item.slug === slug)!;
+
+// Each project's picture lands on the first service it is listed under in data.ts, and only there: it is one picture.
+const shownBy = (service: Service) => projects.filter((item) => services.find((other) => other.relatedProjectSlugs.includes(item.slug)) === service);
 
 export default function Home() {
   return <>
@@ -38,6 +43,7 @@ export default function Home() {
               <Link className="service-row" href={`/services#${service.slug}`}>
                 <h3>{service.title}</h3>
                 <p>{service.benefit}</p>
+                <span className="service-shots">{shownBy(service).map(item => <span key={item.slug} data-fly={item.slug}><Image src={item.image} alt={`Example: ${item.title}`} fill sizes="200px" /></span>)}</span>
                 <ArrowUpRight aria-hidden="true" />
               </Link>
             </RevealItem>
@@ -67,6 +73,7 @@ export default function Home() {
       </Container>
     </section>
     <div className="contact-page"><ContactBlock /></div>
+    <Flights />
     <JsonLd data={[websiteSchema(), webPageSchema({path:"/",name:pageSeo.home.title,description:pageSeo.home.description,mainEntity:{"@id":absoluteUrl("/#organization")},about:{"@id":absoluteUrl("/#organization")}})]} />
   </>;
 }
