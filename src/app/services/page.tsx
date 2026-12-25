@@ -1,10 +1,10 @@
 import { PageHero } from "@/components/ui/PageHero";
-import { ServiceIcon } from "@/components/ui/ServiceIcon";
-import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { services } from "@/data/data";
+import { projects, services } from "@/data/data";
 import { pageSeo } from "@/config/seo-content";
 import { createPageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, webPageSchema } from "@/lib/structured-data";
@@ -21,33 +21,37 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Engineering capability, focused on business outcomes."
-        copy="From a high-performing website to a custom operating system, we design the experience and engineer the system behind it."
+        title="What we build, and what you get."
+        copy="Come to us for one clear job or the whole path from first idea to launch. Each service lists what is included and how the work runs."
         breadcrumbs={breadcrumbs}
       />
-      <section className="section services-catalog">
+      <section className="section">
         <Container>
-          <div className="catalog-intro">
-            <span className="eyebrow">{services.length} connected capabilities</span>
-            <p>Engage us for one focused requirement or for the full path from product definition to deployment and ongoing care.</p>
-          </div>
-          <RevealGroup className="service-grid">
-            {services.map((service) => (
-              <RevealItem key={service.slug}><article className="service-card" id={service.slug}>
-                <div className="service-card-head">
-                  <ServiceIcon slug={service.slug} />
+          {services.map((service) => {
+            const proof = projects.filter((project) => service.relatedProjectSlugs.includes(project.slug));
+            return (
+              <article className="service-detail" key={service.slug} id={service.slug}>
+                <div className="service-lead">
+                  <h2>{service.title}</h2>
+                  <p>{service.summary}</p>
+                  <ButtonLink href="/contact" variant="ghost">Discuss this service</ButtonLink>
                 </div>
-                <h2>{service.title}</h2>
-                <p>{service.summary}</p>
-                <div className="service-commercial">
-                  <div><b>Problem</b><span>{service.problems[0]}</span></div>
-                  <div><b>Value</b><span>{service.value}</span></div>
-                  <div><b>Includes</b><span>{service.deliverables.join(" · ")}</span></div>
+                <div className="service-facts">
+                  <div><h3>Who it is for</h3><p>{service.audience}</p></div>
+                  <div><h3>What you get</h3><ul>{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></div>
+                  <div><h3>How it runs</h3><ol>{service.deliverySteps.map((step) => <li key={step}>{step}</li>)}</ol></div>
+                  {proof.length > 0 && (
+                    <div>
+                      <h3>See it in our work</h3>
+                      <div className="service-proof">
+                        {proof.map((project) => <Link className="section-link" key={project.slug} href={`/work/${project.slug}`}>{project.title} <ArrowUpRight size={17} aria-hidden="true" /></Link>)}
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <ButtonLink href="/contact" variant="ghost">Discuss this service</ButtonLink>
-              </article></RevealItem>
-            ))}
-          </RevealGroup>
+              </article>
+            );
+          })}
         </Container>
       </section>
       <JsonLd

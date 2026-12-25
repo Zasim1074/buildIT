@@ -17,8 +17,7 @@ button,a{touch-action:manipulation}
 /* ---------- Type ---------- */
 h1{font-size:var(--text-h1);line-height:1.04;font-weight:450;letter-spacing:-.045em;text-wrap:balance}
 main h2{font-size:var(--text-h2);line-height:1.05;font-weight:400;letter-spacing:-.05em;text-wrap:balance}
-main h3,main .service-card h2,main .work-card h2,main .case-problem h2{font-size:var(--text-h3);line-height:1.2;font-weight:500;letter-spacing:-.03em}
-main .case-problem h2{font-size:clamp(24px,3vw,40px)}
+main h3,main .work-card h2{font-size:var(--text-h3);line-height:1.2;font-weight:500;letter-spacing:-.03em}
 main p,main li{font-size:var(--text-body);line-height:1.65}
 .accent{color:var(--color-red)}
 .eyebrow,.hero-label,.breadcrumbs,.footer-label{font-size:var(--text-small);letter-spacing:.06em;font-weight:600;color:var(--color-muted)}
@@ -109,54 +108,6 @@ main p,main li{font-size:var(--text-body);line-height:1.65}
 .faq-list details[open] summary svg{transform:rotate(45deg)}
 .faq-list p{max-width:680px;padding:0 var(--spacing-7) var(--spacing-5) 0;color:var(--color-copy)}
 @media(max-width:900px){.faq-layout{grid-template-columns:minmax(0,1fr)}}
-
-/* ---------- Services and work pages ---------- */
-/* SaaS leads the list, full width. */
-.service-grid>:first-child{grid-column:1/-1}
-.catalog-intro{display:grid;grid-template-columns:.4fr 1fr;gap:6vw;margin-bottom:var(--spacing-7)}
-.catalog-intro p{max-width:680px;color:var(--color-muted)}
-.service-grid,.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-5)}
-.service-card,.work-card{display:flex;flex-direction:column;height:100%;background:var(--color-card);border:1px solid var(--color-card-line);border-radius:var(--radius-card);transition:border-color var(--hover)}
-.service-card:is(:hover,:focus-within),.work-card:is(:hover,:focus-visible){border-color:var(--color-card-line-hover)}
-.service-card{position:relative;padding:var(--spacing-6);scroll-margin-top:112px}
-.service-card h2{margin:var(--spacing-6) 0 var(--spacing-3)}
-.service-card p{max-width:550px;color:var(--color-copy)}
-.service-commercial{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-4);margin:var(--spacing-5) 0 var(--spacing-6)}
-.service-commercial>div{padding-top:14px;border-top:1px solid var(--color-line)}
-.service-commercial>div:last-child{grid-column:1/-1}
-.service-commercial b,.service-commercial span{display:block}
-.service-commercial b{margin-bottom:var(--spacing-2);font-size:var(--text-small);color:var(--color-muted)}
-.service-commercial span{color:var(--color-copy);line-height:1.5}
-.service-card .button{align-self:flex-start;margin-top:auto}
-.work-card{padding:var(--spacing-5)}
-.work-card h2{margin:var(--spacing-2) 0}
-.work-card p{max-width:560px;color:var(--color-copy)}
-.project-visual{display:grid;place-items:center;overflow:hidden;border:1px solid var(--color-line);border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 28px 90px rgba(0,0,0,.38)}
-.project-visual.has-image{position:relative;aspect-ratio:16/9;background:var(--color-surface)}
-.project-screenshot{object-fit:cover;object-position:top center}
-.work-card .project-visual{margin-bottom:var(--spacing-5)}
-@media(max-width:900px){.service-grid,.work-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.catalog-intro{grid-template-columns:1fr}.service-card{padding:var(--spacing-5)}.service-commercial{grid-template-columns:minmax(0,1fr)}.service-commercial>div:last-child{grid-column:auto}}
-
-/* ---------- Case study ---------- */
-.project-detail-hero{padding-bottom:var(--spacing-8);border:0}
-.project-detail-hero+.container{padding-bottom:var(--spacing-section)}
-.case-body{border:0}
-.case-problem,.implementation{display:grid;grid-template-columns:.35fr 1fr;gap:5vw}
-.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-5);margin:var(--spacing-8) 0}
-.case-grid article{padding:var(--spacing-6);background:var(--color-card);border:1px solid var(--color-card-line);border-radius:var(--radius-card)}
-.case-grid p{margin-top:var(--spacing-3)}
-.case-body p{color:var(--color-copy)}
-.case-architecture,.implementation{margin:var(--spacing-7) 0}
-.case-architecture p,.case-note{max-width:760px}
-.case-note{margin-top:40px}
-.implementation{row-gap:var(--spacing-5)}
-.implementation li{padding:18px 0;border-top:1px solid var(--color-line)}
-.implementation .chips{grid-column:2}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips span{padding:var(--spacing-2) var(--spacing-3);border:1px solid #535764;border-radius:var(--radius-pill);color:#e2e3e6;font-size:var(--text-small)}
-@media(max-width:900px){.case-problem{grid-template-columns:minmax(0,1fr);gap:var(--spacing-4)}}
-@media(max-width:600px){.case-grid,.implementation{grid-template-columns:1fr}.implementation .chips{grid-column:1}}
 
 /* ---------- Footer ---------- */
 footer{position:relative;z-index:1;padding:48px 0 18px;background:#0c0e14;border-top:1px solid rgba(255,255,255,.1)}

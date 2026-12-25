@@ -2,9 +2,11 @@ import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { BuildStage } from "@/components/visuals/BuildStage";
 import { Container } from "@/components/ui/Container";
+import { nextSteps } from "@/data/data";
 
 export function ContactBlock({ heading: Heading = "h2" }: { heading?: "h1" | "h2" }) {
   // On /contact this is the first screen, so it must paint at once.
+  const Subheading = Heading === "h1" ? "h2" : "h3";
   const Block = Heading === "h1" ? "div" : Reveal;
 
   return (
@@ -17,6 +19,10 @@ export function ContactBlock({ heading: Heading = "h2" }: { heading?: "h1" | "h2
         </Block>
         <Block><ContactForm /></Block>
       </Container>
+      <Container><Reveal className="next-steps">
+        <Subheading>What happens after you send it</Subheading>
+        <ol>{nextSteps.map(([title, body]) => <li key={title}><b>{title}</b><p>{body}</p></li>)}</ol>
+      </Reveal></Container>
     </section>
   );
 }

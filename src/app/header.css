@@ -1,4 +1,5 @@
 .site-header{position:fixed;z-index:50;isolation:isolate;width:100%;background:linear-gradient(rgba(8,9,13,.97) 62%,rgba(8,9,13,0));transition:transform .3s var(--ease-brand)}
+.site-header[data-scrolled]{background:color-mix(in srgb,var(--color-bg) 97%,transparent)}
 .site-header.menu-open{background:var(--color-bg)}
 /* Hides on scroll down, returns on scroll up. */
 .site-header[data-hidden]:not(.menu-open){transform:translateY(-100%)}

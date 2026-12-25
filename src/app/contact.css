@@ -3,6 +3,15 @@
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
 .contact-grid :is(h1,h2){max-width:600px;margin:0 0 var(--spacing-5);text-wrap:balance}
 .contact-grid p{max-width:480px;color:#c5c6ce}
+/* The page colour hides the reflection of the mark, which would sit behind this text. */
+.next-steps{margin-top:var(--spacing-9);background:var(--color-bg);box-shadow:0 0 36px 36px var(--color-bg)}
+.contact-block>.container:first-of-type{z-index:2}
+.next-steps ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-5) clamp(24px,4vw,64px);margin-top:var(--spacing-5);list-style:none}
+.next-steps h2,.next-steps h3{font-size:var(--text-h3);line-height:1.2;letter-spacing:-.03em;font-weight:500}
+.next-steps li{padding-top:var(--spacing-4);border-top:1px solid var(--color-line)}
+.next-steps b{display:block;margin-bottom:var(--spacing-1);font-weight:600}
+.next-steps li p{color:#c5c6ce}
+@media(max-width:800px){.next-steps{margin-top:var(--spacing-8)}.next-steps ol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1024px){.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-7)}}
 
 /* ---------- Form ---------- */

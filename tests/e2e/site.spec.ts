@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-const productionOrigin = process.env.NEXT_PUBLIC_SITE_URL || "https://builditstudio.vercel.app";
+const productionOrigin = process.env.NEXT_PUBLIC_SITE_URL || "https://build-it-ruddy-eight.vercel.app";
 const publicRouteImages = {
   "/": "/og-card.png",
   "/services": "/og-card.png",
   "/work": "/og-card.png",
   "/contact": "/og-card.png",
   "/work/trackhire": "/projects/trackhire-jobs.webp",
-  "/work/llm-reliability-lab": "/projects/llm-lab.webp",
+  "/work/llm-reliability-lab": "/projects/llm-reliability-lab/page.webp",
   "/work/hotel-sanwariya": "/projects/hotel-sanwariya.webp",
   "/work/blue-ribbon-bakery": "/projects/blue-ribbon-bakery.webp",
 };
@@ -36,7 +36,7 @@ test("home page exposes its primary content and navigation", async ({ page }) =>
   await page.goto("/");
   await expect(page).toHaveTitle(/Build IT/i);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("You imagine it. We build IT.");
-  await expect(page.locator(".hero").getByRole("link", { name: "Discuss your product", exact: true })).toBeVisible();
+  await expect(page.locator(".hero").getByRole("link", { name: "Discuss your project", exact: true })).toBeVisible();
   await expect(page.locator("main")).toHaveAttribute("id", "main");
   expect(consoleErrors).toEqual([]);
 });
@@ -129,9 +129,9 @@ test("project links stay keyboard accessible in the scrolling showcase", async (
     await expect(card.getByRole("link")).toBeFocused();
     await expect(card).toBeInViewport({ ratio: 0.9 });
   }
-  const link = cards.last().getByRole("link", { name: /Blue Ribbon Bakery/ });
+  const link = cards.last().getByRole("link", { name: /LLM Reliability Lab/ });
   await link.press("Enter");
-  await expect(page).toHaveURL(/\/work\/blue-ribbon-bakery$/);
+  await expect(page).toHaveURL(/\/work\/llm-reliability-lab$/);
 });
 
 test("project showcase pins on desktop and swipes elsewhere", async ({ page }, testInfo) => {
@@ -147,7 +147,7 @@ test("project showcase pins on desktop and swipes elsewhere", async ({ page }, t
     const gap = await page.locator(".services-section .container").evaluate((element) => element.getBoundingClientRect().left)
       - await track.evaluate((element) => element.getBoundingClientRect().left);
     expect(Math.abs(gap)).toBeLessThanOrEqual(1);
-    for (const [index, title] of ["Hotel Sanwariya", "TrackHire", "LLM Reliability Lab", "Blue Ribbon Bakery"].entries()) {
+    for (const [index, title] of ["Hotel Sanwariya", "TrackHire", "Blue Ribbon Bakery", "LLM Reliability Lab"].entries()) {
       await gallery.getByRole("button", { name: `Show ${title}` }).click();
       const card = cards.nth(index);
       await expect(card).toHaveAttribute("data-active", "true");
@@ -225,15 +225,47 @@ test("Hotel Sanwariya appears in work and has a case-study route", async ({ page
   await page.getByRole("link", { name: /Hotel Sanwariya.*Read case study/ }).click();
   await expect(page).toHaveURL(/\/work\/hotel-sanwariya$/);
   await expect(page.getByRole("heading", { level: 1, name: "Hotel Sanwariya" })).toBeVisible();
-  await expect(page.getByRole("img", { name: "Hotel Sanwariya website preview" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Hotel Sanwariya homepage on a phone" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Visit live website/ })).toHaveAttribute("href", "https://sanwariyahotel.com/");
+});
+
+test("case study tour scrolls the real page and rests under reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/work/hotel-sanwariya");
+  const screen = page.locator(".tour-phone .tour-page");
+  const gap = () => screen.evaluate((element) => Math.round(element.getBoundingClientRect().bottom - element.parentElement!.getBoundingClientRect().bottom));
+  await expect.poll(gap).toBeGreaterThan(500);
+  await page.locator(".tour").evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "instant" }));
+  await expect.poll(async () => Math.abs(await gap())).toBeLessThanOrEqual(8);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(screen).toHaveCSS("transform", "none");
+  expect(await page.locator(".tour").evaluate((element) => element.clientHeight / window.innerHeight)).toBeLessThan(1.1);
+});
+
+test("project images exist at the size the page reserves", async ({ page }) => {
+  for (const slug of ["hotel-sanwariya", "trackhire", "blue-ribbon-bakery", "llm-reliability-lab"]) {
+    await page.goto(`/work/${slug}`);
+    const wrong = await page.locator(".tour img, .case-picture img").evaluateAll(async (images) => {
+      const checks = (images as HTMLImageElement[]).map(async (image) => {
+        const file = new Image();
+        file.src = decodeURIComponent(new URL(image.currentSrc || image.src).searchParams.get("url") ?? image.src);
+        await file.decode();
+        return file.naturalWidth === Number(image.getAttribute("width")) && file.naturalHeight === Number(image.getAttribute("height")) ? "" : file.src;
+      });
+      return (await Promise.all(checks)).filter(Boolean);
+    });
+    expect(wrong).toEqual([]);
+  }
 });
 
 test("bakery concept is clearly labelled and has a case study", async ({ page }) => {
   await page.goto("/work/blue-ribbon-bakery");
   await expect(page.getByRole("heading", { level: 1, name: "Blue Ribbon Bakery" })).toBeVisible();
   await expect(page.getByText("Concept study", { exact: false }).first()).toBeVisible();
-  await expect(page.getByRole("img", { name: "Blue Ribbon Bakery storefront concept imagery" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Blue Ribbon Bakery homepage on a phone" })).toBeVisible();
+  await expect(page.getByText("This is a concept study, not a client project.", { exact: false })).toBeVisible();
 });
 
 test("contact form has accessible labels and validates required input", async ({ page }) => {
@@ -251,7 +283,7 @@ test("contact form has accessible labels and validates required input", async ({
   const contact = page.getByLabel("Email or phone", { exact: true });
   await expect(name).toHaveAttribute("required", "");
   await expect(contact).toHaveAttribute("required", "");
-  await expect(page.getByLabel("What do you need?").locator("option")).toHaveCount(9);
+  await expect(page.getByLabel("What do you need?").locator("option")).toHaveCount(8);
   await expect(page.getByLabel("Message", { exact: true })).not.toHaveAttribute("required");
   await expect(page.getByLabel("Business name")).toBeHidden();
   await page.getByText("Add details (optional)").click();
@@ -323,7 +355,7 @@ test("homepage follows the agreed order and introduces both founders", async ({ 
   await page.goto("/");
   const order = await page.locator("main > section, main > div").evaluateAll((sections) =>
     sections.map((section) => section.className.match(/hero|services|work|process|founders|faq|contact/)?.[0]));
-  expect(order).toEqual(["hero", "services", "work", "process", "founders", "faq", "contact"]);
+  expect(order).toEqual(["hero", "work", "services", "process", "founders", "faq", "contact"]);
   await expect(page.locator("#about").getByRole("heading", { level: 3 })).toHaveText(["Jaseem Quraishi", "Dhruv Moses Vats"]);
   await expect(page.locator(".home-services h3").first()).toHaveText("SaaS Product Development");
 });

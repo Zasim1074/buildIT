@@ -40,6 +40,7 @@ export function Header() {
         header.toggleAttribute("data-hidden", top > last && top - last < window.innerHeight && top > 160 && !header.querySelector(":focus-visible"));
         last = top;
       }
+      header.toggleAttribute("data-scrolled", top > 80);
       const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       header.style.setProperty("--scroll-progress", String(max ? Math.min(1, top / max) : 0));
       header.style.setProperty("--scroll-rotation", `${top * .55}deg`);

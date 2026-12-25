@@ -25,9 +25,9 @@ function isInsideB(column: number, row: number) {
   const overX = Math.max(0, x - (width - radius));
   const overY = Math.max(0, Math.abs(y - middle) - (ROWS / 4 - radius));
   if (x > width || Math.hypot(overX, overY) > radius) return false;
-  const holeEnd = width - 4.6;
-  const holeX = Math.max(0, x - (holeEnd - 2));
-  return !(x > 5 && Math.hypot(holeX, y - middle) < 2.1 && Math.abs(y - middle) < 2.1);
+  // Five rows tall, with the outer two one block shorter, so the end reads as round.
+  const holeY = Math.abs(y - middle);
+  return !(x > 5 && holeY < 2.1 && x < width - (holeY > 1.5 ? 5.6 : 4.6));
 }
 
 type Pose = { x: number; y: number; z: number; rx: number; ry: number; scale: number; lit: number };

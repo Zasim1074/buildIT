@@ -16,7 +16,6 @@ import { pageSeo } from "@/config/seo-content";
 import { webPageSchema, websiteSchema } from "@/lib/structured-data";
 
 export default function Home() {
-  const featured = [...projects].sort((a, b) => Number(b.status === "Client project") - Number(a.status === "Client project"));
   return <>
     <BuildStage />
     <section className="hero"><Container className="hero-inner">
@@ -25,6 +24,7 @@ export default function Home() {
       <div className="hero-actions"><ButtonLink href="/#contact">{hero.primaryCta}</ButtonLink><ButtonLink href="/work" variant="ghost">{hero.secondaryCta}</ButtonLink></div>
       <span className="hero-hint" aria-hidden="true">Scroll to build it</span>
     </Container></section>
+    <section className="section work-section" id="work" aria-labelledby="work-heading"><ProjectGallery projects={projects} /></section>
     <section className="section services-section" id="services" aria-labelledby="services-heading">
       <Container>
         <Reveal className="services-intro"><h2 id="services-heading"><span className="accent">Services</span> we provide.</h2><p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p></Reveal>
@@ -41,7 +41,6 @@ export default function Home() {
         </RevealGroup>
       </Container>
     </section>
-    <section className="section work-section" id="work" aria-labelledby="work-heading"><ProjectGallery projects={featured} /></section>
     <section className="section process-section"><Container className="home-process"><Reveal><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
     <section className="section founders-section" id="about" aria-labelledby="about-heading">
       <Container>

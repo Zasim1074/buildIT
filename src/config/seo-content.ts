@@ -14,7 +14,7 @@ export const pageSeo = {
   },
   work: {
     title: "Selected Web & Software Projects",
-    description: "Explore Build IT client work and concept studies for hospitality and bakery businesses.",
+    description: "See how Build IT designed and built a hotel website, a hiring platform, a bakery storefront and an AI testing workspace.",
   },
   about: {
     title: "About Our Technology Studio",

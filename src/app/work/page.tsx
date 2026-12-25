@@ -21,18 +21,18 @@ export default function WorkPage() {
     <>
       <PageHero
         eyebrow="Selected work"
-        title="Work made for real business needs."
-        copy="Client work, independent products and concept studies, with the nature of each project clearly labelled."
+        title="Look at what we have built."
+        copy="One client website, two products of our own and a concept study. Each is labelled for what it is, and each case study shows the real screens."
         breadcrumbs={breadcrumbs}
       />
       <section className="section">
         <Container><RevealGroup className="work-grid">
           {projects.map((project, index) => {
-            // The first row can be on the first screen, so it must paint at once.
-            const Cell = index < 2 ? "div" : RevealItem;
+            // The first project can be on the first screen, so it must paint at once.
+            const Cell = index < 1 ? "div" : RevealItem;
             return <Cell key={project.slug}><Link className="work-card" href={`/work/${project.slug}`}>
               <ProjectVisual project={project} priority={index === 0} />
-              <span className="eyebrow">{project.status}</span>
+              <span>{project.type} · {project.status}</span>
               <h2>{project.title}</h2>
               <p>{project.summary}</p>
             </Link></Cell>;

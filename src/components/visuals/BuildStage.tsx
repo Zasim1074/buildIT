@@ -6,8 +6,8 @@ import type { View } from "./build-scene";
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /**
- * The blocks behind the page. "story" follows the homepage: loose blocks become the mark, then a ring,
- * then one stair per process step, then the mark again. "ring" and "mark" sit in an inner page's hero.
+ * The blocks behind the page. "story" follows the homepage: loose blocks become the mark and scatter as
+ * the work arrives, return as a ring for services, then one stair per process step, then the mark again. "ring" and "mark" sit in an inner page's hero.
  */
 export function BuildStage({ scene: mode = "story" }: { scene?: "story" | "ring" | "mark" }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -34,19 +34,25 @@ export function BuildStage({ scene: mode = "story" }: { scene?: "story" | "ring"
       const enter = (element: HTMLElement) => clamp(1 - top(element) / height);
 
       const closing = enter(contact);
-      if (closing > 0) return { ...mark, built: closing * 1.05, x: 0.2, y: 0.7 + Math.min(0, top(contact)) / height, size: 0.36, turn: -0.42 - (1 - closing) * 0.8, opacity: wide ? closing : 0 };
+      if (closing > 0) return { ...mark, built: closing * 1.05, x: 0.2, y: 0.68 + top(contact) / height, size: 0.32, turn: -0.42 - (1 - closing) * 0.8, opacity: wide ? closing : 0 };
       const climb = enter(steps);
       if (climb > 0) {
         const built = clamp((height * 0.65 - top(steps)) / steps.offsetHeight);
         return { from: "stairs", to: "ring", morph: 0, built, x: 0.21, y: 0.72, size: 0.42, turn: -0.5 + built * 0.35, tilt: 0.22, opacity: wide ? clamp(climb * 2) * (1 - enter(about)) : 0 };
       }
+      const listed = enter(services);
+      if (listed > 0) {
+        // Gone before the stairs begin, which take over when the process section enters.
+        const leaving = clamp((services.getBoundingClientRect().bottom + drift - height) / (height * 0.4));
+        return { ...mark, from: "ring", x: wide ? 0.81 : 0.75, y: 0.5, size: mark.size * 1.5, turn: 0.48 + listed * 0.3, tilt: 0.5, opacity: listed * leaving * (wide ? 0.7 : 0.35) };
+      }
       const built = clamp(-top(hero) / Math.max(1, hero.offsetHeight - height));
-      const morph = enter(services);
+      const morph = enter(work);
       return {
         ...mark, morph, built: 0.36 + built * 0.64,
-        x: mark.x + morph * (wide ? 0.08 : 0.25), y: mark.y - morph * 0.03, size: mark.size * (1 + morph * 0.5),
+        x: mark.x + morph * (wide ? 0.08 : 0.25), y: mark.y - morph * 0.2, size: mark.size * (1 + morph * 0.5),
         turn: mark.turn - (1 - built) * 0.35 + morph * 0.9, tilt: mark.tilt + morph * 0.42,
-        opacity: (1 - morph * (wide ? 0.25 : 0.6)) * (1 - clamp(enter(work) * 2)),
+        opacity: 1 - clamp(morph * 1.25),
       };
     };
 
