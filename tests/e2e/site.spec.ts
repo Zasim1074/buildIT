@@ -339,7 +339,7 @@ test("compact navigation opens with an opaque panel and scrolls to a section", a
 
 test("Hotel Sanwariya appears in work and has a case-study route", async ({ page }) => {
   await page.goto("/#work");
-  await page.getByRole("link", { name: /Hotel Sanwariya.*Read case study/ }).click();
+  await page.locator(".gallery-card").getByRole("link", { name: /Hotel Sanwariya/ }).click();
   await expect(page).toHaveURL(/\/work\/hotel-sanwariya$/);
   await expect(page.getByRole("heading", { level: 1, name: "Hotel Sanwariya" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Hotel Sanwariya homepage on a phone" })).toBeVisible();

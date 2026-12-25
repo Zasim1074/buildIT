@@ -49,7 +49,8 @@ function Card({ project, index, count, at, pinned, active, near, onFocus }: Card
           <span>{project.type} · {project.status}</span>
           <h3>{project.title}</h3>
           <p>{project.summary}</p>
-          <b>Read case study <ArrowUpRight size={16} aria-hidden="true" /></b>
+          {/* Hidden for now; the card itself still opens the case study.
+          <b>Read case study <ArrowUpRight size={16} aria-hidden="true" /></b> */}
         </motion.div>
       </Link>
     </motion.li>
