@@ -14,10 +14,10 @@
 .spotlight::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 44% 48% at 80% 62%,rgba(240,68,50,.24),transparent),linear-gradient(180deg,rgba(255,255,255,.016),transparent 35%)}
 .spotlight::after{--turn:92deg;left:max(62%,780px);top:64px;width:820px;height:820px}
 /* Home: one ribbon comes down between the headline and the work, one passes over it, one runs out beneath. */
-.hero.spotlight::after{--turn:170deg;left:calc(50% - 170px);top:24px;width:980px;height:980px}
+.hero.spotlight::after{--turn:170deg;left:calc(50% - 170px);top:64px;width:980px;height:980px}
 .hero-inner{position:relative}
-.hero-inner::before{--turn:196deg;left:9%;bottom:-392px;width:1160px;height:560px;rotate:-9deg}
-.hero-inner::after{--turn:220deg;left:26.5%;top:-250px;width:520px;height:900px;rotate:9deg}
+.hero-inner::before{--turn:190deg;left:9%;bottom:-432px;width:1160px;height:560px;rotate:-9deg}
+.hero-inner::after{--turn:220deg;left:26.5%;top:-210px;width:520px;height:900px;rotate:9deg}
 
 .hero-inner{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center;min-height:min(100svh,980px);padding-block:120px 72px}
 .hero-label{margin-bottom:var(--spacing-5);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
@@ -40,7 +40,7 @@
 @media(hover:hover) and (pointer:fine){
   .hero-work .hero-screen{transform-origin:50% 100%;transition:scale var(--reveal) var(--ease-brand),filter var(--reveal) var(--ease-brand),box-shadow var(--reveal) var(--ease-brand),border-color var(--reveal) var(--ease-brand)}
   .hero-work:has(.hero-screen:is(:hover,:focus-visible)) .hero-screen{filter:brightness(.6)}
-  .hero-work .hero-screen:is(:hover,:focus-visible){z-index:1;filter:brightness(1)!important;border-color:var(--color-red-bright);box-shadow:0 30px 90px rgba(240,68,50,.45)}
+  .hero-work .hero-screen:is(:hover,:focus-visible){z-index:1;filter:brightness(1)!important;border-color:transparent;background-clip:padding-box;box-shadow:0 30px 90px rgba(240,68,50,.45)}
   .hero-work .hero-phone:is(:hover,:focus-visible){border-color:#1b1e29;box-shadow:0 30px 90px rgba(49,92,255,.55)}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-work .hero-screen:is(:hover,:focus-visible){scale:1.045}}
