@@ -28,6 +28,7 @@ function Tile({ item: { service, examples }, index, progress }: { item: Item; in
     <motion.li style={{ x, y, rotate }}>
       <Link className="service-tile" href={`/services#${service.slug}`}>
         <h3>{service.shortTitle}</h3>
+        <p>{service.benefit}</p>
         {/* The second project lies behind the first, as on the opening screen. */}
         {second && <span className="tile-shot tile-back" data-fly={second.slug}><Image src={second.image} alt="" fill sizes="(max-width: 1024px) 40vw, 20vw" /></span>}
         {main && <span className="tile-shot" data-fly={main.slug}><Image src={main.image} alt="" fill sizes="(max-width: 1024px) 45vw, 24vw" /></span>}

@@ -42,7 +42,7 @@ const saasService: Service = {
   slug: "saas-development",
   title: "SaaS Product Development",
   shortTitle: "SaaS products",
-  benefit: "Take a SaaS idea from first scope to a live product.",
+  benefit: "From idea to live product.",
   summary: "We take a SaaS idea from first scope to a live product: accounts, billing, dashboards and the backend behind them.",
   audience: "Founders and teams turning a product idea into software customers can sign up for.",
   value: "A focused first release that customers can sign in to and pay for, on a base you can extend.",
@@ -75,7 +75,7 @@ const legacyServices: Service[] = [
     slug: "custom-software",
     title: "Custom Software Development",
     shortTitle: "Custom software",
-    benefit: "Replace spreadsheets and repeat work with one system.",
+    benefit: "One system, no spreadsheets.",
     summary: "Purpose-built business software for operations that cannot be solved well by a generic subscription tool.",
     audience: "Growing teams whose processes have become constrained by spreadsheets, manual handoffs or inflexible software.",
     value: "A maintainable system shaped around your operation, reducing repetitive work and giving the business greater control.",
@@ -109,7 +109,7 @@ const legacyServices: Service[] = [
     slug: "mobile-applications",
     title: "Mobile Application Development",
     shortTitle: "Mobile apps",
-    benefit: "One app for iOS and Android, built for daily use.",
+    benefit: "One app for iPhone and Android.",
     summary: "Focused iOS and Android experiences built for reliability in real-world use.",
     audience: "Businesses that need customer or operational workflows available on mobile.",
     value: "One coherent cross-platform experience with a codebase designed for efficient iteration and support.",
@@ -126,7 +126,7 @@ const legacyServices: Service[] = [
     slug: "api-backend-development",
     title: "Backend & API Engineering",
     shortTitle: "Backend systems",
-    benefit: "A dependable core for integrations and new features.",
+    benefit: "The engine behind your app.",
     summary: "Dependable APIs and data systems that give customer-facing products a strong technical core.",
     audience: "Product teams modernizing brittle services or building a new platform foundation.",
     value: "A stable technical core that makes integrations, new product channels and future development safer.",
@@ -295,8 +295,8 @@ export const homeServices = [
 ] as const;
 
 export const homeServiceDetails: Service[] = [
-  { ...legacyServices[0], slug: "business-websites", title: "Business websites & landing pages", shortTitle: "Business websites", benefit: "Help people understand your business and get in touch.", summary: homeServices[0].description },
-  { ...legacyServices[0], slug: "redesigns", relatedProjectSlugs: [], title: "Redesigns & improvements", shortTitle: "Redesigns", benefit: "Keep what works and fix what holds your site back.", summary: homeServices[1].description, audience: "Businesses looking to improve an existing website.", value: "A clearer, more effective website that builds on what already works.", problems: ["Outdated design and unclear messaging", "Difficult navigation or poor mobile experience", "Slow or hard-to-maintain pages"], deliverables: ["Existing website review", "Design and usability improvements", "Responsive implementation and validation"], deliverySteps: ["Review the current website", "Agree on priorities and scope", "Design and implement improvements", "Validate the updated experience"] },
+  { ...legacyServices[0], slug: "business-websites", title: "Business websites & landing pages", shortTitle: "Business websites", benefit: "Show people what you offer.", summary: homeServices[0].description },
+  { ...legacyServices[0], slug: "redesigns", relatedProjectSlugs: [], title: "Redesigns & improvements", shortTitle: "Redesigns", benefit: "Keep what works, fix the rest.", summary: homeServices[1].description, audience: "Businesses looking to improve an existing website.", value: "A clearer, more effective website that builds on what already works.", problems: ["Outdated design and unclear messaging", "Difficult navigation or poor mobile experience", "Slow or hard-to-maintain pages"], deliverables: ["Existing website review", "Design and usability improvements", "Responsive implementation and validation"], deliverySteps: ["Review the current website", "Agree on priorities and scope", "Design and implement improvements", "Validate the updated experience"] },
 ];
 
 export const services: Service[] = [saasService, ...homeServiceDetails, ...legacyServices.filter(service => ["custom-software", "mobile-applications", "api-backend-development"].includes(service.slug))];

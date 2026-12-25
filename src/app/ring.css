@@ -3,24 +3,27 @@
 .ring-copy p{max-width:460px;margin-top:22px;color:var(--color-copy)}
 .ring-copy .section-link{margin-top:var(--spacing-3);color:var(--color-primary-bright)}
 .ring-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:var(--spacing-6);list-style:none}
-.ring-tiles li{aspect-ratio:1.16}
-@media(min-width:601px){.ring-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}.ring-tiles li{aspect-ratio:1.3}}
+/* --text is the room kept for the title and its line; the picture takes what is left. */
+.ring-tiles li{--text:80px;container-type:size;aspect-ratio:1}
+@media(min-width:601px){.ring-tiles{gap:32px 24px}.ring-tiles li{aspect-ratio:1.3}}
+@media(min-width:760px){.ring-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .service-tile{position:relative;display:block;height:100%;padding:clamp(12px,1.1vw,20px) clamp(13px,1.2vw,22px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-primary) 34%,transparent),transparent),var(--color-card);box-shadow:0 30px 70px rgba(0,0,0,.45)}
 .ring-tiles li:is(:nth-child(2),:nth-child(3),:nth-child(6)) .service-tile{background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-secondary) 38%,transparent),transparent),var(--color-card)}
-.service-tile h3{font-size:clamp(17px,1.35vw,24px);line-height:1.15;font-weight:550;letter-spacing:-.03em}
+.service-tile h3{font-size:clamp(15px,4.1vw,17px);line-height:1.15;font-weight:550;letter-spacing:-.03em}
+.service-tile p{margin-top:4px;color:var(--color-copy);font-size:clamp(13px,.95vw,17px);line-height:1.35}
 /* The picture hangs over the corner of its card. Screenshots and their frames are both 1.6:1, so nothing is cropped. */
-.tile-shot{position:absolute;right:-5%;bottom:-7%;width:80%;aspect-ratio:1.6;overflow:hidden;border:1px solid var(--color-picture-line);border-radius:clamp(7px,.7vw,11px);background:var(--color-surface);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tile-shot{position:absolute;right:-5%;bottom:-7%;width:min(80cqw,(107cqh - var(--text))*1.6);aspect-ratio:1.6;overflow:hidden;border:1px solid var(--color-picture-line);border-radius:clamp(7px,.7vw,11px);background:var(--color-surface);box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .tile-shot img{object-fit:cover;object-position:left top}
 .tile-shot:has(+.tile-phone){right:4%}
-.tile-back{right:auto;left:6%;bottom:9%;width:56%}
-.tile-back+.tile-shot{width:66%}
+.tile-back{right:auto;left:6%;bottom:9%;width:min(56cqw,(91cqh - var(--text))*1.6)}
+.tile-back+.tile-shot{width:min(66cqw,(107cqh - var(--text))*1.6)}
 .tile-phone{position:absolute;right:-5%;bottom:-9%;width:17%;aspect-ratio:.5;overflow:hidden;border:clamp(2px,.2vw,3px) solid var(--color-phone);border-radius:clamp(7px,.75vw,12px);background:var(--color-surface);box-shadow:0 14px 34px rgba(0,0,0,.5)}
 .tile-phone img{object-fit:cover;object-position:top}
 /* A phone waits for its screen to arrive, and leaves with it. */
 .tile-shot[data-away]+.tile-phone{opacity:0!important}
-.tile-drawing{position:absolute;right:-5%;bottom:-7%;width:80%;height:auto;font-family:inherit;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
-.tile-drawing[viewBox="0 0 330 400"]{right:4%;bottom:-8%;width:auto;height:84%}
+.tile-drawing{position:absolute;right:-5%;bottom:-7%;width:min(80cqw,(107cqh - var(--text))*1.6);height:auto;font-family:inherit;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.tile-drawing[viewBox="0 0 330 400"]{right:4%;bottom:-8%;width:auto;height:min(68cqh,108cqh - var(--text))}
 
 /* The card under the pointer comes forward and the others step back, as on the opening screen. */
 @media(hover:hover) and (pointer:fine){
@@ -44,7 +47,8 @@
   .ring-copy .accent{display:block}
   .ring-copy p{max-width:34ch;margin:18px auto 0}
   .ring-tiles{display:contents}
-  .ring-tiles li{--h:min((100cqh - 200px)/3,15.5cqw);--x:12.5%;position:absolute;top:calc(50% + 36px - var(--h)/2 + var(--row)*(var(--h) + 4cqh));width:calc(var(--h)*1.42);height:var(--h);aspect-ratio:auto}
+  .service-tile h3{font-size:clamp(17px,1.35vw,24px)}
+  .ring-tiles li{--h:min((100cqh - 200px)/3,15.5cqw);--x:12.5%;--text:64px;position:absolute;top:calc(50% + 36px - var(--h)/2 + var(--row)*(var(--h) + 4cqh));width:max(var(--h)*1.42,236px);height:var(--h);aspect-ratio:auto}
   .ring-tiles li:nth-child(odd){left:var(--x)}
   .ring-tiles li:nth-child(even){right:var(--x)}
   .ring-tiles li:nth-child(-n+2){--row:-1}

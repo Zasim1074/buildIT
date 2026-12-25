@@ -17,7 +17,7 @@ export type Service = {
   slug: ServiceSlug;
   title: string;
   shortTitle: string;
-  /** One line for the homepage card. */
+  /** One line for the homepage card: up to about 32 characters. */
   benefit: string;
   summary: string;
   audience: string;
