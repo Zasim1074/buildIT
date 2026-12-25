@@ -85,7 +85,8 @@
   .scene-stage{align-self:stretch;height:auto;display:grid}
   .demo-compare{top:4svh!important}
   .scene:has(.scene-work){grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
-  .scene-stage:has(.scene-work){aspect-ratio:auto}
+  .scene-stage:has(.scene-work){aspect-ratio:auto;justify-items:end}
+  .scene-work{width:min(86cqw,calc(100cqh*var(--shape)))}
   .demo-compare{inset:0 0 88px}
   .demo-orders,.demo-phone{margin-bottom:auto}
   .scene-stage:has(.demo-orders,.demo-phone){padding-bottom:88px}
