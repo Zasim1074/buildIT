@@ -99,6 +99,29 @@ test("every service card opens its own details", async ({ page }) => {
   }
 });
 
+test("a service card opens its details, and every card leaves the screen", async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 1025, "Small screens show a plain grid.");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.locator("html[data-hydrated]").waitFor();
+  const ring = await page.locator(".service-ring").evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
+  await scrollTo(page, ring + 20);
+
+  const details = page.getByRole("group", { name: "SaaS Product Development" });
+  await expect(details).toBeHidden();
+  await page.locator(".service-tile h3", { hasText: "SaaS products" }).hover();
+  await expect(details).toBeVisible();
+  await details.getByRole("link", { name: "TrackHire" }).hover();
+  await expect(details).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(details).toBeHidden();
+
+  await scrollTo(page, ring + page.viewportSize()!.height);
+  for (const card of await page.locator(".service-tile").all()) await expect(card).not.toBeInViewport();
+  await scrollTo(page, ring + 20);
+  for (const card of await page.locator(".service-tile").all()) await expect(card).toBeInViewport();
+});
+
 test("nothing travels under reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

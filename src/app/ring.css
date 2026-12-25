@@ -4,12 +4,13 @@
 .ring-copy .section-link{margin-top:var(--spacing-3);color:var(--color-primary-bright)}
 .ring-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:var(--spacing-6);list-style:none}
 /* --text is the room kept for the title and its line; the picture takes what is left. */
-.ring-tiles li{--text:80px;container-type:size;aspect-ratio:1}
-@media(min-width:601px){.ring-tiles{gap:32px 24px}.ring-tiles li{aspect-ratio:1.3}}
+.tile-place{--text:80px;container-type:size;aspect-ratio:1}
+.service-pop{display:none}
+@media(min-width:601px){.ring-tiles{gap:32px 24px}.tile-place{aspect-ratio:1.3}}
 @media(min-width:760px){.ring-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .service-tile{position:relative;display:block;height:100%;padding:clamp(12px,1.1vw,20px) clamp(13px,1.2vw,22px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-primary) 34%,transparent),transparent),var(--color-card);box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.ring-tiles li:is(:nth-child(2),:nth-child(3),:nth-child(6)) .service-tile{background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-secondary) 38%,transparent),transparent),var(--color-card)}
+.ring-tiles>li:is(:nth-child(2),:nth-child(3),:nth-child(6)) .service-tile{background:radial-gradient(ellipse 90% 90% at 100% 100%,color-mix(in srgb,var(--color-secondary) 38%,transparent),transparent),var(--color-card)}
 .service-tile h3{font-size:clamp(15px,4.1vw,17px);line-height:1.15;font-weight:550;letter-spacing:-.03em}
 .service-tile p{margin-top:4px;color:var(--color-copy);font-size:clamp(13px,.95vw,17px);line-height:1.35}
 /* The picture hangs over the corner of its card. Screenshots and their frames are both 1.6:1, so nothing is cropped. */
@@ -28,11 +29,11 @@
 /* The card under the pointer comes forward and the others step back, as on the opening screen. */
 @media(hover:hover) and (pointer:fine){
   .service-tile{transition:scale var(--reveal) var(--ease-brand),filter var(--reveal) var(--ease-brand),box-shadow var(--reveal) var(--ease-brand)}
-  .ring-tiles li:has(.service-tile:is(:hover,:focus-visible)){z-index:1}
-  .ring-tiles:has(.service-tile:is(:hover,:focus-visible)) .service-tile:not(:hover,:focus-visible){filter:brightness(.55)}
-  .service-tile:is(:hover,:focus-visible){box-shadow:0 24px 80px color-mix(in srgb,var(--color-primary) 45%,transparent)}
+  .ring-tiles>li:is(:hover,[data-open])>.tile-place{z-index:1}
+  .ring-tiles:has(>li:is(:hover,[data-open]))>li:not(:hover,[data-open]) .service-tile{filter:brightness(.55)}
+  .ring-tiles>li:is(:hover,[data-open]) .service-tile{box-shadow:0 24px 80px color-mix(in srgb,var(--color-primary) 45%,transparent)}
 }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.service-tile:is(:hover,:focus-visible){scale:1.08}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.ring-tiles>li:is(:hover,[data-open]) .service-tile{scale:1.08}}
 
 /* The ring: near-black, lit from behind the heading, with the ribbons running around it and behind the cards. */
 @media(min-width:1025px) and (min-height:600px){
@@ -46,19 +47,46 @@
   .ring-copy{position:absolute;left:50%;top:calc(50% + 36px);width:min(33cqw,540px);translate:-50% -50%;text-align:center}
   .ring-copy .accent{display:block}
   .ring-copy p{max-width:34ch;margin:18px auto 0}
-  .ring-tiles{display:contents}
+  .ring-tiles,.ring-tiles>li{display:contents}
   .service-tile h3{font-size:clamp(17px,1.35vw,24px)}
-  .ring-tiles li{--h:min((100cqh - 200px)/3,15.5cqw);--x:12.5%;--text:64px;position:absolute;top:calc(50% + 36px - var(--h)/2 + var(--row)*(var(--h) + 4cqh));width:max(var(--h)*1.42,236px);height:var(--h);aspect-ratio:auto}
-  .ring-tiles li:nth-child(odd){left:var(--x)}
-  .ring-tiles li:nth-child(even){right:var(--x)}
-  .ring-tiles li:nth-child(-n+2){--row:-1}
-  .ring-tiles li:nth-child(n+3){--row:0;--x:3.5%}
-  .ring-tiles li:nth-child(n+5){--row:1;--x:12.5%}
+  .ring-tiles>li{--h:min((100cqh - 200px)/3,15.5cqw);--w:max(var(--h)*1.42,236px);--x:12.5%}
+  .tile-place{--text:64px;position:absolute;top:calc(50% + 36px - var(--h)/2 + var(--row)*(var(--h) + 4cqh));width:var(--w);height:var(--h);aspect-ratio:auto}
+  .ring-tiles>li:nth-child(odd)>.tile-place{left:var(--x)}
+  .ring-tiles>li:nth-child(even)>.tile-place{right:var(--x)}
+  .ring-tiles>li:nth-child(-n+2){--row:-1}
+  .ring-tiles>li:nth-child(n+3){--row:0;--x:3.5%}
+  .ring-tiles>li:nth-child(n+5){--row:1;--x:12.5%}
+
+  /* The details open from the side of their card, over the heading. */
+  .service-pop{--beside:calc(var(--x) + var(--w) + 1.6cqw);--glow:var(--color-primary);position:absolute;z-index:2;top:calc(50% + 36px);display:block;width:clamp(560px,48cqw,860px);max-height:calc(100cqh - 104px);overflow:auto;padding:clamp(20px,2vw,34px);translate:0 -50%;border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:radial-gradient(ellipse 80% 70% at 100% 100%,color-mix(in srgb,var(--glow) 30%,transparent),transparent),var(--color-card);box-shadow:0 40px 110px rgba(0,0,0,.7);visibility:hidden;opacity:0;transition:opacity .16s,visibility .16s}
+  .ring-tiles>li:nth-child(odd)>.service-pop{left:var(--beside);transform-origin:0 calc(50% + var(--row)*36%)}
+  .ring-tiles>li:nth-child(even)>.service-pop{right:var(--beside);transform-origin:100% calc(50% + var(--row)*36%)}
+  .ring-tiles>li:is(:nth-child(2),:nth-child(3),:nth-child(6))>.service-pop{--glow:var(--color-secondary)}
+  .ring-tiles>li[data-open]>.service-pop{visibility:visible;opacity:1}
+  .ring-copy{transition:opacity var(--hover)}
+  .ring-stage:has([data-open]) .ring-copy{opacity:.2}
+  .service-pop :is(p,li){font-size:clamp(16px,1vw,19px);text-wrap:pretty}
+  .service-pop p{color:var(--color-copy)}
+  .service-pop .pop-title{margin-bottom:var(--spacing-2);color:var(--color-text);font-size:clamp(23px,2vw,34px);line-height:1.12;font-weight:550;letter-spacing:-.03em}
+  .pop-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-4) var(--spacing-6);margin-top:var(--spacing-4)}
+  .pop-facts h4{margin-bottom:var(--spacing-2);color:var(--color-muted);font-size:14px;font-weight:500}
+  .pop-facts :is(ul,ol){display:grid;gap:6px;list-style:none;line-height:1.4}
+  .pop-facts li{display:grid;grid-template-columns:26px 1fr}
+  .pop-facts li svg{margin-top:3px;color:var(--color-primary-bright)}
+  .pop-facts ol{counter-reset:step}
+  .pop-facts ol li::before{counter-increment:step;content:counter(step);color:var(--color-primary-bright)}
+  .pop-audience{grid-column:1/-1}
+  .pop-links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-2) var(--spacing-5);margin-top:var(--spacing-4)}
+  .pop-links .section-link{color:var(--color-text)}
 }
-/* It waits half a screen while the cards drift. */
+/* A short window has no room for the last block, and needs wider lines. */
+@media(max-height:760px){.pop-audience{display:none}.service-pop{width:clamp(620px,56cqw,860px);padding-block:18px}}
+/* It waits one screen: the cards rest, then leave. */
 @media(min-width:1025px) and (min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
-  .service-ring{height:150svh}
+  .service-ring{height:200svh}
   .ring-stage{position:sticky;top:0}
+  .service-pop{scale:.92;transition:opacity .16s,visibility .16s,scale .16s}
+  .ring-tiles>li[data-open]>.service-pop{scale:1;transition:opacity .2s,visibility .2s,scale .45s var(--ease-brand)}
 }
-/* Anywhere else nothing moves. */
-@media(max-width:1024px),(max-height:599px),(prefers-reduced-motion:reduce),(scripting:none){.ring-tiles li{transform:none!important}}
+/* Anywhere else nothing moves. Two rules on purpose: in one, the minifier folds "translate" into "transform" and loses it. */
+@media(max-width:1024px),(max-height:599px),(prefers-reduced-motion:reduce),(scripting:none){.tile-place{transform:none!important}.ring-tiles .tile-place{translate:none!important}}
