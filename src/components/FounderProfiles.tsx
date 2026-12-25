@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Linkedin, Mail } from "lucide-react";
-import jaseemPortrait from "../../assets/jaseem.png";
+// The photo with a little more wall at the sides (jaseem.png is the original), so all of it fits a card wider than it is tall.
+import jaseemPortrait from "../../assets/jaseem-wide.png";
 import dhruvPortrait from "../../assets/dhruv.png";
 import { founders } from "@/data/data";
 
@@ -12,7 +13,8 @@ const founderPortraits = {
 export function FounderProfiles() {
   return (
     <div className="founder-grid">
-      {founders.map((founder) => (
+      {/* Dhruv first here; the footer keeps the order of the list. */}
+      {[...founders].reverse().map((founder) => (
         <article key={founder.id}>
           <div className="portrait">
             <Image

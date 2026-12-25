@@ -559,7 +559,7 @@ test("the menu and footer open the About page, which introduces both founders", 
   await page.getByRole("banner").getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Know us before you work with us.");
-  await expect(page.locator(".founder-grid").getByRole("heading", { level: 2 })).toHaveText(["Jaseem Quraishi", "Dhruv Moses Vats"]);
+  await expect(page.locator(".founder-grid").getByRole("heading", { level: 2 })).toHaveText(["Dhruv Moses Vats", "Jaseem Quraishi"]);
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "About", exact: true })).toHaveAttribute("href", "/about");
   // The founders' photos never move.
   await expect(page.locator(".portrait")).toHaveCount(2);
