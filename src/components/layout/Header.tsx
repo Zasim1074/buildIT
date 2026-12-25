@@ -56,8 +56,10 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    if (open) firstLinkRef.current?.focus();
+    // Only while the menu is open, or Escape anywhere on the page would move focus to the menu button.
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    firstLinkRef.current?.focus();
 
     const close = (event: KeyboardEvent) => {
       if (event.key === "Escape") {

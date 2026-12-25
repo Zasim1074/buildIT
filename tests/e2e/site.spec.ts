@@ -201,7 +201,8 @@ test("work page groups the projects and keeps each card's two links apart", asyn
   await expect(page.getByRole("region", { name: "Independent projects" }).getByRole("article")).toHaveCount(2);
   const hotel = clients.getByRole("article").first();
   await expect(hotel.getByRole("link", { name: /Visit live website/ })).toHaveAttribute("href", "https://sanwariyahotel.com/");
-  await hotel.locator(".work-screens").click({ position: { x: 40, y: 40 } });
+  // On the picture: the name's link covers the whole card.
+  await hotel.click({ position: { x: 60, y: 60 } });
   await expect(page).toHaveURL(/\/work\/hotel-sanwariya$/);
 });
 
@@ -324,8 +325,12 @@ test("contact text stays in view while the form scrolls", async ({ page }, testI
   test.skip(testInfo.project.name !== "desktop-chromium", "The two sit side by side on desktop only");
   await page.goto("/contact");
   const intro = page.locator(".contact-intro");
-  await page.locator(".contact-form").evaluate((form) => window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY, behavior: "instant" }));
-  await expect.poll(async () => Math.round((await intro.boundingBox())!.y)).toBe(104);
+  const form = page.locator(".contact-form");
+  const top = async (part: typeof form) => Math.round((await part.boundingBox())!.y);
+  // The form passes under the navbar while the text holds its place.
+  await form.evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - 40, behavior: "instant" }));
+  await expect.poll(() => top(form)).toBe(40);
+  await expect.poll(() => top(intro)).toBe(104);
   await expect(intro).toBeInViewport({ ratio: 1 });
 });
 
