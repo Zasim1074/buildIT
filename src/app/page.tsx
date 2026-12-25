@@ -9,7 +9,7 @@ import { HeroWork } from "@/components/motion/HeroWork";
 import { ProcessSteps } from "@/components/motion/ProcessSteps";
 import { ProjectGallery } from "@/components/motion/ProjectGallery";
 import { Reveal } from "@/components/motion/Reveal";
-import { ServicePanels } from "@/components/motion/ServicePanels";
+import { ServiceScenes } from "@/components/motion/ServiceScenes";
 import { ScrollText } from "@/components/motion/ScrollText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { about, faqs, hero, services, projects } from "@/data/data";
@@ -42,8 +42,8 @@ export default function Home() {
           <div><h2 id="services-heading"><span className="accent">Services</span> we provide.</h2><p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p></div>
           <Link className="section-link" href="/services">See what each one includes <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </Reveal>
-        <Reveal><ServicePanels items={[...shown, ...services.filter(service => !shown.includes(service))].map(service => ({ service, examples: shownBy(service) }))} /></Reveal>
       </Container>
+      <ServiceScenes items={[...shown, ...services.filter(service => !shown.includes(service))].map(service => ({ service, examples: shownBy(service) }))} />
     </section>
     <section className="section process-section"><Container className="home-process"><Reveal><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
     <section className="section founders-section" id="about" aria-labelledby="about-heading">

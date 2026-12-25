@@ -80,31 +80,34 @@ test("every travelling picture ends in its last section", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.locator("html[data-hydrated]").waitFor();
-  const shots = page.locator(".service-panels [data-fly]");
-  await expect(shots).toHaveCount(4);
+  const shots = page.locator(".scenes [data-fly]");
+  await expect(shots).toHaveCount(2);
   await scrollTo(page, 100_000);
   await expect(page.locator(".flight").filter({ visible: true })).toHaveCount(0);
-  await expect(page.locator(".service-panel[data-open] .service-screen[data-away]")).toHaveCount(0);
+  await expect(page.locator(".scenes [data-away]")).toHaveCount(0);
   // The founders stay where they are.
   await expect(page.locator(".portrait[data-fly]")).toHaveCount(0);
 });
 
-test("service panels open one at a time by click and by keyboard", async ({ page }) => {
+test("service demos work, and tabbing back to a covered service shows it", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.locator("html[data-hydrated]").waitFor();
-  const panels = page.locator(".service-panel");
-  const link = (index: number) => panels.nth(index).getByRole("link", { name: /See what’s included/ });
-  await expect(link(0)).toBeVisible();
-  await expect(link(3)).toBeHidden();
-  await panels.nth(3).getByRole("button").click();
-  await expect(link(3)).toBeVisible();
-  await expect(link(0)).toBeHidden();
-  await page.keyboard.press("Tab");
-  await expect(link(3)).toBeFocused();
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Enter");
-  await expect(link(4)).toBeVisible();
-  await expect(page.locator(".service-panel[data-open]")).toHaveCount(1);
+  await page.getByRole("button", { name: "Order 1 New" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Order 1 Packing" })).toBeVisible();
+  await page.getByRole("button", { name: "14:00" }).press("Enter");
+  await page.getByRole("button", { name: "Book 14:00" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Booked for 14:00" })).toBeVisible();
+  const slider = page.getByRole("slider", { name: /before and after/ });
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveValue("51");
+  // From the last service back to the one before it.
+  await page.locator(".scene").nth(5).getByRole("link").focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect.poll(() => page.evaluate(() => {
+    const box = document.activeElement!.getBoundingClientRect();
+    return document.activeElement!.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+  })).toBe(true);
 });
 
 test("nothing travels under reduced motion", async ({ page }) => {
@@ -406,7 +409,7 @@ test("homepage follows the agreed order and introduces both founders", async ({ 
     sections.map((section) => section.className.match(/hero|services|work|process|founders|faq|contact/)?.[0]));
   expect(order).toEqual(["hero", "work", "services", "process", "founders", "faq", "contact"]);
   await expect(page.locator("#about").getByRole("heading", { level: 3 })).toHaveText(["Jaseem Quraishi", "Dhruv Moses Vats"]);
-  await expect(page.locator(".service-title")).toHaveText(["Business websites & landing pages", "SaaS Product Development", "Backend & API Engineering", "Redesigns & improvements", "Custom Software Development", "Mobile Application Development"]);
+  await expect(page.locator(".scene h3")).toHaveText(["Business websites", "SaaS products", "Backend systems", "Redesigns", "Custom software", "Mobile apps"]);
 });
 
 test("footer contact links call both founders at their published numbers", async ({ page }) => {
