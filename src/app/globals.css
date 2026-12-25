@@ -27,7 +27,7 @@ main p,main li{font-size:var(--text-body);line-height:1.65}
 
 /* ---------- Sections ---------- */
 .section{position:relative;padding-block:var(--spacing-section);overflow-x:clip}
-.process-section,.values-section{background:var(--color-band);border-block:1px solid var(--color-line)}
+.approvals-section,.values-section{background:var(--color-band);border-block:1px solid var(--color-line)}
 
 /* ---------- Pictures that travel between sections ---------- */
 main{position:relative}

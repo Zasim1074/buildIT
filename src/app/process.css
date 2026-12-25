@@ -1,25 +1,37 @@
 /* ---------- How we come up with a solution (/process) ---------- */
-.process-steps{--side:minmax(0,.62fr) minmax(0,1fr)}
-.process-panel{display:grid;gap:var(--spacing-6)}
-.process-list{position:relative}
-.process-list ol{list-style:none;display:grid;gap:var(--spacing-4)}
+.process-section{padding-top:clamp(112px,11vw,160px);background:#0b080c}
+.process-steps{--side:minmax(0,.66fr) minmax(0,1fr)}
+.process-panel{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "figure" "list";gap:var(--spacing-7)}
+.process-intro{grid-area:intro}
+.process-intro .breadcrumbs{margin-bottom:var(--spacing-3)}
+.process-intro h1{font-size:clamp(40px,4.7vw,72px)}
+.process-intro>p{max-width:40ch;margin-top:var(--spacing-5);font-size:18px;color:var(--color-copy)}
+.process-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-3) var(--spacing-5);margin-top:var(--spacing-6)}
+.process-hint{display:none;align-items:center;gap:var(--spacing-2);font-size:15px;color:var(--color-muted)}
+.process-list{grid-area:list;position:relative}
+.process-list ol{list-style:none;display:grid;gap:var(--spacing-6) var(--spacing-7)}
 .process-list h2{font-size:clamp(26px,2.5vw,38px);font-weight:400;line-height:1.15;letter-spacing:-.045em}
 .process-list button{min-height:44px;text-align:left;cursor:pointer}
 .process-copy p{max-width:42ch;color:var(--color-copy);line-height:1.5}
-.process-copy div{padding-top:4px}
-.process-copy p+p{margin-top:8px;color:var(--color-text)}
-.process-copy span{color:var(--color-red-bright)}
+.process-copy>div{padding-top:4px}
+.process-copy dl{display:grid;gap:4px;margin-top:10px}
+.process-copy dl div{display:grid;grid-template-columns:76px minmax(0,1fr)}
+.process-copy dt{color:var(--color-red-bright)}
 .process-line{display:none}
-.process-next{display:grid;justify-items:center;gap:var(--spacing-5);margin-top:var(--spacing-7);text-align:center}
-.process-next h2{max-width:16ch}
-.process-steps figure{min-width:0;margin:0}
+.process-steps figure{grid-area:figure;min-width:0;margin:0}
 .process-steps figcaption{margin-top:var(--spacing-3);font-size:14px;color:var(--color-muted);text-align:center}
-@media(min-width:1025px){.process-panel{grid-template-columns:var(--side);align-items:center;gap:var(--spacing-7)}}
+@media(min-width:701px){.process-list ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1025px){
+  .process-panel{grid-template-columns:var(--side);grid-template-areas:"intro figure" "list list";align-items:center;gap:var(--spacing-8) var(--spacing-7)}
+  .process-list ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 
 /* The stage is one picture. Three boxes and a window change place and look from step to step. They move with
    translate, so browsers do not count it as layout shift, and really change size, so text and corners stay sharp. */
 .process-stage{--ink:#14161f;--soft:#565b6b;--edge:#e2e5ee;--tint:#f2f4f9;--move:.75s var(--ease-brand);container-type:size;position:relative;isolation:isolate;aspect-ratio:1.4;font-size:14px;line-height:1.3}
-.process-stage::before{--turn:180deg;left:7%;top:-23%;width:86%;aspect-ratio:1;rotate:calc(var(--at)*12deg - 102deg);transition:rotate .9s var(--ease-brand)}
+.process-stage::before{--turn:180deg;left:7%;top:-23%;width:86%;aspect-ratio:1;rotate:calc(var(--at)*14deg - 112deg);transition:rotate .9s var(--ease-brand)}
+@media(max-width:1024px){.process-stage::before{top:-11%}}
+.process-stage::after{content:"";position:absolute;inset:-32% -30%;z-index:-2;background:radial-gradient(closest-side,rgba(240,68,50,.26),transparent);pointer-events:none}
 .process-stage p{font-size:inherit;line-height:inherit;letter-spacing:normal}
 .process-stage svg{flex:none;width:1.15em;height:1.15em}
 .process-window,.process-part{position:absolute;left:0;top:0;translate:calc(var(--x)*1cqw) calc(var(--y)*1cqh);width:var(--w);height:var(--h);transition:translate var(--move),width var(--move),height var(--move),background-color .45s,border-color .45s,opacity .45s,box-shadow .45s}
@@ -40,10 +52,10 @@
 [data-part=timetable]{--x:5;--y:28;--w:53%;--h:65%}
 [data-part=booking]{--x:62;--y:28;--w:33%;--h:34%}
 [data-part=coming]{--x:62;--y:66;--w:33%;--h:27%}
-.process-part .is-said{display:flex;flex-direction:column;justify-content:center;padding-inline:16px;font-size:clamp(14px,2.5cqw,18px)}
+.process-part .is-said{display:flex;flex-direction:column;justify-content:center;padding-inline:clamp(12px,4cqw,16px);font-size:clamp(12px,3.9cqw,18px)}
 .process-part .is-said b{margin-bottom:3px;font-size:13px;font-weight:500;color:var(--color-muted)}
 .process-part mark{background:linear-gradient(var(--color-red),var(--color-red)) 0 100%/100% 2px no-repeat;color:#fff}
-.process-part .is-agreed{display:flex;align-items:center;gap:10px;padding-inline:14px;font-size:clamp(14px,2.4cqw,17px);font-weight:600;color:var(--ink);white-space:nowrap}
+.process-part .is-agreed{display:flex;align-items:center;gap:10px;padding-inline:clamp(9px,3.6cqw,14px);font-size:clamp(12px,3.9cqw,17px);font-weight:600;color:var(--ink);white-space:nowrap}
 .process-part .is-agreed svg{padding:2px;border-radius:50%;background:var(--color-blue);color:#fff;stroke-width:3}
 .process-part .is-drawn{display:grid;place-items:center;color:#c9cede}
 .process-part .is-made{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 clamp(10px,2cqw,16px);opacity:1}
@@ -51,9 +63,14 @@
 .is-made span{display:flex;gap:5px}
 .is-made i{flex:1;max-width:22px;aspect-ratio:1;border-radius:50%;background:var(--edge);transition:background-color .5s .5s}
 .is-made i[data-taken]{background:var(--color-blue)}
-[data-part=timetable] .is-made{justify-content:space-evenly;gap:0;padding:0}
-[data-part=timetable] .is-made p{display:flex;justify-content:space-between;align-items:center;flex:1;padding-inline:clamp(12px,2.4cqw,18px)}
-[data-part=timetable] .is-made p+p{border-top:1px solid var(--edge)}
+[data-part=timetable] .is-made{gap:0;padding:0}
+[data-part=timetable] .is-made div{display:flex;align-items:center;flex:1;gap:clamp(9px,2cqw,16px);min-height:0;padding-inline:clamp(9px,2cqw,16px)}
+[data-part=timetable] .is-made div+div{border-top:1px solid var(--edge)}
+[data-part=timetable] .is-made p{display:flex;flex:1;justify-content:space-between;align-items:center}
+.process-stage .pot{width:auto;height:min(76%,82px);aspect-ratio:1;padding:clamp(4px,1cqw,9px);border-radius:12px;background:#f5efe8;fill:#b85c3e}
+.pot path+path{fill:#e8a93c}
+.pot[data-shape=bowl] path+path{fill:#2f56d8}
+.pot[data-shape=mug] path+path{fill:#7fb3a2}
 .process-part .is-tested,.process-toast{inset:auto;display:flex;align-items:center;gap:7px;width:max-content;padding:6px 11px;border-radius:99px;background:var(--ink);color:#fff;font-size:13px;font-weight:550;box-shadow:0 10px 26px rgba(20,22,31,.3);transition:opacity .35s,translate .5s var(--ease-brand)}
 .is-tested svg,.process-toast svg{color:#7d93ff;stroke-width:3}
 .process-part .is-tested{right:-10px;bottom:-14px;translate:0 8px}
@@ -101,44 +118,97 @@
   .process-part .is-tested{right:-4px;padding:5px 9px}
   [data-part=timetable] .is-tested{left:-4px}
   [data-part=booking] .is-tested{top:-21px;bottom:auto}
-  .process-toast{right:-4px;top:-33px;padding:9px 13px;font-size:13px}
-  [data-part=timetable] .is-made p{display:grid;align-content:center;justify-content:start}
+  /* At the bottom here: above the picture are the words. */
+  .process-toast{right:-4px;top:auto;bottom:-13px;padding:9px 13px;font-size:13px}
+  [data-part=timetable] .is-made p{display:block}
+  .process-stage .pot{height:min(66%,44px);border-radius:9px}
+  .is-made em{font-size:12px}
 }
 
 @media(max-width:700px) and (min-height:780px){.process-stage{aspect-ratio:1}}
 
-/* Pinned: the panel holds still while the page scrolls through the steps. */
+/* Pinned: the panel holds still while the page scrolls through the steps. The opening leaves at the speed of
+   the scroll, and the steps take its place. */
 @media(min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
-  .process-section{padding-top:0}
-  .process-steps{height:calc(100svh + 6*42svh)}
-  .process-panel{position:sticky;top:0;align-content:center;height:100svh;padding-top:73px}
+  .process-section{padding-block:0}
+  .process-steps{--run:310svh;height:calc(100svh + var(--run))}
+  .process-panel{position:sticky;top:0;grid-template-areas:"text" "figure";align-content:center;gap:var(--spacing-4);height:100svh;padding-top:73px}
+  .process-intro,.process-list{grid-area:text}
+  .process-intro{z-index:1;opacity:calc(1 - var(--p)*8);translate:0 calc(var(--p)*-1*var(--run))}
+  .process-steps:not([data-opening]) .process-intro,[data-opening] .process-list{pointer-events:none}
+  .process-list{transition:opacity .4s,translate .6s var(--ease-brand)}
+  [data-opening] .process-list{opacity:0;translate:0 28px}
   .process-list button{color:#8b8d96;transition:color .35s}
   .process-list :is([data-current] button,button:hover){color:var(--color-text)}
   .process-line{position:absolute;display:block;background:var(--color-line)}
   .process-line::after{content:"";position:absolute;inset:0}
 }
 @media(min-width:1025px) and (min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .process-panel{grid-template-areas:"text figure";gap:var(--spacing-7)}
+  .process-hint{display:inline-flex}
   .process-stage{max-width:calc((100svh - 190px)*1.4);margin-inline:auto 0}
   .process-steps figcaption{text-align:right}
   .process-list{padding-left:clamp(20px,2.4vw,36px)}
-  .process-list ol{gap:clamp(2px,1svh,12px)}
+  .process-list ol{grid-template-columns:minmax(0,1fr);gap:clamp(0px,.8svh,12px)}
   .process-line{inset:0 auto 0 0;width:2px}
   .process-line::after{background:linear-gradient(var(--color-red),var(--color-blue));transform-origin:top;scale:1 var(--fill)}
   /* Only the current step is open. Its text stays readable to screen readers in the others. */
   .process-copy{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease-brand),opacity .35s}
   .process-copy>div{overflow:hidden;min-height:0}
   [data-current] .process-copy{grid-template-rows:1fr;opacity:1}
-  .process-copy>div>p:last-child{padding-bottom:12px}
+  /* Step one is already open while the list is hidden, so the centred list never jumps. */
+  [data-opening] li:first-child .process-copy{grid-template-rows:1fr}
+  .process-copy dl{padding-bottom:14px}
 }
-/* On phones and upright tablets the picture is on top and the steps take turns below it. */
+/* On phones and upright tablets the words are on top, the picture below, and the steps take turns. */
 @media(max-width:1024px) and (min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
-  .process-panel{gap:var(--spacing-4)}
-  .process-steps figure{width:min(100%,620px,calc((100svh - 330px)*1.16));margin-inline:auto}
-  .process-steps figcaption{margin-top:var(--spacing-3)}
-  .process-list{order:1;width:min(100%,620px);margin-inline:auto;padding-top:var(--spacing-3)}
-  .process-list ol{gap:0}
+  .process-panel{--words:372px;row-gap:30px;justify-items:center}
+  .process-steps figcaption{margin-top:20px}
+  .process-intro,.process-list{position:relative;z-index:1}
+  .process-intro,.process-list{align-self:end;width:min(100%,700px)}
+  .process-intro>p{margin-top:var(--spacing-3);font-size:inherit}
+  .process-actions{margin-top:var(--spacing-4)}
+  .process-steps figure{width:min(100%,700px,calc((100svh - var(--words))*1.16))}
+  .process-list{padding-top:var(--spacing-3)}
+  .process-list ol{grid-template-columns:minmax(0,1fr);gap:0}
   .process-list li{grid-area:1/1;opacity:0;pointer-events:none;transition:opacity .3s}
   .process-list li[data-current]{opacity:1;pointer-events:auto}
   .process-line{inset:0 0 auto;height:2px}
   .process-line::after{background:linear-gradient(90deg,var(--color-red),var(--color-blue));transform-origin:left;scale:var(--fill) 1}
+  @media(max-height:779px){.process-intro :is(.process-actions,.breadcrumbs){display:none}}
+  @media(min-height:780px){.process-panel{--words:436px;row-gap:40px}}
 }
+
+/* ---------- Three yeses ---------- */
+.approvals{--stops:3;position:relative}
+.approvals ol{position:relative;display:grid;grid-template-columns:repeat(var(--stops),minmax(0,1fr));list-style:none}
+.approvals ol::before,.approvals ol::after{content:"";position:absolute;inset:21px 0 auto;height:4px;border-radius:4px;background:var(--color-line)}
+.approvals ol::after{background:linear-gradient(90deg,var(--color-red),var(--color-red-bright) 45%,var(--color-blue));clip-path:inset(0 calc(100% - 100%*var(--given)/var(--stops)) 0 0);transition:clip-path .9s var(--ease-brand)}
+.approvals li{display:grid;justify-items:start;align-content:start;grid-template-rows:auto auto 1fr auto;padding-right:var(--spacing-7)}
+.approval-mark{z-index:1;display:grid;place-items:center;width:46px;height:46px;border:2px solid #4a4d59;border-radius:50%;background:var(--color-band);color:transparent;transition:background-color .3s,border-color .3s,color .3s}
+[data-state=next] .approval-mark{border-color:var(--color-red);box-shadow:0 0 0 7px rgba(240,68,50,.16)}
+[data-state=done] .approval-mark{border-color:var(--color-blue);background:var(--color-blue);color:#fff}
+.approvals h3{margin-top:var(--spacing-5);font-size:clamp(26px,2.5vw,38px);font-weight:400;letter-spacing:-.045em}
+.approvals li p{max-width:34ch;margin-block:var(--spacing-3) var(--spacing-5);color:var(--color-copy)}
+.approvals .button{cursor:pointer}
+.approvals .button:disabled{opacity:.45;cursor:not-allowed}
+.approval-status{margin-top:var(--spacing-7);font-size:clamp(22px,2.7vw,40px);line-height:1.3;letter-spacing:-.03em}
+@media(max-width:760px){
+  .approvals ol{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+  .approvals ol::before,.approvals ol::after{inset:0 auto 0 21px;width:4px;height:auto}
+  .approvals ol::after{background:linear-gradient(var(--color-red),var(--color-red-bright) 45%,var(--color-blue));clip-path:inset(0 0 calc(100% - 100%*var(--given)/var(--stops)) 0)}
+  .approvals li{grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:var(--spacing-5);padding:0 0 var(--spacing-6)}
+  .approvals li>:not(.approval-mark){grid-column:2}
+  .approval-mark{grid-row:1}
+  .approvals h3{grid-row:1;align-self:center;margin:0}
+  .approval-status{margin-top:var(--spacing-5)}
+}
+@media(scripting:none){.approvals .button,.approval-status{display:none}}
+
+/* ---------- Real problems ---------- */
+.answers-section .case-decisions{margin-block:clamp(48px,6vw,88px) 0}
+.answers-section h3{margin-block:var(--spacing-3) var(--spacing-5);font-size:clamp(24px,2.3vw,34px);font-weight:400;line-height:1.25;letter-spacing:-.035em;text-wrap:balance}
+.answers-section p{color:var(--color-copy)}
+.answers-section b{color:var(--color-text);font-weight:600}
+.answers-section .answer-name{color:var(--color-muted);font-size:14px}
+.answers-section .section-link{margin-top:var(--spacing-4)}

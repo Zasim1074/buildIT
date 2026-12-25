@@ -445,6 +445,18 @@ test("the button in Before you ask opens the process page", async ({ page }) => 
   await expect(page.locator(".process-steps li")).toHaveCount(6);
 });
 
+test("each yes on the process page unlocks the next one and can be taken back", async ({ page }) => {
+  await page.goto("/process");
+  const buttons = page.locator(".approvals button");
+  await expect(buttons.nth(1)).toBeDisabled();
+  await buttons.nth(0).click();
+  await expect(page.locator(".approvals").getByRole("status")).toHaveText("Yes to the plan. We start the design.");
+  await expect(buttons.nth(1)).toBeEnabled();
+  await buttons.nth(0).click();
+  await expect(page.locator(".approvals").getByRole("status")).toHaveText("Nothing has started. We wait for you.");
+  await expect(buttons.nth(1)).toBeDisabled();
+});
+
 test("the menu and footer open the About page, which introduces both founders", async ({ page }) => {
   await page.goto("/");
   const compact = page.getByRole("button", { name: "Open navigation" });
