@@ -1,37 +1,34 @@
 /* ---------- How we come up with a solution (/process) ---------- */
-.process-section{padding-top:clamp(112px,11vw,160px);background:#0b080c}
-.process-steps{--side:minmax(0,.66fr) minmax(0,1fr)}
-.process-panel{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "figure" "list";gap:var(--spacing-7)}
-.process-intro{grid-area:intro}
-.process-intro .breadcrumbs{margin-bottom:var(--spacing-3)}
-.process-intro h1{font-size:clamp(40px,4.7vw,72px)}
-.process-intro>p{max-width:40ch;margin-top:var(--spacing-5);font-size:18px;color:var(--color-copy)}
-.process-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-3) var(--spacing-5);margin-top:var(--spacing-6)}
-.process-hint{display:none;align-items:center;gap:var(--spacing-2);font-size:15px;color:var(--color-muted)}
-.process-list{grid-area:list;position:relative}
-.process-list ol{list-style:none;display:grid;gap:var(--spacing-6) var(--spacing-7)}
-.process-list h2{font-size:clamp(26px,2.5vw,38px);font-weight:400;line-height:1.15;letter-spacing:-.045em}
-.process-list button{min-height:44px;text-align:left;cursor:pointer}
-.process-copy p{max-width:42ch;color:var(--color-copy);line-height:1.5}
-.process-copy>div{padding-top:4px}
-.process-copy dl{display:grid;gap:4px;margin-top:10px}
-.process-copy dl div{display:grid;grid-template-columns:76px minmax(0,1fr)}
-.process-copy dt{color:var(--color-red-bright)}
-.process-line{display:none}
-.process-steps figure{grid-area:figure;min-width:0;margin:0}
-.process-steps figcaption{position:relative;z-index:1;margin-top:var(--spacing-3);font-size:14px;color:var(--color-muted);text-align:center}
-@media(min-width:701px){.process-list ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1025px){
-  .process-panel{grid-template-columns:var(--side);grid-template-areas:"intro figure" "list list";align-items:center;gap:var(--spacing-8) var(--spacing-7)}
-  .process-list ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+.process-hero{overflow-x:clip;padding-block:clamp(112px,10vw,150px) clamp(56px,6vw,96px);background:#0b080c radial-gradient(ellipse 48% 62% at 72% 56%,rgba(240,68,50,.2),transparent)}
+.process-hero>.container{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1fr);align-items:center;gap:var(--spacing-7)}
+.process-hero .breadcrumbs{margin-bottom:var(--spacing-3)}
+.process-hero h1{font-size:clamp(40px,4.7vw,72px)}
+.process-hero .container>div>p{max-width:40ch;margin-block:var(--spacing-5) var(--spacing-6);font-size:18px;color:var(--color-copy)}
+.process-hero figure{position:relative;isolation:isolate;min-width:0;margin:0}
+.process-hero figure::before{--turn:180deg;left:7%;top:-20%;width:86%;aspect-ratio:1;rotate:-42deg}
+.process-hero figcaption{position:relative;margin-top:var(--spacing-4);font-size:14px;color:var(--color-muted);text-align:right}
+@media(max-width:1024px){
+  .process-hero>.container{grid-template-columns:minmax(0,1fr);gap:var(--spacing-8)}
+  .process-hero figure::before{top:-8%}
+  .process-hero figcaption{text-align:center}
 }
+@media(max-width:700px){.process-hero .process-stage{aspect-ratio:1}}
+
+/* Six steps, all visible: the picture says it first, one sentence explains it. */
+.process-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-8) var(--spacing-5)}
+.process-steps .process-picture{padding:clamp(18px,2vw,28px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:#0b080c radial-gradient(ellipse at 50% 100%,rgba(240,68,50,.16),transparent 70%)}
+.process-steps .process-stage{aspect-ratio:1.16}
+.process-steps h3{margin-block:var(--spacing-5) var(--spacing-2);font-size:clamp(26px,2.5vw,36px);font-weight:400;letter-spacing:-.045em}
+.process-steps h3 span{margin-right:.2em;color:var(--color-red)}
+.process-steps li>p{max-width:36ch;text-wrap:pretty;color:var(--color-copy)}
+.process-steps li>p+p{margin-top:var(--spacing-2);color:var(--color-text)}
+.process-steps li>p b{font-weight:600}
+@media(max-width:1024px){.process-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-7) var(--spacing-5)}}
+@media(max-width:640px){.process-steps{grid-template-columns:minmax(0,1fr)}}
 
 /* The stage is one picture. Three boxes and a window change place and look from step to step. They move with
    translate, so browsers do not count it as layout shift, and really change size, so text and corners stay sharp. */
 .process-stage{--ink:#14161f;--soft:#565b6b;--edge:#e2e5ee;--tint:#f2f4f9;--move:.75s var(--ease-brand);container-type:size;position:relative;isolation:isolate;aspect-ratio:1.4;font-size:14px;line-height:1.3}
-.process-stage::before{--turn:180deg;left:7%;top:-23%;width:86%;aspect-ratio:1;rotate:calc(var(--at)*14deg - 112deg);transition:rotate .9s var(--ease-brand)}
-@media(max-width:1024px){.process-stage::before{top:-11%}}
-.process-stage::after{content:"";position:absolute;inset:-32% -30%;z-index:-2;background:radial-gradient(closest-side,rgba(240,68,50,.26),transparent);pointer-events:none}
 .process-stage p{font-size:inherit;line-height:inherit;letter-spacing:normal}
 .process-stage svg{flex:none;width:1.15em;height:1.15em}
 .process-window,.process-part{position:absolute;left:0;top:0;translate:calc(var(--x)*1cqw) calc(var(--y)*1cqh);width:var(--w);height:var(--h);transition:translate var(--move),width var(--move),height var(--move),background-color .45s,border-color .45s,opacity .45s,box-shadow .45s}
@@ -96,7 +93,7 @@
 .process-toast b{display:block;color:#fff;font-weight:650}
 .process-stage .process-toast i{flex-basis:32px;width:32px;transition:none}
 
-/* 1 Discover: only what people say. */
+/* 1 Talk: only what people say. */
 [data-step="0"]{
   .process-window{--x:12;--y:8;--w:76%;--h:84%;opacity:0}
   .process-part{border-color:var(--color-card-line);box-shadow:none;border-radius:20px 20px 20px 5px;background:#1c202d;color:var(--color-copy)}
@@ -104,7 +101,7 @@
   [data-part=booking]{--x:34;--y:39;--w:66%;--h:21%}
   [data-part=coming]{--x:9;--y:68;--w:58%;--h:21%}
 }
-/* 2 Define: each complaint becomes a line on one page. */
+/* 2 Plan: each complaint becomes a line on one page. */
 [data-step="1"]{
   .process-window{--x:10;--y:3;--w:80%;--h:94%;>*{opacity:0}&>:is(strong,small){opacity:1}}
   .process-part{border-color:transparent;box-shadow:none;background:var(--tint)}
@@ -126,14 +123,15 @@
   [data-part=coming]{border:1.5px dashed var(--color-blue);background:#eef2ff;.is-drawn{opacity:1;color:var(--soft)}.is-made{opacity:0}}
 }
 [data-step="0"] .is-said,[data-step="1"] .is-agreed,[data-step="2"] .is-drawn,[data-step="4"] .is-tested{opacity:1}
-.process-steps:is([data-step="0"],[data-step="1"],[data-step="2"]) .is-made{opacity:0}
-/* 5 Validate, 6 Launch. */
+.process-picture:is([data-step="0"],[data-step="1"],[data-step="2"]) .is-made{opacity:0}
+/* 5 Test, 6 Launch. */
 [data-step="4"] .is-tested{translate:none}
-.process-steps:not([data-step="5"]) :is(.process-toast,.process-bar b){opacity:0}
-.process-steps:not([data-step="5"]) .process-toast{translate:0 12px}
+.process-picture:not([data-step="5"]) :is(.process-toast,.process-bar b){opacity:0}
+.process-picture:not([data-step="5"]) .process-toast{translate:0 12px}
 
-@media(max-width:700px){
-  .process-stage{aspect-ratio:1.16;font-size:13px}
+/* Small pictures: every step, and the opening on phones. */
+@container (max-width:520px){
+  :is(.process-window,.process-part,.process-toast){font-size:13px}
   [data-part=timetable]{--x:4;--w:50%}
   [data-part=booking],[data-part=coming]{--x:57;--w:39%}
   .process-stage :is(.is-tested,.is-said b,.process-bar b){font-size:12px}
@@ -149,91 +147,10 @@
   [data-part=coming] .is-made p>i{font-size:0}
   .is-made b,.is-made em{font-size:12px;white-space:nowrap}
 }
-
-@media(max-width:700px) and (min-height:780px){.process-stage{aspect-ratio:1}}
-
-/* Pinned: the panel holds still while the page scrolls through the steps. The opening leaves at the speed of
-   the scroll, and the steps take its place. */
-@media(min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
-  .process-section{padding-block:0}
-  .process-steps{--run:310svh;height:calc(100svh + var(--run))}
-  .process-panel{position:sticky;top:0;grid-template-areas:"text" "figure";align-content:center;gap:var(--spacing-4);height:100svh;padding-top:73px}
-  .process-intro,.process-list{grid-area:text}
-  .process-intro{z-index:1;opacity:calc(1 - var(--p)*8);translate:0 calc(var(--p)*-1*var(--run))}
-  .process-steps:not([data-opening]) .process-intro,[data-opening] .process-list{pointer-events:none}
-  .process-list{transition:opacity .4s,translate .6s var(--ease-brand)}
-  [data-opening] .process-list{opacity:0;translate:0 28px}
-  .process-list button{color:#8b8d96;transition:color .35s}
-  .process-list :is([data-current] button,button:hover){color:var(--color-text)}
-  .process-line{position:absolute;display:block;background:var(--color-line)}
-  .process-line::after{content:"";position:absolute;inset:0}
+/* The smallest phones. */
+@container (max-width:325px){
+  [data-part=timetable] .is-made div{column-gap:7px;padding-inline:8px 4px}
+  [data-part=timetable] img{width:32px;height:32px}
+  .process-stage .is-made p{font-size:12px;white-space:nowrap}
 }
-@media(min-width:1025px) and (min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
-  .process-panel{grid-template-areas:"text figure";gap:var(--spacing-7)}
-  .process-hint{display:inline-flex}
-  .process-stage{max-width:calc((100svh - 190px)*1.4);margin-inline:auto 0}
-  .process-steps figcaption{text-align:right}
-  .process-list{padding-left:clamp(20px,2.4vw,36px)}
-  .process-list ol{grid-template-columns:minmax(0,1fr);gap:clamp(0px,.8svh,12px)}
-  .process-line{inset:0 auto 0 0;width:2px}
-  .process-line::after{background:linear-gradient(var(--color-red),var(--color-blue));transform-origin:top;scale:1 var(--fill)}
-  /* Only the current step is open. Its text stays readable to screen readers in the others. */
-  .process-copy{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease-brand),opacity .35s}
-  .process-copy>div{overflow:hidden;min-height:0}
-  [data-current] .process-copy{grid-template-rows:1fr;opacity:1}
-  /* Step one is already open while the list is hidden, so the centred list never jumps. */
-  [data-opening] li:first-child .process-copy{grid-template-rows:1fr}
-  .process-copy dl{padding-bottom:14px}
-}
-/* On phones and upright tablets the words are on top, the picture below, and the steps take turns. */
-@media(max-width:1024px) and (min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
-  .process-panel{--words:372px;row-gap:30px;justify-items:center}
-  .process-steps figcaption{margin-top:20px}
-  .process-intro,.process-list{position:relative;z-index:1}
-  .process-intro,.process-list{align-self:end;width:min(100%,700px)}
-  .process-intro>p{margin-top:var(--spacing-3);font-size:inherit}
-  .process-actions{margin-top:var(--spacing-4)}
-  .process-steps figure{width:min(100%,700px,calc((100svh - var(--words))*1.16))}
-  .process-list{padding-top:var(--spacing-3)}
-  .process-list ol{grid-template-columns:minmax(0,1fr);gap:0}
-  .process-list li{grid-area:1/1;opacity:0;pointer-events:none;transition:opacity .3s}
-  .process-list li[data-current]{opacity:1;pointer-events:auto}
-  .process-line{inset:0 0 auto;height:2px}
-  .process-line::after{background:linear-gradient(90deg,var(--color-red),var(--color-blue));transform-origin:left;scale:var(--fill) 1}
-  @media(max-height:779px){.process-intro :is(.process-actions,.breadcrumbs){display:none}}
-  @media(min-height:780px){.process-panel{--words:436px;row-gap:40px}}
-}
-
-/* ---------- Three yeses ---------- */
-.approvals{--stops:3;position:relative}
-.approvals ol{position:relative;display:grid;grid-template-columns:repeat(var(--stops),minmax(0,1fr));list-style:none}
-.approvals ol::before,.approvals ol::after{content:"";position:absolute;inset:21px 0 auto;height:4px;border-radius:4px;background:var(--color-line)}
-.approvals ol::after{background:linear-gradient(90deg,var(--color-red),var(--color-red-bright) 45%,var(--color-blue));clip-path:inset(0 calc(100% - 100%*var(--given)/var(--stops)) 0 0);transition:clip-path .9s var(--ease-brand)}
-.approvals li{display:grid;justify-items:start;align-content:start;grid-template-rows:auto auto 1fr auto;padding-right:var(--spacing-7)}
-.approval-mark{z-index:1;display:grid;place-items:center;width:46px;height:46px;border:2px solid #4a4d59;border-radius:50%;background:var(--color-band);color:transparent;transition:background-color .3s,border-color .3s,color .3s}
-[data-state=next] .approval-mark{border-color:var(--color-red);box-shadow:0 0 0 7px rgba(240,68,50,.16)}
-[data-state=done] .approval-mark{border-color:var(--color-blue);background:var(--color-blue);color:#fff}
-.approvals h3{margin-top:var(--spacing-5);font-size:clamp(26px,2.5vw,38px);font-weight:400;letter-spacing:-.045em}
-.approvals li p{max-width:34ch;margin-block:var(--spacing-3) var(--spacing-5);color:var(--color-copy)}
-.approvals .button{cursor:pointer}
-.approvals .button:disabled{opacity:.45;cursor:not-allowed}
-.approval-status{margin-top:var(--spacing-7);font-size:clamp(22px,2.7vw,40px);line-height:1.3;letter-spacing:-.03em}
-@media(max-width:760px){
-  .approvals ol{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
-  .approvals ol::before,.approvals ol::after{inset:0 auto 0 21px;width:4px;height:auto}
-  .approvals ol::after{background:linear-gradient(var(--color-red),var(--color-red-bright) 45%,var(--color-blue));clip-path:inset(0 0 calc(100% - 100%*var(--given)/var(--stops)) 0)}
-  .approvals li{grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:var(--spacing-5);padding:0 0 var(--spacing-6)}
-  .approvals li>:not(.approval-mark){grid-column:2}
-  .approval-mark{grid-row:1}
-  .approvals h3{grid-row:1;align-self:center;margin:0}
-  .approval-status{margin-top:var(--spacing-5)}
-}
-@media(scripting:none){.approvals .button,.approval-status{display:none}}
-
-/* ---------- Real problems ---------- */
-.answers-section .case-decisions{margin-block:clamp(48px,6vw,88px) 0}
-.answers-section h3{margin-block:var(--spacing-3) var(--spacing-5);font-size:clamp(24px,2.3vw,34px);font-weight:400;line-height:1.25;letter-spacing:-.035em;text-wrap:balance}
-.answers-section p{color:var(--color-copy)}
-.answers-section b{color:var(--color-text);font-weight:600}
-.answers-section .answer-name{color:var(--color-muted);font-size:14px}
-.answers-section .section-link{margin-top:var(--spacing-4)}
+@media(max-width:640px){.process-steps .process-picture{padding:14px}}

@@ -139,13 +139,15 @@ test("header hides on scroll down and returns on scroll up", async ({ page }) =>
   await expect.poll(top).toBeGreaterThan(60);
 });
 
-test("process steps track the scroll position", async ({ page }) => {
+test("each process picture ends on its own step", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/process");
-  const steps = page.locator(".process-steps li");
-  await page.locator(".process-steps").evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "instant" }));
-  await expect(steps.last()).toHaveAttribute("data-current", "true");
-  await expect(page.locator(".process-steps li[data-current]")).toHaveCount(1);
+  const pictures = page.locator(".process-steps .process-picture");
+  await expect(pictures).toHaveCount(6);
+  for (let step = 0; step < 6; step++) {
+    await pictures.nth(step).scrollIntoViewIfNeeded();
+    await expect(pictures.nth(step)).toHaveAttribute("data-step", String(step));
+  }
 });
 
 test("every reveal is readable with reduced motion", async ({ page }) => {
@@ -443,18 +445,6 @@ test("the button in Before you ask opens the process page", async ({ page }) => 
   await expect(page).toHaveURL(/\/process$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("How we come up with a solution.");
   await expect(page.locator(".process-steps li")).toHaveCount(6);
-});
-
-test("each yes on the process page unlocks the next one and can be taken back", async ({ page }) => {
-  await page.goto("/process");
-  const buttons = page.locator(".approvals button");
-  await expect(buttons.nth(1)).toBeDisabled();
-  await buttons.nth(0).click();
-  await expect(page.locator(".approvals").getByRole("status")).toHaveText("Yes to the plan. We start the design.");
-  await expect(buttons.nth(1)).toBeEnabled();
-  await buttons.nth(0).click();
-  await expect(page.locator(".approvals").getByRole("status")).toHaveText("Nothing has started. We wait for you.");
-  await expect(buttons.nth(1)).toBeDisabled();
 });
 
 test("the menu and footer open the About page, which introduces both founders", async ({ page }) => {

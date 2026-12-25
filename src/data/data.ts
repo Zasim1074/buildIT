@@ -253,21 +253,14 @@ export const founders = [
   { id:"dhruv", initials:"DMV", name:"Dhruv Moses Vats", role:"Co-Founder & Business Development Lead", email:"dhruvmoses15@gmail.com", linkedin:"https://www.linkedin.com/in/dhruvmoses/", phone:"+91 9555985754", whatsapp:"919555985754", description:"Leads client discovery, then keeps scope, decisions and next steps clear all the way through delivery." },
 ] as const;
 
-/** What we do in each step, what it needs from the client and what the client has after it. */
+/** What happens in each step, and what it needs from the client. */
 export const processSteps = [
-  { title: "Discover", copy: "We learn how your business works, who will use this and what goes wrong today.", need: "the problem, in your own words", get: "a shared view of what has to change" },
-  { title: "Define", copy: "We agree what to build first, what can wait and how we will know it is done.", need: "a yes to the plan", get: "the scope, timing and cost" },
-  { title: "Design", copy: "You see how it will look and work before we build it, while changes are still easy.", need: "your honest reaction", get: "a design you can look at and change" },
-  { title: "Build", copy: "We build it in small parts and show you each one, so you can steer.", need: "quick feedback on each part", get: "working parts, one after the other" },
-  { title: "Validate", copy: "We test that it works, that everyone can use it, that it is fast and that odd cases are handled.", need: "a try with your own team", get: "a tested product" },
-  { title: "Launch & support", copy: "We release it carefully, write down how it works and stay available after launch.", need: "the go-ahead", get: "a live, documented product" },
-];
-
-/** The points where work stops until the client agrees, and what each yes starts. */
-export const approvals = [
-  { title: "The plan", copy: "What we build, when it is ready and what it costs. No work begins before this.", then: "Yes to the plan. We start the design." },
-  { title: "The design", copy: "How it looks and works. You can still change it easily, because nothing is built yet.", then: "Yes to the design. We start to build." },
-  { title: "The launch", copy: "The finished product, tested by us and tried by your own team.", then: "Yes to the launch. It goes live." },
+  { title: "Talk", copy: "You tell us what goes wrong today. We ask until we understand it.", need: "the problem, in your own words." },
+  { title: "Plan", copy: "We agree what to build first, what it costs and when it is ready.", need: "a yes before any work begins." },
+  { title: "Design", copy: "You see how it will look before we build it, while changes are easy.", need: "your honest opinion." },
+  { title: "Build", copy: "We build one part at a time and show you each one.", need: "quick feedback on each part." },
+  { title: "Test", copy: "We check that it works, that it is fast and that everyone can use it.", need: "a try with your own team." },
+  { title: "Launch", copy: "It goes live. We write down how it works and stay available.", need: "the go-ahead." },
 ];
 
 export const faqs = [
