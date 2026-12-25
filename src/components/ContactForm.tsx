@@ -1,9 +1,13 @@
 "use client";
 
-import { ArrowUpRight, CheckCircle2, ChevronDown, MessageCircle } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import { BrandSpinner } from "@/components/ui/BrandSpinner";
 import { founders, services } from "@/data/data";
+
+const notSure = "Not sure yet";
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phonePattern = /^[+0-9 ()-]{7,20}$/;
 
 export function ContactForm() {
   const [whatsappLink, setWhatsappLink] = useState<string | null>(null);
@@ -11,9 +15,7 @@ export function ContactForm() {
   const [sending, setSending] = useState(false);
   const [noticeOpen, setNoticeOpen] = useState(false);
 
-  const [requirementError, setRequirementError] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [selectedServiceCount, setSelectedServiceCount] = useState(0);
+  const [error, setError] = useState<"contact" | "description" | null>(null);
 
   useEffect(() => {
     if (!noticeOpen || emailStatus !== "sent") return;
@@ -23,33 +25,34 @@ export function ContactForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const value = (name: string) => String(formData.get(name) ?? "").trim();
+    const fail = (field: "contact" | "description") => {
+      setError(field);
+      (form.elements.namedItem(field) as HTMLElement).focus();
+    };
+    const contact = value("contact");
+    const email = emailPattern.test(contact) ? contact : "";
+    const phone = phonePattern.test(contact) ? contact : "";
+    if (!email && !phone) return fail("contact");
     const business = value("business");
-    const phone = value("phone");
-    const email = value("email");
     const budget = value("budget");
-    const selectedServices = formData
-      .getAll("services")
-      .map((service) => String(service).trim())
-      .filter(Boolean);
+    const selectedServices = value("service") === notSure ? [] : [value("service")];
     const description = value("description");
-    if (!selectedServices.length && description.length < 30) {
-      setRequirementError(true);
-      return;
-    }
-    setRequirementError(false);
+    if (!selectedServices.length && description.length < 30) return fail("description");
+    setError(null);
     const message = [
       "New product inquiry via the Build IT website",
       `Name: ${value("name")}`,
       ...(business ? [`Business: ${business}`] : []),
       ...(email ? [`Email: ${email}`] : []),
-      `Phone: ${phone}`,
+      ...(phone ? [`Phone: ${phone}`] : []),
       ...(budget ? [`Estimated budget: ${budget}`] : []),
       ...(selectedServices.length
         ? [`Services: ${selectedServices.join(", ")}`]
         : []),
-      ...(description ? ["", "Product description:", description] : []),
+      ...(description ? ["", "Message:", description] : []),
     ].join("\n");
 
     const dhruv = founders.find((founder) => founder.id === "dhruv");
@@ -77,77 +80,55 @@ export function ContactForm() {
     <form
       className="contact-form"
       onSubmit={submit}
-      onChange={() => { setWhatsappLink(null); setNoticeOpen(false); setEmailStatus(null); setRequirementError(false); }}
+      onChange={() => { setWhatsappLink(null); setNoticeOpen(false); setEmailStatus(null); setError(null); }}
     >
-      <span className="form-kicker">PRODUCT ENQUIRY</span>
-      <div className="field-row">
-        <label>
-          Name
-          <input name="name" required minLength={2} autoComplete="name" />
-        </label>
-        <label>
-          Business name <span className="field-optional" aria-hidden="true">Optional</span>
-          <input aria-label="Business name" name="business" autoComplete="organization" />
-        </label>
-      </div>
-      <div className="field-row">
-        <label>
-          Email <span className="field-optional" aria-hidden="true">Optional</span>
-          <input aria-label="Email" type="email" name="email" autoComplete="email" />
-        </label>
-        <label>
-          Mobile number
-          <input
-            type="tel"
-            name="phone"
-            required
-            autoComplete="tel"
-            pattern="[+0-9 ()-]{7,20}"
-          />
-        </label>
-      </div>
       <label>
-        Estimated budget <span className="field-optional" aria-hidden="true">Optional</span>
-        <input aria-label="Estimated budget" name="budget" maxLength={120} placeholder="For example, a range or an approximate amount" />
+        Name
+        <input name="name" required minLength={2} maxLength={80} autoComplete="name" />
       </label>
-      <fieldset
-        className="service-selection"
-        onChange={(event) => setSelectedServiceCount(event.currentTarget.querySelectorAll('input:checked').length)}
-      >
-        <legend>Services</legend>
-        <p>Choose at least one service, or describe your product below in at least 30 characters.</p>
-        <button
-          type="button"
-          className="service-picker"
-          aria-controls="contact-service-options"
-          aria-expanded={servicesOpen}
-          onClick={() => setServicesOpen((open) => !open)}
-        >
-          {selectedServiceCount ? `${selectedServiceCount} selected` : "Select services"}
-          <ChevronDown size={16} aria-hidden="true" />
-        </button>
-        <div className="service-options" id="contact-service-options">
-          {services.map((s) => (
-            <label key={s.slug}>
-              <input type="checkbox" name="services" value={s.title} />
-              <span>{s.title}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
       <label>
-        Product description
+        Email or phone
+        <input
+          name="contact"
+          required
+          maxLength={160}
+          autoComplete="email"
+          aria-invalid={error === "contact" || undefined}
+          aria-describedby={error === "contact" ? "contact-error" : undefined}
+        />
+      </label>
+      {error === "contact" && <p id="contact-error" className="field-error" role="alert">Enter an email like name@example.com, or a phone number with 7 to 20 digits.</p>}
+      <label>
+        What do you need?
+        <select name="service" required defaultValue="">
+          <option value="" disabled>Choose one</option>
+          {services.map((service) => <option key={service.slug}>{service.title}</option>)}
+          <option>{notSure}</option>
+        </select>
+      </label>
+      <label>
+        Message
         <textarea
-          aria-label="Product description"
           name="description"
-          aria-invalid={requirementError || undefined}
-          aria-describedby={requirementError ? "requirement-error" : undefined}
+          aria-invalid={error === "description" || undefined}
+          aria-describedby={error === "description" ? "description-error" : undefined}
           maxLength={5000}
-          rows={3}
+          rows={4}
           placeholder="What are you building, who is it for, and what needs to change?"
         />
       </label>
-      {requirementError && <p id="requirement-error" className="requirement-error" role="alert">Choose at least one service or enter a product description of at least 30 characters.</p>}
+      {error === "description" && <p id="description-error" className="field-error" role="alert">Tell us a little more, in at least 30 characters, so we can point you to the right service.</p>}
+      <details className="form-details">
+        <summary>Add details (optional)</summary>
+        <label>
+          Business name
+          <input name="business" maxLength={120} autoComplete="organization" />
+        </label>
+        <label>
+          Estimated budget
+          <input name="budget" maxLength={120} placeholder="A range or an approximate amount" />
+        </label>
+      </details>
       <button
         className="submit-button"
         type="submit"

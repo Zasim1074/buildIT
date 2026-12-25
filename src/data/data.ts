@@ -26,8 +26,8 @@ export const brand = {
 } as const;
 
 export const navigation = [
-  { label: "About", href: "#about" }, { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" }, { label: "Contact us", href: "#contact" },
+  { label: "Services", href: "#services" }, { label: "Work", href: "#work" },
+  { label: "About", href: "#about" }, { label: "Contact us", href: "#contact" },
 ];
 
 export const hero = {
@@ -36,6 +36,21 @@ export const hero = {
   headingEmphasis: "We build IT.",
   description: "We build websites and digital products designed to help your business reach more customers, work smarter and grow. Clear scope, thoughtful delivery and a direct line to the people building it.",
   primaryCta: "Discuss your product", secondaryCta: "View our work",
+};
+
+const saasService: Service = {
+  slug: "saas-development",
+  title: "SaaS Product Development",
+  shortTitle: "SaaS products",
+  benefit: "Take a SaaS idea from first scope to a live product.",
+  summary: "We take a SaaS idea from first scope to a live product: accounts, billing, dashboards and the backend behind them.",
+  audience: "Founders and teams turning a product idea into software customers can sign up for.",
+  value: "A focused first release that customers can sign in to and pay for, on a base you can extend.",
+  problems: ["An idea with no clear first release"],
+  deliverables: ["Product scope and MVP plan", "Sign-in, roles and customer accounts", "Subscription billing setup", "Admin dashboard", "Deployment and support"],
+  deliverySteps: ["Agree the users, the core job and the first release", "Design the product flows and data model", "Build accounts, billing and the core product in increments", "Launch, document and support the live product"],
+  relatedProjectSlugs: [],
+  faqs: [],
 };
 
 const legacyServices: Service[] = [
@@ -265,5 +280,5 @@ export const homeServiceDetails: Service[] = [
   { ...legacyServices[0], slug: "redesigns", title: "Redesigns & improvements", shortTitle: "Redesigns", benefit: "Keep what works and fix what holds your site back.", summary: homeServices[1].description, audience: "Businesses looking to improve an existing website.", value: "A clearer, more effective website that builds on what already works.", problems: ["Outdated design and unclear messaging", "Difficult navigation or poor mobile experience", "Slow or hard-to-maintain pages"], deliverables: ["Existing website review", "Design and usability improvements", "Responsive implementation and validation"], deliverySteps: ["Review the current website", "Agree on priorities and scope", "Design and implement improvements", "Validate the updated experience"] },
 ];
 
-export const services: Service[] = [...homeServiceDetails, ...legacyServices.filter(service => ["website-development", "custom-software", "mobile-applications", "api-backend-development"].includes(service.slug))];
+export const services: Service[] = [saasService, ...homeServiceDetails, ...legacyServices.filter(service => ["website-development", "custom-software", "mobile-applications", "api-backend-development"].includes(service.slug))];
 export const allServices: Service[] = [...services, ...legacyServices.filter(service => !services.some(current => current.slug === service.slug))];

@@ -1,7 +1,8 @@
-import { Code2, Globe, Layers, PanelsTopLeft, RefreshCw, Server, Smartphone } from "lucide-react";
+import { Code2, Globe, Layers, PanelsTopLeft, Rocket, RefreshCw, Server, Smartphone } from "lucide-react";
 import type { ServiceSlug } from "@/types";
 
 const icons: Record<ServiceSlug, typeof Globe> = {
+  "saas-development": Rocket,
   "business-websites": PanelsTopLeft,
   "redesigns": RefreshCw,
   "website-development": Globe,

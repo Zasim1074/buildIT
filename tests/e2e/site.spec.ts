@@ -259,74 +259,83 @@ test("contact form has accessible labels and validates required input", async ({
       'a[href^="mailto:"], a[href^="tel:"], a[href^="https://wa.me/"]',
     ),
   ).toHaveCount(0);
-  await expect(page.getByLabel("Name", { exact: true })).toHaveAttribute("required", "");
-  await expect(page.getByLabel("Mobile number", { exact: true })).toHaveAttribute("required", "");
-  await expect(page.getByLabel("Business name", { exact: true })).not.toHaveAttribute("required");
-  await expect(page.getByLabel("Email", { exact: true })).toHaveAttribute("type", "email");
-  await expect(page.getByLabel("Email", { exact: true })).not.toHaveAttribute("required");
-  await expect(page.locator('input[name="services"]')).toHaveCount(6);
-  await expect(page.locator('input[name="services"][required]')).toHaveCount(0);
-  await expect(page.getByRole("group", { name: "Services" })).toBeVisible();
-  await expect(page.locator('textarea[name="description"]')).not.toHaveAttribute("required");
+  const name = page.getByLabel("Name", { exact: true });
+  const contact = page.getByLabel("Email or phone", { exact: true });
+  await expect(name).toHaveAttribute("required", "");
+  await expect(contact).toHaveAttribute("required", "");
+  await expect(page.getByLabel("What do you need?").locator("option")).toHaveCount(9);
+  await expect(page.getByLabel("Message", { exact: true })).not.toHaveAttribute("required");
+  await expect(page.getByLabel("Business name")).toBeHidden();
+  await page.getByText("Add details (optional)").click();
+  await expect(page.getByLabel("Business name")).toBeVisible();
   await expect(page.getByLabel("Estimated budget")).not.toHaveAttribute("required");
   await page.getByRole("button", { name: /Send enquiry/ }).click();
-  await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
-  await page.getByLabel("Name", { exact: true }).fill("Alex Example");
+  await expect(name).toBeFocused();
+  await name.fill("Alex Example");
   await page.getByRole("button", { name: /Send enquiry/ }).click();
-  await expect(page.getByLabel("Mobile number", { exact: true })).toBeFocused();
+  await expect(contact).toBeFocused();
 });
 
-test("contact requires a service or a description of at least 30 characters", async ({ page }) => {
+test("contact form explains a bad contact and an empty brief", async ({ page }) => {
   await page.route("**/api/contact", (route) => route.fulfill({ json: {} }));
   await page.goto("/#contact");
-  await page.getByLabel("Name", { exact: true }).fill("Alex Example");
-  await page.getByLabel("Mobile number", { exact: true }).fill("+91 9876543210");
+  const contact = page.getByLabel("Email or phone", { exact: true });
+  const message = page.getByLabel("Message", { exact: true });
   const submit = page.getByRole("button", { name: "Send enquiry" });
-  const description = page.getByLabel("Product description", { exact: true });
+  await page.getByLabel("Name", { exact: true }).fill("Alex Example");
+  await page.getByLabel("What do you need?").selectOption("Not sure yet");
+  await contact.fill("alex@");
   await submit.click();
-  await expect(page.locator("#requirement-error")).toContainText("at least 30 characters");
+  await expect(page.locator("#contact-error")).toBeVisible();
+  await expect(contact).toBeFocused();
+  await contact.fill("alex@example.com");
+  await message.fill("a".repeat(29));
+  await submit.click();
+  await expect(page.locator("#description-error")).toBeVisible();
   await expect(page.locator(".whatsapp-actions a")).toHaveCount(0);
-  await description.fill("a".repeat(29));
-  await submit.click();
-  await expect(page.locator("#requirement-error")).toBeVisible();
-  await description.fill("a".repeat(30));
-  await submit.click();
-  await expect(page.locator(".whatsapp-actions a")).toHaveCount(1);
-  await description.fill("");
-  const servicePicker = page.getByRole("button", { name: "Select services" });
-  if (await servicePicker.isVisible()) await servicePicker.click();
-  await page.getByRole("checkbox", { name: "Website Development" }).check();
+  await message.fill("a".repeat(30));
   await submit.click();
   await expect(page.locator(".whatsapp-actions a")).toHaveCount(1);
 });
 
-test("contact form emails the inquiry and prepares WhatsApp for Dhruv", async ({ page }) => {
-  let payload: Record<string, unknown> = {};
-  await page.route("**/api/contact", async (route) => {
-    payload = route.request().postDataJSON();
-    await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+for (const [kind, value] of [["phone", "+91 9876543210"], ["email", "alex@example.com"]] as const) {
+  test(`contact form sends a ${kind}-only enquiry and prepares WhatsApp for Dhruv`, async ({ page }) => {
+    let payload: Record<string, unknown> = {};
+    await page.route("**/api/contact", async (route) => {
+      payload = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+    });
+    await page.goto("/#contact");
+    await page.getByLabel("Name", { exact: true }).fill("Alex Example");
+    await page.getByLabel("Email or phone", { exact: true }).fill(value);
+    await page.getByLabel("What do you need?").selectOption("SaaS Product Development");
+    await page.getByText("Add details (optional)").click();
+    await page.getByLabel("Estimated budget").fill("Flexible");
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await expect(page.getByRole("status")).toContainText("contact you as soon as possible");
+    const url = new URL(await page.getByRole("link", { name: "Continue to WhatsApp" }).getAttribute("href") ?? "");
+    const text = url.searchParams.get("text") ?? "";
+    expect(url.pathname).toBe("/919555985754");
+    expect(text).toContain(value);
+    expect(text).toContain("Estimated budget: Flexible");
+    expect(text).not.toContain(kind === "phone" ? "Email:" : "Phone:");
+    expect(payload).toMatchObject({ name: "Alex Example", budget: "Flexible", services: ["SaaS Product Development"], email: "", phone: "", [kind]: value });
   });
-  await page.goto("/#contact");
-  await page.getByLabel("Name", { exact: true }).fill("Alex Example");
-  await page.getByLabel("Mobile number", { exact: true }).fill("+91 9876543210");
-  const servicePicker = page.getByRole("button", { name: "Select services" });
-  if (await servicePicker.isVisible()) await servicePicker.click();
-  await page.getByRole("checkbox", { name: "Website Development" }).check();
-  await page.getByRole("checkbox", { name: "Backend & API Engineering" }).check();
-  const selected = page.getByRole("button", { name: "2 selected" });
-  if (await selected.isVisible()) {
-    await selected.click();
-    await expect(selected).toHaveAttribute("aria-expanded", "false");
-  }
-  await page.getByLabel("Estimated budget").fill("Flexible");
-  await page.getByRole("button", { name: "Send enquiry" }).click();
-  await expect(page.getByRole("status")).toContainText("contact you as soon as possible");
-  const href = await page.getByRole("link", { name: "Continue to WhatsApp" }).getAttribute("href");
-  const url = new URL(href ?? "");
-  expect(url.pathname).toBe("/919555985754");
-  expect(url.searchParams.get("text")).toContain("Name: Alex Example");
-  expect(url.searchParams.get("text")).toContain("Estimated budget: Flexible");
-  expect(payload).toMatchObject({ name: "Alex Example", budget: "Flexible", services: ["Website Development", "Backend & API Engineering"] });
+}
+
+test("contact API needs a way to reply", async ({ request }) => {
+  const data = { name: "Alex Example", services: ["SaaS Product Development"] };
+  expect((await request.post("/api/contact", { data })).status()).toBe(400);
+  expect((await request.post("/api/contact", { data: { ...data, phone: "abc" } })).status()).toBe(400);
+});
+
+test("homepage follows the agreed order and introduces both founders", async ({ page }) => {
+  await page.goto("/");
+  const order = await page.locator("main > section, main > div").evaluateAll((sections) =>
+    sections.map((section) => section.className.match(/hero|services|work|process|founders|faq|contact/)?.[0]));
+  expect(order).toEqual(["hero", "services", "work", "process", "founders", "faq", "contact"]);
+  await expect(page.locator("#about").getByRole("heading", { level: 3 })).toHaveText(["Jaseem Quraishi", "Dhruv Moses Vats"]);
+  await expect(page.locator(".home-services h3").first()).toHaveText("SaaS Product Development");
 });
 
 test("footer contact links call both founders at their published numbers", async ({ page }) => {

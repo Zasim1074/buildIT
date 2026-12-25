@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
+import { FounderProfiles } from "@/components/FounderProfiles";
 import { AbstractVisual } from "@/components/visuals/AbstractVisual";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
@@ -10,7 +11,7 @@ import { ProcessSteps } from "@/components/motion/ProcessSteps";
 import { ProjectGallery } from "@/components/motion/ProjectGallery";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { hero, services, projects } from "@/data/data";
+import { faqs, hero, services, projects } from "@/data/data";
 import { absoluteUrl } from "@/config/seo";
 import { pageSeo } from "@/config/seo-content";
 import { webPageSchema, websiteSchema } from "@/lib/structured-data";
@@ -32,12 +33,6 @@ export default function Home() {
         </Magnet>
       </div>
     </Container></section>
-    <section className="studio-intro" id="about" aria-labelledby="studio-intro-heading">
-      <Container>
-        <Reveal className="studio-intro-heading"><span className="eyebrow">About Build IT</span><h2 id="studio-intro-heading"><span className="accent">Know us</span> before you work with us.</h2><div className="studio-values" aria-label="Our approach"><div><span>01 / LISTEN</span><p>Understand the idea.</p></div><div><span>02 / CREATE</span><p>Make every detail count.</p></div><div><span>03 / DELIVER</span><p>Build for the real world.</p></div></div></Reveal>
-        <Reveal className="studio-intro-copy"><p className="studio-intro-lead">We’re a small team building meaningful digital experiences for ambitious ideas.</p><p>Build IT is a two-founder studio creating websites, digital products and software. We work closely with you from the first conversation to the final handover, turning your goals into practical tools people want to use.</p></Reveal>
-      </Container>
-    </section>
     <section className="section services-section" id="services" aria-labelledby="services-heading">
       <Container>
         <Reveal className="services-intro"><div><span className="eyebrow">What we do</span><h2 id="services-heading"><span className="accent">Services</span><br />we provide.</h2></div><p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p></Reveal>
@@ -58,6 +53,31 @@ export default function Home() {
     </section>
     <section className="section work-section" id="work" aria-labelledby="work-heading"><ProjectGallery projects={featured} /></section>
     <section className="section process-section"><Container className="home-process"><Reveal><span className="eyebrow">How it feels to work with us</span><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
+    <section className="section founders-section" id="about" aria-labelledby="about-heading">
+      <Container>
+        <Reveal className="founders-intro">
+          <div><span className="eyebrow">About Build IT</span><h2 id="about-heading"><span className="accent">Know us</span> before you work with us.</h2></div>
+          <div>
+            <p className="founders-lead">We’re a small team building meaningful digital experiences for ambitious ideas.</p>
+            <p>Build IT is a two-founder studio creating websites, digital products and software. We work closely with you from the first conversation to the final handover. We listen first, make every detail count and build for the real world.</p>
+          </div>
+        </Reveal>
+        <Reveal><FounderProfiles /></Reveal>
+      </Container>
+    </section>
+    <section className="section faq-section" aria-labelledby="faq-heading">
+      <Container className="faq-layout">
+        <Reveal><span className="eyebrow">Common questions</span><h2 id="faq-heading">Before you <span className="accent">ask.</span></h2></Reveal>
+        <Reveal className="faq-list">
+          {faqs.map(({ question, answer }) => (
+            <details key={question}>
+              <summary>{question}<Plus size={20} aria-hidden="true" /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </Reveal>
+      </Container>
+    </section>
     <div className="contact-page"><ContactBlock /></div>
     <JsonLd data={[websiteSchema(), webPageSchema({path:"/",name:pageSeo.home.title,description:pageSeo.home.description,mainEntity:{"@id":absoluteUrl("/#organization")},about:{"@id":absoluteUrl("/#organization")}})]} />
   </>;

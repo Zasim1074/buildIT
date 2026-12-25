@@ -18,7 +18,7 @@ export const seoConfig = {
   locale: "en_IN",
   titleTemplate: "%s | Build IT",
   defaultTitle: "Build IT | Web & Software Development",
-  defaultDescription: "Build IT designs and engineers high-performance websites, custom software, and mobile applications for businesses in India.",
+  defaultDescription: "Build IT designs and engineers high-performance websites, SaaS products, custom software and mobile applications for businesses in India.",
   twitterCard: "summary_large_image" as const,
   publicContact: {
     email: null,

@@ -185,3 +185,48 @@ footer .footer-grid small{font-size:var(--small)}
 .hero-label span:first-child{text-transform:none;font-size:inherit;letter-spacing:inherit;color:inherit}
 body{display:flex;flex-direction:column;min-height:100svh}
 main{flex:1}
+
+/* SaaS leads the list, full width. */
+.home-services>:first-child,.service-grid>:first-child{grid-column:1/-1}
+.service-grid>:first-child .service-commercial{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.service-grid>:first-child .service-commercial{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Founders ---------- */
+.founders-section{background:#10121a}
+.founders-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s-5) clamp(32px,7vw,112px);align-items:end;margin-bottom:var(--s-8)}
+.founders-intro h2{margin:var(--s-4) 0 0}
+.founders-intro p{margin:0;color:#c3c4c9}
+.founders-intro .founders-lead{margin-bottom:var(--s-3);color:var(--text)}
+.founder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5);margin:0}
+.founder-grid article{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;align-content:start;align-items:start;column-gap:var(--s-5);padding:var(--s-5);background:var(--card-bg);border:1px solid var(--card-line);border-radius:var(--card-radius)}
+.founder-grid article:hover{background:var(--card-bg)}
+.founder-grid .portrait{grid-row:1/5;aspect-ratio:4/5;border:0;border-radius:12px;box-shadow:none}
+.founder-grid h3{margin:0}
+.founder-grid b{margin:var(--s-1) 0 var(--s-3);font-size:var(--small);font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
+.founder-grid p{margin:0;color:#c3c4c9}
+.founder-profile-links{grid-column:2;gap:0 var(--s-5);margin-top:var(--s-3)}
+.founder-profile-links a{align-items:center;min-height:44px;font-size:14px;color:var(--text)}
+.founder-profile-links a:hover{color:var(--text);text-decoration-color:var(--red)}
+@media(max-width:1200px){.founder-grid article{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.founder-grid .portrait{grid-row:auto;aspect-ratio:1;margin-bottom:var(--s-5)}.founder-profile-links{grid-column:auto}}
+@media(max-width:700px){.founders-intro,.founder-grid{grid-template-columns:minmax(0,1fr)}.founders-intro{margin-bottom:var(--s-6)}}
+
+/* ---------- FAQ ---------- */
+.faq-section{background:var(--bg);color:var(--text)}
+.faq-layout{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:var(--s-6) 10%;align-items:start}
+.faq-layout h2{margin:var(--s-4) 0 0}
+.faq-list{max-width:none;margin:0}
+.faq-list details{border-color:var(--line)}
+.faq-list summary{min-height:72px;gap:var(--s-5);font-size:18px;font-weight:500}
+.faq-list summary svg{flex:none;color:var(--muted);transition:transform var(--hover) var(--ease)}
+.faq-list details[open] summary svg{transform:rotate(45deg)}
+.faq-list details p{padding:0 var(--s-7) var(--s-5) 0;color:#c3c4c9}
+@media(max-width:900px){.faq-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Short contact form ---------- */
+.contact-page .contact-form select{min-height:48px;padding:12px 40px 12px 14px;appearance:none;background:#0c0f16 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b6b7bd' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid #5d6272;border-radius:10px;color:#fff;font-size:16px;font-weight:400}
+.contact-page .contact-form select:focus{border-color:#ff7869;box-shadow:0 0 0 3px rgba(240,68,50,.25);outline:0}
+.contact-page .contact-form .field-error{margin:-12px 0 0;color:#ffaaa0;font-size:14px}
+.contact-page .contact-form [aria-invalid]{border-color:#ffaaa0}
+.form-details summary{display:flex;align-items:center;min-height:44px;width:fit-content;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:5px}
+.form-details label{margin-top:var(--s-3)}
+.form-details label+label{margin-top:20px}

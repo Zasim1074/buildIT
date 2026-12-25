@@ -10,7 +10,7 @@ export const pageSeo = {
   },
   services: {
     title: "Website & Software Development Services",
-    description: "Explore Build IT's website, application, software, mobile, and backend engineering services for businesses in India.",
+    description: "Explore Build IT's SaaS, website, custom software, mobile and backend engineering services for businesses in India.",
   },
   work: {
     title: "Selected Web & Software Projects",
@@ -27,6 +27,10 @@ export const pageSeo = {
 } satisfies Record<"home" | "services" | "work" | "about" | "contact", SeoEntry>;
 
 export const serviceSeo = {
+  "saas-development": {
+    title: "SaaS Product Development",
+    description: "Take a SaaS idea from first scope to a live product, with customer accounts, subscription billing, dashboards and the backend behind them.",
+  },
   "business-websites": { title: "Business Websites & Landing Pages", description: "Business websites and landing pages designed to connect with customers." },
   "redesigns": { title: "Website Redesigns & Improvements", description: "Improve an existing website with focused design, usability and performance updates." },
   "website-development": {

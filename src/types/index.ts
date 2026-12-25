@@ -1,4 +1,5 @@
 export type ServiceSlug =
+  | "saas-development"
   | "business-websites"
   | "redesigns"
   | "website-development"
