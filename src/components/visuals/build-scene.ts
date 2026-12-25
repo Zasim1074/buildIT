@@ -164,6 +164,8 @@ export function createBuildScene(canvas: HTMLCanvasElement) {
   let aspect = 1;
 
   return {
+    /** Compiles in the background, so the first frame does not freeze the page. */
+    ready: () => renderer.compileAsync(scene, camera),
     resize(width: number, height: number, quality = 1) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, width < 800 ? 1.5 : 1.75) * quality);
       renderer.setSize(width, height, false);

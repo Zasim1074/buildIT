@@ -25,7 +25,8 @@ export function BuildStage({ scene: mode = "story" }: { scene?: "story" | "ring"
     const read = (drift: number): View & { opacity: number } => {
       const height = window.innerHeight;
       const wide = window.innerWidth > 1024;
-      const mark = { from: "mark", to: "ring", morph: 0, built: 1, x: wide ? 0.73 : 0.5, y: wide ? 0.53 : 0.63, size: wide ? 0.6 : 0.34, turn: -0.42, tilt: 0.08, opacity: 1 } as const;
+      const short = height < 720;
+      const mark = { from: "mark", to: "ring", morph: 0, built: 1, x: wide ? 0.73 : 0.5, y: wide ? 0.53 : short ? 0.66 : 0.63, size: wide ? 0.6 : short ? 0.24 : 0.34, turn: -0.42, tilt: 0.08, opacity: 1 } as const;
       if (mode === "mark") return { ...mark, x: 0.2, y: 0.74, size: 0.3, opacity: wide ? 1 : 0 };
       if (mode === "ring") return { ...mark, from: "ring", x: wide ? 0.84 : 0.8, y: 0.5, size: wide ? 0.75 : 0.5, turn: 0.3, tilt: 0.5, opacity: wide ? 0.9 : 0.4 };
       if (!hero || !services || !work || !steps || !about || !contact) return mark;
@@ -58,10 +59,12 @@ export function BuildStage({ scene: mode = "story" }: { scene?: "story" | "ring"
 
     let disposed = false;
     let stop = () => {};
-    const start = () => import("./build-scene").then(({ createBuildScene }) => {
+    const start = () => import("./build-scene").then(async ({ createBuildScene }) => {
       if (disposed) return;
       let scene: ReturnType<typeof createBuildScene>;
       try { scene = createBuildScene(canvas); } catch { return fallBack(); } // no WebGL, or only a slow software version of it
+      await scene.ready();
+      if (disposed) return scene.dispose();
       let frame = 0;
       let smooth = window.scrollY;
       let time = 0;

@@ -22,7 +22,7 @@ The dark canvas is a neutral stage. Within visible brand color, use the palette 
 
 ## Logo
 
-The mark is a geometric warm-white B with a red and blue depth layer on its right edge. Use the full horizontal logo (`public/build-it-wordmark.png`, transparent) in navigation and the symbol alone for favicons or compact placements. Keep clear space equal to one symbol width and do not add further gradients, shadows, rotation or alternate colors to the mark.
+The mark is a geometric warm-white B with a red and blue depth layer on its right edge. Use the full horizontal logo (`public/build-it-wordmark.png`, transparent) in navigation and the symbol alone for favicons or compact placements. Keep clear space equal to one symbol width and do not add further gradients, shadows, rotation or alternate colors to the mark. The one exception is the 3D block version behind the homepage and contact page, which is an illustration and never replaces the logo.
 
 ## Typography and voice
 
