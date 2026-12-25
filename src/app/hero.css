@@ -14,10 +14,10 @@
 .spotlight::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 44% 48% at 80% 62%,rgba(240,68,50,.24),transparent),linear-gradient(180deg,rgba(255,255,255,.016),transparent 35%)}
 .spotlight::after{--turn:92deg;left:max(62%,780px);top:64px;width:820px;height:820px}
 /* Home: one ribbon comes down between the headline and the work, one passes over it, one runs out beneath. */
-.hero.spotlight::after{--turn:170deg;left:calc(50% - 170px);top:64px;width:980px;height:980px}
+.hero.spotlight::after{--turn:170deg;left:calc(50% - 170px);top:94px;width:980px;height:980px}
 .hero-inner{position:relative}
 .hero-inner::before{--turn:190deg;left:9%;bottom:-432px;width:1160px;height:560px;rotate:-9deg}
-.hero-inner::after{--turn:220deg;left:26.5%;top:-210px;width:520px;height:900px;rotate:9deg}
+.hero-inner::after{--turn:220deg;left:26.5%;top:-180px;width:520px;height:900px;rotate:9deg}
 
 .hero-inner{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(32px,4vw,64px);align-items:center;min-height:min(100svh,980px);padding-block:120px 72px}
 .hero-label{margin-bottom:var(--spacing-5);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
@@ -26,7 +26,7 @@
 .hero-copy{max-width:430px;margin:var(--spacing-5) 0 var(--spacing-6);color:var(--color-copy);font-size:18px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-3)}
 
-.hero-work{position:relative;isolation:isolate;top:2.2svh;justify-self:end;width:94%;aspect-ratio:1.12}
+.hero-work{position:relative;isolation:isolate;top:5.5svh;justify-self:end;width:94%;aspect-ratio:1.12}
 .hero-screen{position:absolute;overflow:hidden;background:var(--color-surface);border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
 .hero-screen img{object-fit:cover;object-position:left top}
 /* Every screenshot is 1.6:1, and so is every frame that holds one: nothing is cropped. */
