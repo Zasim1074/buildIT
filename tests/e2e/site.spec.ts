@@ -92,8 +92,8 @@ test("service demos work, and tabbing back to a covered service shows it", async
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.locator("html[data-hydrated]").waitFor();
-  await page.getByRole("button", { name: "Order 1 New" }).press("Enter");
-  await expect(page.getByRole("button", { name: "Order 1 Packing" })).toBeVisible();
+  await page.getByRole("button", { name: /Order 1044, New/ }).press("Enter");
+  await expect(page.getByRole("button", { name: /Order 1044, Packing/ })).toBeVisible();
   await page.getByRole("button", { name: "14:00" }).press("Enter");
   await page.getByRole("button", { name: "Book 14:00" }).press("Enter");
   await expect(page.getByRole("button", { name: "Booked for 14:00" })).toBeVisible();
