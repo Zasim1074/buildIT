@@ -271,11 +271,7 @@ export const faqs = [
   { question:"How do engagements begin?", answer:"With a focused conversation about the business problem, users, current systems, constraints and desired outcome. We then recommend a practical next step." },
 ];
 
-export const nextSteps = [
-  ["We reply.", "One of the two founders answers with questions, not a sales script."],
-  ["We talk it through.", "Your users, what you have today and what a good result looks like."],
-  ["We agree the plan.", "Scope, timing and cost, before any work begins."],
-] as const;
+export const nextSteps = ["Tell us the problem", "A founder replies", "We talk it through", "We agree scope, timing and cost"];
 
 export const inquiry = {
   heading:"Let’s build the right thing, properly.",

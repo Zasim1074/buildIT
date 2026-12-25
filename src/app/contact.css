@@ -6,10 +6,9 @@
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
 .contact-grid :is(h1,h2){max-width:600px;margin:0 0 var(--spacing-5);text-wrap:balance}
 .contact-grid p{max-width:480px;color:var(--color-copy)}
-.contact-intro ol{max-width:480px;margin-top:var(--spacing-5);list-style:none}
-.contact-intro li{padding-block:var(--spacing-3);border-top:1px solid var(--color-line);line-height:1.55}
-.contact-intro :is(p,li){text-wrap:pretty}
-.contact-intro b{font-weight:650}
+.contact-intro ol{display:flex;flex-wrap:wrap;gap:var(--spacing-2) 12px;list-style:none;font-size:clamp(18px,1.45vw,21px);line-height:1.45;font-weight:500}
+.contact-intro li{display:flex;align-items:center;gap:12px}
+.contact-intro svg{flex:none}
 /* The text stays while the form scrolls past it. Not on short screens, where its end would be out of reach. */
 @media(min-width:1025px) and (min-height:600px){.contact-intro{position:sticky;top:104px}}
 @media(max-width:1024px){.contact-grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-6)}}

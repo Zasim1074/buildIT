@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
@@ -12,8 +13,7 @@ export function ContactBlock({ heading: Heading = "h2" }: { heading?: "h1" | "h2
       <Container className="contact-grid">
         <Block className="contact-intro">
           <Heading>Let’s connect.<br />Let’s <span className="accent">build IT.</span></Heading>
-          <p>Tell us about the problem you’re solving. Here’s what happens next.</p>
-          <ol>{nextSteps.map(([title, body]) => <li key={title}><b>{title}</b> {body}</li>)}</ol>
+          <ol>{nextSteps.map((step, index) => <li key={step}>{index > 0 && <ArrowRight size={20} aria-hidden="true" />}{step}</li>)}</ol>
         </Block>
         <Block><ContactForm /></Block>
       </Container>
