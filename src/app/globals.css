@@ -321,7 +321,7 @@ a {
   border-top: 1px solid var(--line);
 }
 .section h2,
-.contact-block h2 {
+.contact-block :is(h1, h2) {
   font-size: clamp(44px, 6vw, 88px);
   font-weight: 350;
   line-height: 0.98;
@@ -738,7 +738,7 @@ a {
   grid-template-columns: 0.8fr 1fr;
   gap: 9vw;
 }
-.contact-block h2 {
+.contact-block :is(h1, h2) {
   margin: 18px 0 24px;
 }
 .contact-block p {

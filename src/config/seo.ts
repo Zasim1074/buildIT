@@ -1,4 +1,4 @@
-const productionSiteUrl = "https://calyster.vercel.app";
+const productionSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://builditstudio.vercel.app";
 const isProductionDeployment = process.env.VERCEL_ENV
   ? process.env.VERCEL_ENV === "production"
   : process.env.NODE_ENV === "production";

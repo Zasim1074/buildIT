@@ -3,7 +3,7 @@
 html,body{background:var(--bg);color:var(--text)}
 .site-header,.site-header.menu-open{background:rgba(8,9,13,.97);color:var(--text);border-color:var(--line)}
 .site-header .brand-symbol path{stroke:var(--text)}.site-header .brand-symbol .brand-cut{stroke:var(--red)}
-.brand-image{position:relative;display:block;width:140px;height:50px;overflow:hidden;flex:none}.brand-image img{position:absolute;max-width:none;width:300px;height:auto;left:-80px;top:50%;transform:translateY(-50%)}
+.brand-image{display:block;width:140px;flex:none}.brand-image img{display:block;width:100%;height:auto}
 .desktop-nav>a,.desktop-nav .nav-cta,.menu-button{color:var(--text)}.desktop-nav>a:hover{color:var(--red)}
 .desktop-nav .nav-cta{background:linear-gradient(120deg,var(--red),#5575ff);border:0;border-radius:99px;color:#fff}.desktop-nav .nav-cta:hover{background:var(--red);color:#fff}
 .hero,.services-section,.about-preview,.home-contact,.budget-section,.services-catalog{background:var(--bg);color:var(--text)}
@@ -357,16 +357,16 @@ footer{padding:48px 0 18px}.footer-grid{row-gap:24px}.footer-grid small{margin:0
 .home-contact .contact-grid h2 span{color:var(--red)}.home-contact .contact-grid>div>.button{margin-top:24px}
 .contact-page .contact-block{padding:clamp(50px,6vw,80px) 0}.contact-page .contact-form{gap:14px;padding:clamp(20px,2.5vw,32px)}.contact-page .contact-form textarea{min-height:90px}.contact-page .contact-form input:not([type=checkbox]),.contact-page .contact-form .service-options label{min-height:44px}@media(max-width:900px){.contact-page .contact-block{padding:48px 0}}
 
-.contact-page .contact-grid h2 span{color:var(--blue, #315cff)}
-.contact-page .contact-grid h2 span{background:linear-gradient(100deg,#f04432,#315cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact-page .contact-grid :is(h1,h2) span{color:var(--blue, #315cff)}
+.contact-page .contact-grid :is(h1,h2) span{background:linear-gradient(100deg,#f04432,#315cff);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 .home-projects .project-stack-copy h3 .project-title-red{color:var(--red)}.home-projects .project-stack-copy h3 .project-title-white{color:var(--text)}
 .home-projects .project-stack-copy h3 span{font-size:inherit}
 .contact-page .contact-block{padding:40px 0}.contact-page .contact-form{gap:10px;padding:20px}.contact-page .field-row,.contact-page .service-options{gap:8px}.contact-page .contact-form input:not([type=checkbox]),.contact-page .contact-form textarea{padding:10px 12px}.contact-page .contact-form textarea{min-height:72px}.contact-page .service-selection>p{margin:6px 0 10px}@media(min-width:400px) and (max-width:480px){.contact-page .service-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.contact-page .contact-grid h2{background:linear-gradient(100deg,#f04432,#315cff);-webkit-background-clip:text;background-clip:text;color:transparent}.contact-page .contact-grid h2 span{background:none;color:inherit}
+.contact-page .contact-grid :is(h1,h2){background:linear-gradient(100deg,#f04432,#315cff);-webkit-background-clip:text;background-clip:text;color:transparent}.contact-page .contact-grid :is(h1,h2) span{background:none;color:inherit}
 
-.contact-page .contact-grid h2{background:none;color:var(--text)}.contact-page .contact-grid h2 span{background:none;color:var(--red)}
-.contact-page .contact-grid h2{color:#10121a}.contact-page .contact-grid h2 span{color:#fff}
+.contact-page .contact-grid :is(h1,h2){background:none;color:var(--text)}.contact-page .contact-grid :is(h1,h2) span{background:none;color:var(--red)}
+.contact-page .contact-grid :is(h1,h2){color:#10121a}.contact-page .contact-grid :is(h1,h2) span{color:#fff}
 .contact-page .contact-grid>div:first-child{position:static}.contact-page .contact-grid>*,.contact-page .contact-form{animation:none;transform:none;translate:none}
 
 .project-stack-copy .project-summary-mobile { display: none; }
@@ -544,7 +544,7 @@ body:has(> main .hero-art) > .site-atmosphere { display: none; }
   .mobile-nav { overscroll-behavior: contain; }
   .mobile-nav a { min-height: 56px; }
   .contact-page .contact-grid { gap: 28px; }
-  .contact-page .contact-grid h2 { font-size: clamp(38px, 9vw, 58px); line-height: 1.08; }
+  .contact-page .contact-grid :is(h1,h2) { font-size: clamp(38px, 9vw, 58px); line-height: 1.08; }
   .contact-page .contact-form { padding: 20px; border-radius: 16px; }
   .contact-page .contact-form label { line-height: 1.5; }
   .footer-grid { gap: 28px 20px; }
@@ -611,3 +611,5 @@ body:has(> main .hero-art) > .site-atmosphere { display: none; }
   0%, 100% { opacity: 0; }
   28%, 78% { opacity: 1; }
 }
+
+.contact-page.contact-route .contact-block{padding-top:clamp(130px,12vw,170px)}

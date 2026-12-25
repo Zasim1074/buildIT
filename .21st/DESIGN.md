@@ -5,7 +5,7 @@ Generated from project sources at 2026-11-21T09:56:55.772Z.
 
 ## Project
 
-- Name: calystr-studio-site
+- Name: build-it-site
 - Product type: Premium software engineering studio
 - Stack: nextjs, react, tailwind-v4
 - Color mode: dark
@@ -49,7 +49,7 @@ Generated from project sources at 2026-11-21T09:56:55.772Z.
 
 ### Must
 
-- Preserve the CALYSTR red-led dark technical identity
+- Preserve the Build IT red-led dark technical identity
 - Use existing tokens and primitives before adding alternatives
 - Maintain visible focus, keyboard access, and reduced-motion support
 

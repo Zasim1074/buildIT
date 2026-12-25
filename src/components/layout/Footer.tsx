@@ -12,12 +12,12 @@ export function Footer() {
         <div className="footer-lead">
           <Logo />
           <p>Thoughtful websites and digital products for growing businesses.</p>
-          <Link className="footer-cta" href="/#contact">Let’s talk <span aria-hidden="true">↗</span></Link>
+          <Link className="footer-cta" href="/contact">Let’s talk <span aria-hidden="true">↗</span></Link>
         </div>
         <div>
           <span className="footer-label">Navigate</span>
           {navigation.map((item) => (
-            <Link key={item.href} href={`/${item.href}`}>
+            <Link key={item.href} href={item.href === "#contact" ? "/contact" : `/${item.href}`}>
               {item.label}
             </Link>
           ))}

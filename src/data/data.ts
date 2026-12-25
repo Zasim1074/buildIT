@@ -162,7 +162,7 @@ export const projects: Project[] = [
     features: ["Candidate and recruiter workflows", "Application and interview tracking", "Role-based access"],
     implementation: ["Job discovery and application tracking", "Recruiter tools for jobs and applicants", "Private resume access and authentication"],
     technologies: ["React", "FastAPI", "PostgreSQL"], theme: "ember",
-    image: "/projects/trackhire-jobs.png", imageAlt: "TrackHire job search interface", liveUrl: "https://track-hire-jq.vercel.app/",
+    image: "/projects/trackhire-jobs.webp", imageAlt: "TrackHire job search interface", imageWidth: 1425, imageHeight: 890, liveUrl: "https://track-hire-jq.vercel.app/",
   },
   {
     slug: "llm-reliability-lab", title: "LLM Reliability Lab", type: "AI engineering workspace", status: "Independent project",
@@ -175,7 +175,7 @@ export const projects: Project[] = [
     features: ["Cache benchmarks", "Model evaluation", "Prompt-injection diagnostics"],
     implementation: ["Experiment history and reports", "Clearly labelled demo evaluation scores", "Pattern-based prompt-injection tests"],
     technologies: ["Next.js", "Python", "FastAPI"], theme: "cyan",
-    image: "/projects/llm-lab.png", imageAlt: "LLM Reliability Lab interface",
+    image: "/projects/llm-lab.webp", imageAlt: "LLM Reliability Lab interface", imageWidth: 1440, imageHeight: 1000,
   },
   {
     slug: "blue-ribbon-bakery", title: "Blue Ribbon Bakery", type: "Bakery storefront", status: "Concept study",
@@ -188,7 +188,7 @@ export const projects: Project[] = [
     features: ["Cake catalogue and product details", "Shopping cart and simulated checkout", "Custom cake enquiry experience"],
     implementation: ["Responsive storefront and product browsing", "Interactive cart with simulated checkout", "Custom cake enquiry flow"],
     technologies: ["Next.js", "React", "Responsive design"], theme: "gold",
-    image: "/projects/blue-ribbon-bakery.webp", imageAlt: "Blue Ribbon Bakery storefront concept imagery", imageWidth: 2940, imageHeight: 1620,
+    image: "/projects/blue-ribbon-bakery.webp", imageAlt: "Blue Ribbon Bakery storefront concept imagery", imageWidth: 1600, imageHeight: 882,
   },
   {
     slug: "hotel-sanwariya",
@@ -205,10 +205,10 @@ export const projects: Project[] = [
     implementation: ["Responsive, mobile-first accommodation and amenity pages", "Clear booking and contact paths across the visitor journey", "Structured content and technical SEO foundations"],
     technologies: ["Next.js", "React", "TypeScript", "SEO"],
     theme: "gold",
-    image: "/projects/hotel-sanwariya.png",
+    image: "/projects/hotel-sanwariya.webp",
     imageAlt: "Hotel Sanwariya website preview",
-    imageWidth: 1440,
-    imageHeight: 900,
+    imageWidth: 1424,
+    imageHeight: 890,
     liveUrl: "https://sanwariyahotel.com/",
   },
 ];

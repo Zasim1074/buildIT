@@ -43,7 +43,7 @@ export default function ServicesPage() {
                   <div><b>Value</b><span>{service.value}</span></div>
                   <div><b>Includes</b><span>{service.deliverables.slice(0, 2).join(" · ")}</span></div>
                 </div>
-                <ButtonLink href="/#contact" variant="ghost">Discuss this service</ButtonLink>
+                <ButtonLink href="/contact" variant="ghost">Discuss this service</ButtonLink>
               </article>
             ))}
           </div>

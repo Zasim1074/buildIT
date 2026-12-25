@@ -17,7 +17,7 @@ export function Header() {
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
   const SectionLink = pathname === "/" ? "a" : Link;
-  const sectionHref = (hash: string) => pathname === "/" ? hash : `/${hash}`;
+  const sectionHref = (hash: string) => pathname === "/" ? hash : hash === "#contact" ? "/contact" : `/${hash}`;
   const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== "/") return;
     event.preventDefault();

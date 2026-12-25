@@ -1,13 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-const productionOrigin = "https://calyster.vercel.app";
+const productionOrigin = process.env.NEXT_PUBLIC_SITE_URL || "https://builditstudio.vercel.app";
 const publicRouteImages = {
   "/": "/og-card.png",
   "/services": "/og-card.png",
   "/work": "/og-card.png",
-  "/work/trackhire": "/projects/trackhire-jobs.png",
-  "/work/llm-reliability-lab": "/projects/llm-lab.png",
-  "/work/hotel-sanwariya": "/projects/hotel-sanwariya.png",
+  "/contact": "/og-card.png",
+  "/work/trackhire": "/projects/trackhire-jobs.webp",
+  "/work/llm-reliability-lab": "/projects/llm-lab.webp",
+  "/work/hotel-sanwariya": "/projects/hotel-sanwariya.webp",
   "/work/blue-ribbon-bakery": "/projects/blue-ribbon-bakery.webp",
 };
 
@@ -190,7 +191,7 @@ test("desktop fixed navigation scrolls to homepage sections without changing rou
 });
 
 test("primary routes render headings without horizontal overflow", async ({ page }) => {
-  for (const route of ["/", "/services", "/work"]) {
+  for (const route of ["/", "/services", "/work", "/contact"]) {
     await page.goto(route);
     await expect(page.locator("h1, h2").first()).toBeVisible();
     const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
