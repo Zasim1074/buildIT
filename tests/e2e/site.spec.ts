@@ -80,7 +80,7 @@ test("every travelling picture ends in its last section", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.locator("html[data-hydrated]").waitFor();
-  const shots = page.locator(".service-shots > span");
+  const shots = page.locator(".service-grid .service-screen");
   await expect(shots).toHaveCount(4);
   await scrollTo(page, 100_000);
   await expect(page.locator(".flight").filter({ visible: true })).toHaveCount(0);
@@ -388,7 +388,7 @@ test("homepage follows the agreed order and introduces both founders", async ({ 
     sections.map((section) => section.className.match(/hero|services|work|process|founders|faq|contact/)?.[0]));
   expect(order).toEqual(["hero", "work", "services", "process", "founders", "faq", "contact"]);
   await expect(page.locator("#about").getByRole("heading", { level: 3 })).toHaveText(["Jaseem Quraishi", "Dhruv Moses Vats"]);
-  await expect(page.locator(".home-services h3").first()).toHaveText("SaaS Product Development");
+  await expect(page.locator(".service-card h3")).toHaveText(["Business websites & landing pages", "SaaS Product Development", "Backend & API Engineering", "Redesigns & improvements", "Custom Software Development", "Mobile Application Development"]);
 });
 
 test("footer contact links call both founders at their published numbers", async ({ page }) => {

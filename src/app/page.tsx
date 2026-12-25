@@ -22,6 +22,8 @@ const project = (slug: ProjectSlug) => projects.find((item) => item.slug === slu
 
 // Each project's picture lands on the first service it is listed under in data.ts, and only there: it is one picture.
 const shownBy = (service: Service) => projects.filter((item) => services.find((other) => other.relatedProjectSlugs.includes(item.slug)) === service);
+// Services with real work to show come first, the one with most examples leading.
+const shown = services.filter((service) => shownBy(service).length).sort((a, b) => shownBy(b).length - shownBy(a).length);
 
 export default function Home() {
   return <>
@@ -36,18 +38,33 @@ export default function Home() {
     <section className="section work-section" id="work" aria-labelledby="work-heading"><ProjectGallery projects={projects} /></section>
     <section className="section services-section" id="services" aria-labelledby="services-heading">
       <Container>
-        <Reveal className="services-intro"><h2 id="services-heading"><span className="accent">Services</span> we provide.</h2><p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p></Reveal>
-        <RevealGroup className="home-services">
-          {services.map(service => (
-            <RevealItem key={service.slug}>
-              <Link className="service-row" href={`/services#${service.slug}`}>
-                <h3>{service.title}</h3>
-                <p>{service.benefit}</p>
-                <span className="service-shots">{shownBy(service).map(item => <span key={item.slug} data-fly={item.slug}><Image src={item.image} alt={`Example: ${item.title}`} fill sizes="200px" /></span>)}</span>
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            </RevealItem>
-          ))}
+        <Reveal className="services-intro">
+          <div><h2 id="services-heading"><span className="accent">Services</span> we provide.</h2><p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p></div>
+          <Link className="section-link" href="/services">See what each one includes <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        </Reveal>
+        <RevealGroup className="service-grid">
+          {[...shown, ...services.filter(service => !shown.includes(service))].map(service => {
+            const examples = shownBy(service);
+            return (
+              <RevealItem key={service.slug} className={`service-cell${examples.length > 1 ? " is-wide" : examples.length ? "" : " is-plain"}`}>
+                <Link className="service-card" href={`/services#${service.slug}`}>
+                  {examples.length > 0 && (
+                    <span className="service-shots">{examples.map(item => (
+                      <span key={item.slug} className="service-shot">
+                        <span className="service-screen" data-fly={item.slug}><Image src={item.image} alt="" fill sizes="(max-width: 700px) 85vw, (max-width: 1024px) 45vw, 310px" /></span>
+                        <small>{item.title} · {item.status}</small>
+                      </span>
+                    ))}</span>
+                  )}
+                  <div className="service-copy">
+                    <h3>{service.title}<ArrowUpRight aria-hidden="true" /></h3>
+                    <p>{service.benefit}</p>
+                  </div>
+                  {examples.length === 0 && <ul>{service.deliverables.map(item => <li key={item}>{item}</li>)}</ul>}
+                </Link>
+              </RevealItem>
+            );
+          })}
         </RevealGroup>
       </Container>
     </section>
