@@ -12,17 +12,4 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-
-  .route-loading-mark {
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--line);
-    border-top-color: var(--red);
-    border-radius: 999px;
-    animation: route-spin 800ms linear infinite;
-  }
-}
-
-@keyframes route-spin {
-  to { transform: rotate(360deg); }
 }

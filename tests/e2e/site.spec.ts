@@ -1,13 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 const productionOrigin = "https://calyster.vercel.app";
-const publicRoutes = [
-  "/",
-  "/services",
-  "/work",
-  "/work/hotel-sanwariya",
-  "/work/blue-ribbon-bakery",
-];
+const publicRouteImages = {
+  "/": "/og-card.png",
+  "/services": "/og-card.png",
+  "/work": "/og-card.png",
+  "/work/trackhire": "/projects/trackhire-jobs.png",
+  "/work/llm-reliability-lab": "/projects/llm-lab.png",
+  "/work/hotel-sanwariya": "/projects/hotel-sanwariya.png",
+  "/work/blue-ribbon-bakery": "/projects/blue-ribbon-bakery.webp",
+};
 
 type JsonLdNode = Record<string, unknown>;
 
@@ -56,88 +58,108 @@ test("inner page 3D background respects reduced motion", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("background arcs move with scrolling and stop when scrolling stops", async ({ page }) => {
+test("hero retains its original arcs while the navbar globe and progress track scroll", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const arc = page.locator(".site-atmosphere .arc-one");
-  await page.waitForLoadState("networkidle");
-  const translate = () => arc.evaluate((element) => getComputedStyle(element).translate);
+  const arcs = page.locator(".hero-art .hero-magnet-content");
+  const artwork = page.locator(".hero-art-travel");
+  const globe = page.locator(".site-header .nav-brand-globe");
+  const core = globe.locator("span > span");
+  const progress = page.locator(".nav-scroll-progress > span");
+  await expect(arcs.locator(".arc")).toHaveCount(3);
+  await expect(page.locator(".site-atmosphere")).toBeHidden();
+  await expect(arcs).toHaveCSS("animation-name", "hero-art-idle-drift");
+  await expect(page.locator(".hero-art-stage")).toHaveAttribute("data-travelling", "");
+  await expect(artwork).toHaveCSS("opacity", "1");
+  await expect(globe.locator("i")).toHaveCount(3);
+  await expect(core).toHaveCSS("animation-name", "none");
+  await expect(progress).toHaveCSS("transform", "matrix(0, 0, 0, 1, 0, 0)");
+
+  const initialAngle = await core.evaluate(element => getComputedStyle(element).transform);
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+  await expect(artwork).toHaveCSS("opacity", "0");
+  await expect(core).not.toHaveCSS("transform", initialAngle);
+  const firstAngle = await core.evaluate(element => getComputedStyle(element).transform);
+  await page.evaluate(() => window.scrollTo({ top: 570, behavior: "instant" }));
+  await expect(core).not.toHaveCSS("transform", firstAngle);
+  const stoppedAngle = await core.evaluate(element => getComputedStyle(element).transform);
+  await page.waitForTimeout(250);
+  await expect(core).toHaveCSS("transform", stoppedAngle);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await expect(progress).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  await page.waitForTimeout(300);
-  const before = await translate();
-  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
-  await expect.poll(translate).not.toBe(before);
-  await page.waitForTimeout(500);
-  const stopped = await translate();
-  await page.waitForTimeout(300);
-  expect(await translate()).toBe(stopped);
+  await expect(artwork).toHaveCSS("opacity", "1");
+  await expect(progress).toHaveCSS("transform", "matrix(0, 0, 0, 1, 0, 0)");
+
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(arc).toHaveCSS("animation-name", "none");
+  await expect(arcs).toHaveCSS("animation-name", "none");
+  await expect(artwork).toHaveCSS("transform", "none");
+  await expect(core).toHaveCSS("transform", "none");
 });
 
-test("project visuals respond to scrolling and respect reduced motion", async ({ page }) => {
+test("About reveals existing copy from the requested directions and respects reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const visual = page.locator(".project-motion-inner").first();
-  await expect.poll(() => visual.evaluate((element) => getComputedStyle(element).transform)).not.toBe("none");
-  await page.waitForTimeout(1000);
-  await visual.evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - window.innerHeight + 100, behavior: "instant" }));
-  await expect(visual).toBeVisible();
-  await page.waitForTimeout(500);
-  const before = await visual.evaluate((element) => getComputedStyle(element).transform);
-  await page.evaluate(() => window.scrollBy({ top: 400, behavior: "instant" }));
-  await expect.poll(() => visual.evaluate((element) => getComputedStyle(element).transform)).not.toBe(before);
+  const about = page.locator("#about");
+  const heading = about.locator("h2");
+  const lead = about.locator(".studio-intro-lead");
+  const values = about.locator(".studio-values > div");
+  const description = about.locator(".studio-intro-copy > p").nth(1);
+  await expect(heading).toHaveCSS("animation-name", "about-enter-left");
+  await expect(lead).toHaveCSS("animation-name", "about-enter-left");
+  await expect(values).toHaveCount(3);
+  for (const value of await values.all()) await expect(value).toHaveCSS("animation-name", "about-enter-bottom");
+  await expect(description).toHaveCSS("animation-name", "about-enter-bottom");
+  await expect.poll(() => about.evaluate(element => getComputedStyle(element, "::before").animationName)).toBe("about-light-up");
+
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(visual).toHaveCSS("transform", "none");
+  await expect(heading).toHaveCSS("animation-name", "none");
+  await expect(heading).toHaveCSS("opacity", "1");
+  await expect(lead).toHaveCSS("animation-name", "none");
+  await expect(description).toHaveCSS("animation-name", "none");
 });
 
-test("paired project content moves from opposite sides when scrolling", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const project = page.locator(".home-projects .project-feature").first();
-  const visual = project.locator(".project-motion");
-  const copy = project.locator(".project-copy");
-  await project.evaluate((element) => window.scrollTo(0, element.getBoundingClientRect().top + window.scrollY - window.innerHeight + 20));
-  await expect.poll(() => visual.evaluate((element) => parseFloat(getComputedStyle(element).translate))).toBeLessThan(0);
-  await expect.poll(() => copy.evaluate((element) => parseFloat(getComputedStyle(element).translate))).toBeGreaterThan(0);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(visual).toHaveCSS("translate", "none");
-  await expect(copy).toHaveCSS("translate", "none");
+test("project links stay keyboard accessible in the scrolling showcase", async ({ page }) => {
+  await page.goto("/#work");
+  const section = page.getByRole("region", { name: "Proof of our work." });
+  const projects = section.locator(".project-slide");
+  await expect(projects).toHaveCount(4);
+  const link = projects.last().getByRole("link", { name: "View Blue Ribbon Bakery case study" });
+  await link.focus();
+  await expect(link).toBeFocused();
+  await expect(link).toBeInViewport();
+  await link.press("Enter");
+  await expect(page).toHaveURL(/\/work\/blue-ribbon-bakery$/);
 });
 
-test("vertical card motion follows scroll in both directions", async ({ page }) => {
+test("vertical scrolling drives horizontal project effects with a static reduced-motion layout", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const card = page.locator(".home-services article").first();
-  const scrollToEdge = async (edge: "entry" | "exit") => card.evaluate((element, position) => {
-    const rect = element.getBoundingClientRect();
-    const top = rect.top + window.scrollY;
-    window.scrollTo({ top: position === "entry" ? top - window.innerHeight + 10 : top + rect.height - 10, behavior: "instant" });
-  }, edge);
-  const y = () => card.evaluate((element) => parseFloat(getComputedStyle(element).translate.split(" ")[1]));
-  await scrollToEdge("entry");
-  await expect.poll(y).toBeGreaterThan(0);
-  await scrollToEdge("exit");
-  await expect.poll(y).toBeLessThan(0);
-  await scrollToEdge("entry");
-  await expect.poll(y).toBeGreaterThan(0);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(card).toHaveCSS("translate", "none");
-});
+  const rail = page.locator(".project-stack");
+  const track = rail.locator(".project-stack-frame");
+  const second = rail.locator(".project-slide").nth(1);
+  const desktop = testInfo.project.name === "desktop-chromium";
+  const moving = desktop ? track : second.locator(".project-screenshot");
 
-test("work story anchors its heading and supports reduced motion", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-chromium", "Desktop story layout only");
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
-  const heading = page.locator("#work .section-heading");
-  await page.locator(".home-projects .project-feature").last().scrollIntoViewIfNeeded();
-  await expect(heading).toHaveCSS("position", "sticky");
-  const top = await heading.evaluate((element) => element.getBoundingClientRect().top);
-  expect(top).toBeGreaterThanOrEqual(100);
-  expect(top).toBeLessThan(170);
+  if (desktop) {
+    await expect(rail).toHaveAttribute("data-horizontal", "");
+  } else {
+    await expect(rail).not.toHaveAttribute("data-horizontal", "");
+    await expect(moving).not.toHaveCSS("transform", "none");
+  }
+
+  const before = await moving.evaluate((element) => getComputedStyle(element).transform);
+  await (desktop ? rail : second).evaluate((element, wide) => window.scrollTo({
+    top: element.getBoundingClientRect().top + window.scrollY
+      + (wide ? 300 : -window.innerHeight * 0.48),
+    behavior: "instant",
+  }), desktop);
+  await expect(moving).not.toHaveCSS("transform", before);
+
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(heading).toHaveCSS("position", "static");
-  await expect(page.locator(".home-projects .project-screenshot").first()).toHaveCSS("animation-name", "none");
+  await expect(rail).not.toHaveAttribute("data-horizontal", "");
+  await expect(moving).toHaveCSS("transform", "none");
+  await expect(track).toHaveCSS("display", "grid");
 });
 
 test("header logo returns to the top of the homepage", async ({ page }) => {
@@ -149,7 +171,7 @@ test("header logo returns to the top of the homepage", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
   await page.goto("/#work");
-  await expect(page.locator("#work")).toBeInViewport();
+  await expect(page.getByRole("region", { name: "Proof of our work." })).toBeInViewport();
   await page.waitForTimeout(500);
   await logo.click();
   await expect(page).toHaveURL("/");
@@ -162,7 +184,7 @@ test("desktop fixed navigation scrolls to homepage sections without changing rou
   const header = page.locator(".site-header");
   await page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Work" }).click();
   await expect(page).toHaveURL(/\/#work$/);
-  await expect(page.locator("#work")).toBeInViewport();
+  await expect(page.getByRole("region", { name: "Proof of our work." })).toBeInViewport();
   const headerTop = await header.evaluate((element) => element.getBoundingClientRect().top);
   expect(headerTop).toBe(0);
 });
@@ -234,6 +256,7 @@ test("contact form has accessible labels and validates required input", async ({
 });
 
 test("contact requires a service or a description of at least 30 characters", async ({ page }) => {
+  await page.route("**/api/contact", (route) => route.fulfill({ json: {} }));
   await page.goto("/#contact");
   await page.getByLabel("Name", { exact: true }).fill("Alex Example");
   await page.getByLabel("Mobile number", { exact: true }).fill("+91 9876543210");
@@ -307,7 +330,7 @@ test("public routes have unique metadata, valid schema, and crawlable links", as
   const descriptions = new Set<string>();
   const internalPaths = new Set<string>();
 
-  for (const route of publicRoutes) {
+  for (const [route, imagePath] of Object.entries(publicRouteImages)) {
     await page.goto(route);
     const expectedUrl = route === "/" ? productionOrigin : `${productionOrigin}${route}`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", expectedUrl);
@@ -328,9 +351,6 @@ test("public routes have unique metadata, valid schema, and crawlable links", as
     titles.add(title);
     descriptions.add(description ?? "");
 
-    const imagePath = route === "/work/hotel-sanwariya"
-      ? "/projects/hotel-sanwariya.png"
-      : route === "/work/blue-ribbon-bakery" ? "/projects/blue-ribbon-bakery.webp" : "/og-card.png";
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", `${productionOrigin}${imagePath}`);
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", `${productionOrigin}${imagePath}`);
 
@@ -389,14 +409,14 @@ test("public routes have unique metadata, valid schema, and crawlable links", as
     }));
   }
 
-  expect(titles.size).toBe(publicRoutes.length);
-  expect(descriptions.size).toBe(publicRoutes.length);
+  expect(titles.size).toBe(Object.keys(publicRouteImages).length);
+  expect(descriptions.size).toBe(Object.keys(publicRouteImages).length);
 
   const sitemapResponse = await request.get("/sitemap.xml");
   expect(sitemapResponse.ok()).toBe(true);
   const sitemap = await sitemapResponse.text();
   const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-  expect(sitemapUrls.sort()).toEqual(publicRoutes.map((route) => `${productionOrigin}${route}`).sort());
+  expect(sitemapUrls.sort()).toEqual(Object.keys(publicRouteImages).map((route) => `${productionOrigin}${route}`).sort());
   expect(sitemap).not.toContain("localhost");
 
   const robotsResponse = await request.get("/robots.txt");

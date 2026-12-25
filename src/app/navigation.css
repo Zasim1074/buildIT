@@ -61,3 +61,41 @@
     min-height: calc(100dvh - 72px);
   }
 }
+
+/* Scroll progress is painted at the top edge without changing navbar height. */
+.site-header .nav-scroll-progress {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1.5px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+.nav-scroll-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--red-bright), var(--blue));
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+}
+/* The globe occupies the space to the left of the original wordmark,
+   not a flex slot that moves the wordmark. Scale it within narrow gutters. */
+.site-header .brand {
+  position: relative;
+  --nav-gap: clamp(2px, calc(var(--brand-gutter, var(--brand-gutter-fallback, 48px)) - 20px), 16px);
+  --nav-orbit-size: clamp(10px, calc(var(--brand-gutter, var(--brand-gutter-fallback, 48px)) - var(--nav-gap) - 2px), 44px);
+}
+.nav-brand-globe {
+  position: absolute;
+  right: calc(100% + var(--nav-gap));
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .site-header .brand { --brand-gutter-fallback: 18px; }
+}

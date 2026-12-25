@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, CheckCircle2, ChevronDown, MessageCircle } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import { BrandSpinner } from "@/components/ui/BrandSpinner";
 import { founders, services } from "@/data/data";
 
 export function ContactForm() {
@@ -151,9 +152,10 @@ export function ContactForm() {
         className="submit-button"
         type="submit"
         disabled={sending}
+        aria-busy={sending}
       >
         {sending ? "Sending enquiry…" : "Send enquiry"}
-        <ArrowUpRight size={18} />
+        {sending ? <BrandSpinner size="inline" /> : <ArrowUpRight size={18} aria-hidden="true" />}
       </button>
       {noticeOpen && (
         <div className={`whatsapp-result ${emailStatus === "sent" ? "is-success" : "is-error"}`}>
