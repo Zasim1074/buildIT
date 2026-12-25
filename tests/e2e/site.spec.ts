@@ -123,6 +123,22 @@ test("a service card opens its details, and every card leaves the screen", async
   for (const card of await page.locator(".service-tile").all()) await expect(card).toBeInViewport();
 });
 
+test("contact text and form come in from both sides and go back", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.locator("html[data-hydrated]").waitFor();
+  const [text, form] = [page.locator(".contact-intro"), page.locator(".contact-form")];
+  const contact = await page.locator("#contact").evaluate((section) => section.getBoundingClientRect().top + window.scrollY);
+  const left = async (part: typeof text) => (await part.boundingBox())!.x;
+
+  await scrollTo(page, contact);
+  await expect(text).toHaveCSS("transform", "none");
+  const [textAt, formAt] = [await left(text), await left(form)];
+  await scrollTo(page, contact - page.viewportSize()!.height / 2);
+  await expect.poll(() => left(text)).toBeLessThan(textAt - 50);
+  await expect.poll(() => left(form)).toBeGreaterThan(formAt + 50);
+});
+
 test("nothing travels under reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
