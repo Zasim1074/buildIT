@@ -1,5 +1,5 @@
-/* The one light section: white running into orange, with ink on it. The words sit on the white side. */
-.contact-block{--color-copy:var(--color-bg);--color-muted:#625c58;--color-error:#b3261e;color-scheme:light;padding-block:clamp(48px,5vw,72px);background:#fff radial-gradient(115% 135% at 100% 100%,#ff6a1f,#ff9450 26%,#ffc89c 50%,#fff0e3 74%,#fff);color:var(--color-bg)}
+/* The one light section: 30% white, 40% blend, 30% orange. It runs across beside the form and down when stacked, so the words stay on white. */
+.contact-block{--color-copy:var(--color-bg);--color-muted:#625c58;--color-error:#b3261e;color-scheme:light;padding-block:clamp(48px,5vw,72px);background:linear-gradient(var(--run,180deg),#fff 30%,#ffecdc 37%,#ffbb88 50%,#ff8038 62%,#ff6a1f 70%);color:var(--color-bg)}
 .contact-block .accent{color:var(--color-red-fill)}
 .contact-block :focus-visible{outline-color:var(--color-bg)}
 .contact-route .contact-block{padding-top:clamp(128px,12vw,176px)}
@@ -11,6 +11,7 @@
 .contact-intro svg{flex:none;color:var(--color-red-fill)}
 /* Beside the form there is room for the steps to walk down, each one starting further in. */
 @media(min-width:1025px){
+  .contact-block{--run:105deg}
   .contact-intro ol{display:grid;gap:14px;margin-top:var(--spacing-6)}
   .contact-intro li:nth-child(2){margin-left:32px}
   .contact-intro li:nth-child(3){margin-left:64px}
