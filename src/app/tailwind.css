@@ -47,15 +47,9 @@
   --color-picture-line: rgba(20, 22, 31, .12);
   --color-shadow: rgba(38, 24, 44, .14);
 
-  /* The contact form: red glass from deep to bright, lit violet from the top right, with darker fields */
-  --color-form-deep: #b83530;
-  --color-form: #cd392f;
-  --color-form-bright: #ec4839;
-  --color-form-light: #c364c2;
-  --color-form-line: rgba(255, 255, 255, .3);
-  --color-field: rgba(7, 8, 11, .42);
-  --color-field-line: rgba(255, 255, 255, .42);
-  --color-placeholder: rgba(255, 255, 255, .76);
+  /* The contact form: the lines of its fields are dark enough to find (3:1 on white) */
+  --color-field: #f7f7fb;
+  --color-field-line: #868b9c;
 
   /* Messages */
   --color-success: #1b7a45;
