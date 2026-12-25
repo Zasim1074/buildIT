@@ -37,7 +37,7 @@ function Scene({ item: { service, examples }, index, at }: { item: Item; index: 
         {main && (
           <div className="scene-work" data-with={second ? "second" : phone ? "phone" : undefined}>
             <Link href={`/work/${main.slug}`} aria-label={`${main.title} case study`} className="hero-screen scene-screen" data-fly={index === 0 ? main.slug : undefined}><Image src={main.image} alt="" fill sizes="(max-width: 1024px) 92vw, 50vw" /></Link>
-            {second && <Link href={`/work/${second.slug}`} aria-label={`${second.title} case study`} className="hero-screen scene-second" data-fly={index === 0 ? second.slug : undefined}><Image src={second.image} alt="" fill sizes="(max-width: 1024px) 50vw, 26vw" /></Link>}
+            {second && <Link href={`/work/${second.slug}`} aria-label={`${second.title} case study`} className="hero-screen scene-second" data-fly={index === 0 ? second.slug : undefined}><Image src={second.image} alt="" fill sizes="50vw" /></Link>}
             {/* Same destination as the screen behind it, so keyboards and screen readers get one link, not two. */}
             {phone && <Link href={`/work/${main.slug}`} tabIndex={-1} aria-hidden="true" className="hero-screen hero-phone"><Image src={phone.src} alt="" fill sizes="200px" /></Link>}
           </div>
