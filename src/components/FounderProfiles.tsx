@@ -19,12 +19,13 @@ export function FounderProfiles() {
               src={founderPortraits[founder.id]}
               alt={founder.name}
               fill
+              loading="eager"
               sizes="(max-width: 700px) 100vw, (max-width: 1024px) 50vw, 420px"
               className="portrait-image"
             />
           </div>
           <div className="founder-text">
-            <h3>{founder.name}</h3>
+            <h2>{founder.name}</h2>
             <b>{founder.role}</b>
             <p>{founder.description}</p>
             <div className="founder-profile-links">

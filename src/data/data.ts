@@ -27,7 +27,7 @@ export const brand = {
 
 export const navigation = [
   { label: "Work", href: "#work" }, { label: "Services", href: "#services" },
-  { label: "About", href: "#about" }, { label: "Contact us", href: "#contact" },
+  { label: "About", href: "/about" }, { label: "Contact us", href: "#contact" },
 ];
 
 export const hero = {
@@ -159,10 +159,10 @@ const legacyServices: Service[] = [
 ];
 
 export const businessValues = [
-  { title:"Direct senior ownership", description:"The founders stay close to discovery, technical decisions, delivery and communication. Context does not disappear into account-management layers." },
-  { title:"Business before technology", description:"We begin with the operational or commercial outcome, then choose the smallest credible technical approach that can deliver it." },
-  { title:"Engineered for change", description:"Clear architecture, typed interfaces and documented decisions make the product easier to extend after the first release." },
-  { title:"Honest delivery", description:"Trade-offs, risks and progress stay visible. We do not manufacture certainty, metrics or theatre where evidence is still developing." },
+  { title:"You work with the founders", description:"We handle discovery, technical decisions, delivery and communication ourselves, so nothing gets lost in between." },
+  { title:"Business before technology", description:"We start with the result your business needs, then choose the simplest technical approach that can deliver it." },
+  { title:"Built to change", description:"Clear structure and documented decisions make your product easier to extend after the first release." },
+  { title:"Honest delivery", description:"You see the trade-offs, risks and progress as we go. If we don’t know something yet, we say so." },
 ];
 
 export const industries = [

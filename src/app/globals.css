@@ -5,8 +5,8 @@ html[data-hydrated]{scroll-behavior:smooth}
 body{display:flex;flex-direction:column;min-height:100svh;overflow-x:hidden;font-family:var(--font-sans),Arial,sans-serif;font-synthesis:none}
 main{flex:1}
 button,a{touch-action:manipulation}
-#services,#work,#about,#contact{scroll-margin-top:88px}
-@media(max-width:600px){#services,#work,#about,#contact{scroll-margin-top:72px}}
+#services,#work,#contact{scroll-margin-top:88px}
+@media(max-width:600px){#services,#work,#contact{scroll-margin-top:72px}}
 :focus-visible{outline:2px solid #fff;outline-offset:4px}
 .skip-link{position:fixed;z-index:1000;top:12px;left:12px;padding:10px 14px;background:var(--color-text);color:var(--color-bg);transform:translateY(-160%)}
 .skip-link:focus{transform:none}
@@ -27,7 +27,7 @@ main p,main li{font-size:var(--text-body);line-height:1.65}
 
 /* ---------- Sections ---------- */
 .section{position:relative;padding-block:var(--spacing-section);overflow-x:clip}
-.process-section,.faq-section{background:var(--color-band);border-block:1px solid var(--color-line)}
+.process-section,.values-section{background:var(--color-band);border-block:1px solid var(--color-line)}
 
 /* ---------- Pictures that travel between sections ---------- */
 main{position:relative}
@@ -87,12 +87,13 @@ main{position:relative}
 @media(max-width:680px){.home-process ol{display:grid;gap:var(--spacing-3);border:0}.home-process li{grid-template-columns:32px minmax(0,1fr);gap:6px 12px;padding:18px;background:var(--color-card);border:1px solid var(--color-line);border-radius:14px}.home-process li>span{color:var(--color-muted)}}
 @media(prefers-reduced-motion:no-preference){.process-steps[data-tracking] li:not([data-current])>*{color:#8b8d96}}
 
-/* ---------- Home: founders ---------- */
-.founders-section{isolation:isolate;overflow:clip;padding-block:clamp(64px,7vw,104px);background:radial-gradient(ellipse 50% 70% at 72% 40%,rgba(240,68,50,.2),transparent)}
-.founders-section::before{--turn:158deg;left:46%;top:-10px;width:max(56vw,760px);height:max(56vw,760px)}
+/* ---------- About ---------- */
+.founders-section{isolation:isolate;overflow:clip;position:relative;padding-block:calc(72px + clamp(40px,5vw,72px)) clamp(64px,7vw,104px);background:radial-gradient(ellipse 50% 70% at 72% 40%,rgba(240,68,50,.2),transparent)}
+.founders-section::before{--turn:158deg;left:46%;top:34px;width:max(56vw,760px);height:max(56vw,760px)}
 .founders-layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,2fr);gap:clamp(32px,4.4vw,72px)}
 .founders-intro{display:flex;flex-direction:column;justify-content:space-between;gap:var(--spacing-6)}
-.founders-intro h2{font-size:clamp(36px,4.6vw,68px)}
+.founders-intro h1{font-size:clamp(40px,4.6vw,68px)}
+.founders-intro .button{margin-top:var(--spacing-5)}
 .founders-statement{max-width:30em;color:var(--color-copy);font-size:clamp(17px,1.4vw,20px);line-height:1.55}
 .founder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .founder-grid article{display:flex;flex-direction:column;overflow:hidden;background:var(--color-card);border:1px solid var(--color-line);border-radius:var(--radius-card)}
@@ -101,14 +102,18 @@ main{position:relative}
 /* The photo melts into its card, so the name can sit on it and stay readable. */
 .portrait::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,var(--color-card) 88%)}
 .founder-text{position:relative;display:flex;flex:1;flex-direction:column;margin-top:-34px;padding:0 clamp(18px,1.8vw,26px) clamp(18px,1.6vw,24px)}
-.founder-text h3{font-size:clamp(24px,2.1vw,31px);font-weight:500;letter-spacing:-.04em}
+.founder-text h2{font-size:clamp(24px,2.1vw,31px);font-weight:500;letter-spacing:-.04em}
 .founder-text b{margin:var(--spacing-1) 0 var(--spacing-3);font-size:14px;font-weight:600;color:var(--color-red)}
 .founder-text p{color:var(--color-copy);line-height:1.55}
 .founder-profile-links{display:flex;flex-wrap:wrap;gap:var(--spacing-2);margin-top:auto;padding-top:var(--spacing-4)}
 .founder-profile-links a{display:inline-flex;align-items:center;gap:var(--spacing-2);min-height:44px;padding:0 18px;border:1px solid var(--color-line);border-radius:var(--radius-pill);font-size:14px;font-weight:600;transition:background-color var(--hover),border-color var(--hover)}
 .founder-profile-links a:hover{background:var(--color-red-fill);border-color:var(--color-red-fill);color:#fff}
-@media(max-width:1024px){.founders-layout{grid-template-columns:minmax(0,1fr)}.founders-section::before{--turn:5deg;left:auto;right:-54vw;top:-62vw;width:88vw;height:88vw}}
+@media(max-width:1024px){.founders-layout{grid-template-columns:minmax(0,1fr)}.founders-section::before{--turn:5deg;left:auto;right:-54vw;top:calc(72px - 62vw);width:88vw;height:88vw}}
 @media(max-width:700px){.founder-grid{grid-template-columns:minmax(0,1fr)}.portrait{aspect-ratio:1.25}}
+.values-list{border-top:1px solid var(--color-line)}
+.values-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--spacing-2) var(--spacing-6);padding-block:var(--spacing-5);border-bottom:1px solid var(--color-line)}
+.values-list p{color:var(--color-copy)}
+@media(max-width:700px){.values-list li{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Home: FAQ ---------- */
 .faq-layout{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:var(--spacing-6) 10%;align-items:start}

@@ -17,7 +17,7 @@ export function Footer() {
         <div>
           <span className="footer-label">Navigate</span>
           {navigation.map((item) => (
-            <Link key={item.href} href={item.href === "#contact" ? "/contact" : `/${item.href}`}>
+            <Link key={item.href} href={item.href === "#contact" ? "/contact" : item.href.replace("#", "/#")}>
               {item.label}
             </Link>
           ))}

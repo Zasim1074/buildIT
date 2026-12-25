@@ -5,6 +5,7 @@ const publicRouteImages = {
   "/": "/og-card.png",
   "/services": "/og-card.png",
   "/work": "/og-card.png",
+  "/about": "/og-card.png",
   "/contact": "/og-card.png",
   "/work/trackhire": "/projects/trackhire-jobs.webp",
   "/work/llm-reliability-lab": "/projects/llm-reliability-lab/page.webp",
@@ -85,8 +86,6 @@ test("every travelling picture ends in its last section", async ({ page }) => {
   await scrollTo(page, 100_000);
   await expect(page.locator(".flight").filter({ visible: true })).toHaveCount(0);
   await expect(page.locator(".scenes [data-away]")).toHaveCount(0);
-  // The founders stay where they are.
-  await expect(page.locator(".portrait[data-fly]")).toHaveCount(0);
 });
 
 test("service demos work, and tabbing back to a covered service shows it", async ({ page }) => {
@@ -150,7 +149,7 @@ test("process steps track the scroll position", async ({ page }) => {
 
 test("every reveal is readable with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const route of ["/", "/services", "/work", "/work/trackhire"]) {
+  for (const route of ["/", "/services", "/work", "/about", "/work/trackhire"]) {
     await page.goto(route);
     const hidden = await page.locator("[data-reveal]").evaluateAll((elements) =>
       elements.filter((element) => getComputedStyle(element).opacity !== "1" || getComputedStyle(element).transform !== "none").length);
@@ -252,7 +251,7 @@ test("desktop fixed navigation scrolls to homepage sections without changing rou
 });
 
 test("primary routes render headings without horizontal overflow", async ({ page }) => {
-  for (const route of ["/", "/services", "/work", "/contact"]) {
+  for (const route of ["/", "/services", "/work", "/about", "/contact"]) {
     await page.goto(route);
     await expect(page.locator("h1, h2").first()).toBeVisible();
     const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
@@ -403,13 +402,26 @@ test("contact API needs a way to reply", async ({ request }, testInfo) => {
   expect((await request.post("/api/contact", { data: { ...data, phone: "abc" }, headers })).status()).toBe(400);
 });
 
-test("homepage follows the agreed order and introduces both founders", async ({ page }) => {
+test("homepage follows the agreed order", async ({ page }) => {
   await page.goto("/");
   const order = await page.locator("main > section, main > div").evaluateAll((sections) =>
     sections.map((section) => section.className.match(/hero|services|work|process|founders|faq|contact/)?.[0]));
-  expect(order).toEqual(["hero", "work", "services", "process", "founders", "faq", "contact"]);
-  await expect(page.locator("#about").getByRole("heading", { level: 3 })).toHaveText(["Jaseem Quraishi", "Dhruv Moses Vats"]);
+  expect(order).toEqual(["hero", "work", "services", "process", "faq", "contact"]);
   await expect(page.locator(".scene h3")).toHaveText(["Business websites", "SaaS products", "Backend systems", "Redesigns", "Custom software", "Mobile apps"]);
+});
+
+test("the menu and footer open the About page, which introduces both founders", async ({ page }) => {
+  await page.goto("/");
+  const compact = page.getByRole("button", { name: "Open navigation" });
+  if (await compact.isVisible()) await compact.click();
+  await page.getByRole("banner").getByRole("link", { name: "About", exact: true }).click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Know us before you work with us.");
+  await expect(page.locator(".founder-grid").getByRole("heading", { level: 2 })).toHaveText(["Jaseem Quraishi", "Dhruv Moses Vats"]);
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "About", exact: true })).toHaveAttribute("href", "/about");
+  // The founders' photos never move.
+  await expect(page.locator(".portrait")).toHaveCount(2);
+  await expect(page.locator(".portrait[data-fly], [data-reveal] .portrait")).toHaveCount(0);
 });
 
 test("footer contact links call both founders at their published numbers", async ({ page }) => {

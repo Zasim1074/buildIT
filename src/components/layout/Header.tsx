@@ -16,7 +16,7 @@ export function Header() {
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
   const SectionLink = pathname === "/" ? "a" : Link;
-  const sectionHref = (hash: string) => pathname === "/" ? hash : hash === "#contact" ? "/contact" : `/${hash}`;
+  const sectionHref = (href: string) => pathname === "/" ? href : href === "#contact" ? "/contact" : href.replace("#", "/#");
   const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== "/") return;
     event.preventDefault();
@@ -78,7 +78,10 @@ export function Header() {
       <Container className="header-inner">
       <Logo onClick={handleLogoClick} />
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {navigation.map((item) => <SectionLink key={item.href} href={sectionHref(item.href)}>{item.label}</SectionLink>)}
+          {navigation.map((item) => {
+            const NavLink = item.href.startsWith("#") ? SectionLink : Link;
+            return <NavLink key={item.href} href={sectionHref(item.href)} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</NavLink>;
+          })}
           <SectionLink className="nav-cta" href={sectionHref("#contact")}>Discuss your project</SectionLink>
         </nav>
         <button
@@ -95,16 +98,20 @@ export function Header() {
       </Container>
       {open && (
         <nav id="mobile-menu" className="mobile-nav" aria-label="Mobile navigation">
-          {navigation.map((item, index) => (
-            <SectionLink
-              ref={index === 0 ? firstLinkRef : undefined}
-              key={item.href}
-              href={sectionHref(item.href)}
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </SectionLink>
-          ))}
+          {navigation.map((item, index) => {
+            const NavLink = item.href.startsWith("#") ? SectionLink : Link;
+            return (
+              <NavLink
+                ref={index === 0 ? firstLinkRef : undefined}
+                key={item.href}
+                href={sectionHref(item.href)}
+                aria-current={pathname === item.href ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </NavLink>
+            );
+          })}
         </nav>
       )}
     </header>

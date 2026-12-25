@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { FounderProfiles } from "@/components/FounderProfiles";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ContactBlock } from "@/components/sections/ContactBlock";
 import { Container } from "@/components/ui/Container";
@@ -11,7 +10,7 @@ import { ProjectGallery } from "@/components/motion/ProjectGallery";
 import { Reveal } from "@/components/motion/Reveal";
 import { ServiceScenes } from "@/components/motion/ServiceScenes";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { about, faqs, hero, services, projects } from "@/data/data";
+import { faqs, hero, services, projects } from "@/data/data";
 import type { ProjectSlug, Service } from "@/types";
 import { absoluteUrl } from "@/config/seo";
 import { pageSeo } from "@/config/seo-content";
@@ -46,13 +45,6 @@ export default function Home() {
       <ServiceScenes items={[...shown, ...services.filter(service => !shown.includes(service))].map(service => ({ service, examples: shownBy(service) }))} />
     </section>
     <section className="section process-section"><Container className="home-process"><Reveal><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
-    <section className="section founders-section" id="about" aria-labelledby="about-heading">
-      <Container className="founders-layout">
-        <Reveal className="founders-intro"><h2 id="about-heading"><span className="accent">Know us</span> before you work with us.</h2><p className="founders-statement">{about}</p></Reveal>
-        {/* No Reveal here: the portraits never move. */}
-        <FounderProfiles />
-      </Container>
-    </section>
     <section className="section faq-section" aria-labelledby="faq-heading">
       <Container className="faq-layout">
         <Reveal><h2 id="faq-heading">Before you <span className="accent">ask.</span></h2></Reveal>
