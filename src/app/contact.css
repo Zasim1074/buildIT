@@ -1,13 +1,15 @@
-/* The one red section. Everything on it is white or a pale tint: black does not reach enough contrast on the deep red. */
-.contact-block{--color-copy:var(--color-white);padding-block:clamp(48px,5vw,72px);background:var(--gradient-contact);color:var(--color-white)}
-.contact-block .accent{color:var(--color-contact-accent)}
+/* The closing scene: same near-black and ribbons as the rest, with the strongest red light of the site behind the form. */
+.contact-block{position:relative;isolation:isolate;overflow:clip;padding-block:clamp(48px,5vw,72px);border-top:1px solid var(--color-line);background:radial-gradient(ellipse 58% 82% at 74% 58%,color-mix(in srgb,var(--color-primary) 46%,transparent),transparent),var(--color-bg-red)}
+/* The gap beside the form sits a little further right than the one in the service scenes. */
+.contact-block::after{margin-left:3.2vw}
+.contact-route .contact-block::before,.contact-route .contact-block::after{margin-top:72px}
 .contact-route .contact-block{padding-top:clamp(128px,12vw,176px)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
 .contact-grid :is(h1,h2){max-width:600px;margin:0 0 var(--spacing-5);text-wrap:balance}
 .contact-grid p{max-width:480px;color:var(--color-copy)}
 .contact-intro ol{display:flex;flex-wrap:wrap;gap:var(--spacing-2) 12px;list-style:none;font-size:clamp(18px,1.45vw,21px);line-height:1.45;font-weight:500}
 .contact-intro li{display:flex;align-items:center;gap:12px}
-.contact-intro svg{flex:none;color:var(--color-contact-accent)}
+.contact-intro svg{flex:none;color:var(--color-primary-bright)}
 /* Beside the form there is room for the steps to walk down, each one starting further in. */
 @media(min-width:1025px){
   .contact-intro ol{display:grid;gap:14px;margin-top:var(--spacing-6)}
@@ -21,27 +23,25 @@
 
 /* ---------- Form ---------- */
 .contact-form,.form-reply{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--spacing-4)}
-.contact-form{padding:clamp(18px,2vw,28px);background:var(--color-contact-card);border:1px solid var(--color-contact-card-line);border-radius:var(--radius-card);box-shadow:0 24px 60px rgba(74,8,9,.2)}
+.contact-form{padding:clamp(18px,2vw,28px);background:var(--color-surface);border:1px solid var(--color-card-line);border-radius:var(--radius-card);box-shadow:0 40px 90px rgba(0,0,0,.5)}
 .contact-form label{position:relative;display:flex;flex-direction:column;gap:var(--spacing-2);font-size:14px;font-weight:600}
-.contact-form :is(input,select,textarea){min-height:50px;padding:12px 14px;background-color:var(--color-contact-field);border:1px solid var(--color-contact-field-line);border-radius:var(--radius-field);color:var(--color-white);font-size:16px;font-weight:400;line-height:1.4;transition:border-color var(--hover),box-shadow var(--hover)}
+.contact-form :is(input,select,textarea){min-height:50px;padding:12px 14px;background-color:var(--color-field);border:1px solid var(--color-field-line);border-radius:var(--radius-field);color:var(--color-white);font-size:16px;font-weight:400;line-height:1.4;transition:border-color var(--hover),box-shadow var(--hover)}
 .contact-form textarea{min-height:88px;resize:vertical}
 /* Name and the service share a row, and so do the optional details and the button until the details are opened. */
 .contact-form>:not(label:nth-of-type(-n+2),.form-details,.submit-button),.form-details[open]{grid-column:1/-1}
-.contact-form select{padding-right:40px;appearance:none;line-height:1.5;background:var(--color-contact-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
+.contact-form select{padding-right:40px;appearance:none;line-height:1.5;background:var(--color-field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
 /* The open list is white, drawn by the browser. */
 .contact-form option{color:var(--color-bg)}
-.contact-form ::placeholder{color:var(--color-contact-placeholder);font-weight:400;opacity:1}
-.contact-form [aria-invalid]{border-color:var(--color-contact-error)}
-.contact-form :is(input,select,textarea):focus{border-color:var(--color-white);box-shadow:0 0 0 3px rgba(255,255,255,.22);outline:0}
-.contact-form .field-error{max-width:520px;margin:-8px 0 0;color:var(--color-contact-error);font-size:14px}
+.contact-form ::placeholder{color:var(--color-muted);font-weight:400;opacity:1}
+.contact-form [aria-invalid]{border-color:var(--color-error)}
+.contact-form :is(input,select,textarea):focus{border-color:var(--color-white);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-secondary) 60%,transparent);outline:0}
+.contact-form .field-error{max-width:520px;margin:-8px 0 0;color:var(--color-error);font-size:14px}
 .form-reply{min-width:0}
 .form-reply legend{margin-bottom:var(--spacing-2);font-size:14px}
 .form-reply .field-error{margin-top:var(--spacing-2)}
 .form-details summary{display:flex;align-items:center;width:fit-content;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:var(--color-muted);text-underline-offset:5px}
 .form-details label{margin-top:var(--spacing-3)}
 .form-details label+label{margin-top:var(--spacing-4)}
-.contact-form .submit-button{background:var(--color-contact-button);border-color:var(--color-contact-button);color:var(--color-bg);box-shadow:none}
-.contact-form .submit-button:hover{background:var(--color-white)}
 .submit-button{display:flex;align-items:center;justify-content:center;align-self:center;justify-self:end;cursor:pointer}
 @media(min-width:601px){.form-details[open]+.submit-button{grid-column:2}}
 .submit-button:disabled{opacity:.55}

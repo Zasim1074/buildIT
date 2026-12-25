@@ -100,12 +100,17 @@ main{position:relative}
 @media(max-width:700px){.values-list li{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Home: FAQ ---------- */
-/* The questions are the lit section: a lighter base with the red and the blue shining in from two corners. */
-.faq-section{background:radial-gradient(ellipse 62% 84% at 0 100%,color-mix(in srgb,var(--color-primary) 34%,transparent),transparent),radial-gradient(ellipse 62% 90% at 100% 0,color-mix(in srgb,var(--color-secondary) 46%,transparent),transparent),var(--color-bg-lit)}
+/* Built like the service scenes above it: near-black, lit blue behind the list, the ribbons running through the gap and over the list's top edge. */
+.faq-section{isolation:isolate;overflow:clip;border-top:1px solid var(--color-line);background:radial-gradient(ellipse 52% 72% at 72% 52%,color-mix(in srgb,var(--color-secondary) 38%,transparent),transparent),var(--color-bg-blue)}
+@media(min-width:1025px){
+  .faq-section::before{--turn:120deg;left:40vw;top:-1vw;width:72vw;height:72vw}
+  .faq-section::after{--turn:64deg;left:34vw;top:-5vw;width:66vw;height:66vw}
+}
 .faq-layout{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:var(--spacing-6) 10%;align-items:start}
 .faq-intro p{max-width:36ch;margin-block:var(--spacing-4) var(--spacing-5);color:var(--color-copy)}
-.faq-list details{border-top:1px solid var(--color-line)}
-.faq-list details:last-child{border-bottom:1px solid var(--color-line)}
+.faq-intro .button{white-space:nowrap}
+.faq-list{padding:var(--spacing-2) clamp(18px,2.2vw,32px);background:var(--color-surface);border:1px solid var(--color-card-line);border-radius:var(--radius-card)}
+.faq-list details+details{border-top:1px solid var(--color-line)}
 .faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-5);min-height:72px;font-size:18px;font-weight:500;cursor:pointer;list-style:none}
 .faq-list summary::-webkit-details-marker{display:none}
 .faq-list summary svg{flex:none;color:var(--color-muted);transition:transform var(--hover) var(--ease-brand)}

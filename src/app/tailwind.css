@@ -28,7 +28,6 @@
   --color-bg-red: #0b080c;
   --color-bg-blue: #090b13;
   --color-band: #10121a;
-  --color-bg-lit: #1f2435;
   --color-surface: #11141c;
   --color-card: #141720;
 
@@ -41,19 +40,9 @@
   --color-card-line: rgba(255, 255, 255, .1);
   --color-picture-line: rgba(255, 255, 255, .14);
 
-  /* Contact section: deep red running into the primary red, with a plum glow at the top right. */
-  --color-contact-from: #851c1b;
-  --color-contact-via: #c72c24;
-  --color-contact-glow: rgba(168, 75, 153, .42);
-  --gradient-contact: radial-gradient(ellipse at 84% 8%, var(--color-contact-glow), transparent 42%), linear-gradient(125deg, var(--color-contact-from), var(--color-contact-via) 48%, var(--color-primary));
-  --color-contact-accent: #ffc4b8;
-  --color-contact-card: rgba(75, 12, 16, .2);
-  --color-contact-card-line: rgba(255, 255, 255, .3);
-  --color-contact-field: rgba(45, 9, 13, .48);
-  --color-contact-field-line: rgba(255, 255, 255, .55);
-  --color-contact-placeholder: #e9cfc9;
-  --color-contact-error: #ffe4e0;
-  --color-contact-button: #fff7f3;
+  /* Form fields */
+  --color-field: #0c0e14;
+  --color-field-line: #6d7180;
 
   /* Messages */
   --color-success: #7bdfa4;

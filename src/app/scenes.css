@@ -3,13 +3,13 @@
 .scene{position:relative;isolation:isolate;display:grid;gap:var(--spacing-6);overflow:hidden;padding:var(--spacing-7) var(--gutter) 0;border-top:1px solid var(--color-line);background:radial-gradient(ellipse 46% 56% at 78% 64%,color-mix(in srgb,var(--color-primary) 24%,transparent),transparent),var(--color-bg-red);transform-origin:50% 0}
 /* Every other scene is lit blue. The ribbons run through the gap beside the picture (it starts near 48vw) and over its top edge. */
 .scenes>li:nth-child(even) .scene{background:radial-gradient(ellipse 48% 58% at 74% 50%,color-mix(in srgb,var(--color-secondary) 24%,transparent),transparent),var(--color-bg-blue)}
-.scene::before{--turn:158deg;left:27vw;top:-1vw;width:72vw;height:72vw}
-.scene::after{--turn:240deg;left:12.6vw;top:-17vw;width:36vw;height:62vw}
+.scene::before,.contact-block::before{--turn:158deg;left:27vw;top:-1vw;width:72vw;height:72vw}
+.scene::after,.contact-block::after{--turn:240deg;left:12.6vw;top:-17vw;width:36vw;height:62vw}
 .scenes>li:nth-child(even) .scene::before{--turn:120deg;left:46vw}
 .scenes>li:nth-child(even) .scene::after{--turn:64deg;left:40vw;top:-5vw;width:66vw;height:66vw}
 @media(max-width:1024px){
-  .scene::after{content:none}
-  .scenes>li:nth-child(n) .scene::before{--turn:5deg;left:auto;right:-54vw;top:-62vw;width:88vw;height:88vw}
+  .scene::after,.faq-section::after,.contact-block::after{content:none}
+  .scenes>li:nth-child(n) .scene::before,.faq-section::before,.contact-block::before{--turn:5deg;left:auto;right:-54vw;top:-62vw;width:88vw;height:88vw}
 }
 /* Same edges as .container. */
 .scenes{--gutter:max(48px,calc((100vw - 1320px)/2))}
