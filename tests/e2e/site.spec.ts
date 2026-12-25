@@ -192,6 +192,21 @@ test("every reveal is readable with reduced motion", async ({ page }) => {
   }
 });
 
+test("services page opens one service at a time and carries it to the form", async ({ page }) => {
+  await page.goto("/services#redesigns");
+  const panel = page.getByRole("tabpanel");
+  await expect(panel).toHaveCount(1);
+  await expect(panel).toHaveAccessibleName(/Redesigns/);
+  await expect(panel).toBeInViewport();
+  await page.getByRole("tab", { name: /Redesigns/ }).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("tab", { name: /Custom software/ })).toBeFocused();
+  await expect(panel.getByRole("heading", { level: 2 })).toHaveText("Custom Software Development");
+  await expect(page).toHaveURL(/#custom-software$/);
+  await panel.getByRole("link", { name: "Discuss this service" }).click();
+  await expect(page.getByRole("button", { name: /What do you need/ })).toHaveText("Custom Software Development");
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("content stays readable and nothing is pinned", async ({ page }) => {
@@ -199,6 +214,8 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     for (const block of await page.locator("[data-reveal]").all()) await expect(block).toHaveCSS("opacity", "1");
     await expect(page.locator(".gallery-stage")).toHaveCSS("position", "static");
+    await page.goto("/services");
+    for (const service of await page.locator(".desk-panel").all()) await expect(service).toBeVisible();
   });
 });
 

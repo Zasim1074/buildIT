@@ -301,3 +301,6 @@ export const homeServiceDetails: Service[] = [
 
 export const services: Service[] = [saasService, ...homeServiceDetails, ...legacyServices.filter(service => ["custom-software", "mobile-applications", "api-backend-development"].includes(service.slug))];
 export const allServices: Service[] = [...services, ...legacyServices.filter(service => !services.some(current => current.slug === service.slug))];
+
+/** Each project's picture stands for the first service it is listed under, and only that one. */
+export const shownBy = (service: Service) => projects.filter((item) => services.find((other) => other.relatedProjectSlugs.includes(item.slug)) === service);

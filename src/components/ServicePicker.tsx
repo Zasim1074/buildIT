@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
 type ServicePickerProps = { options: string[]; none: string; invalid: { "aria-invalid"?: boolean; "aria-describedby"?: string }; children?: ReactNode };
 
@@ -9,12 +9,22 @@ export function ServicePicker({ options, none, invalid, children }: ServicePicke
   const [open, setOpen] = useState(false);
   const [chosen, setChosen] = useState<string[]>([]);
   // "Not sure yet" and real services rule each other out.
-  const change = (option: string, checked: boolean) => setChosen(
-    !checked ? chosen.filter((item) => item !== option) : option === none ? [none] : [...chosen.filter((item) => item !== none), option],
-  );
+  const change = useCallback((option: string, checked: boolean) => setChosen((chosen) =>
+    !checked ? chosen.filter((item) => item !== option) : option === none ? [none] : [...chosen.filter((item) => item !== none && item !== option), option],
+  ), [none]);
   const field = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
+
+  // A "Discuss this service" button on the same page ticks its service here.
+  useEffect(() => {
+    const pick = (event: MouseEvent) => {
+      const service = (event.target as Element).closest<HTMLElement>("[data-service]")?.dataset.service;
+      if (service) change(service, true);
+    };
+    document.addEventListener("click", pick);
+    return () => document.removeEventListener("click", pick);
+  }, [change]);
 
   useEffect(() => {
     if (!open) return;

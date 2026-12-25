@@ -8,16 +8,14 @@ import { ProjectGallery } from "@/components/motion/ProjectGallery";
 import { Reveal } from "@/components/motion/Reveal";
 import { ServiceRing } from "@/components/motion/ServiceRing";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqs, hero, services, projects } from "@/data/data";
-import type { ProjectSlug, Service } from "@/types";
+import { faqs, hero, services, projects, shownBy } from "@/data/data";
+import type { ProjectSlug } from "@/types";
 import { absoluteUrl } from "@/config/seo";
 import { pageSeo } from "@/config/seo-content";
 import { webPageSchema, websiteSchema } from "@/lib/structured-data";
 
 const project = (slug: ProjectSlug) => projects.find((item) => item.slug === slug)!;
 
-// Each project's picture lands on the first service it is listed under in data.ts, and only there: it is one picture.
-const shownBy = (service: Service) => projects.filter((item) => services.find((other) => other.relatedProjectSlugs.includes(item.slug)) === service);
 // Services with real work to show come first, the one with most examples leading.
 const shown = services.filter((service) => shownBy(service).length).sort((a, b) => shownBy(b).length - shownBy(a).length);
 
