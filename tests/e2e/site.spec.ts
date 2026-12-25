@@ -242,8 +242,15 @@ test("project showcase pins on desktop and swipes elsewhere", async ({ page }, t
     }
   } else {
     await gallery.scrollIntoViewIfNeeded();
+    const next = gallery.getByRole("button", { name: "Next project" });
+    const previous = gallery.getByRole("button", { name: "Previous project" });
+    await expect(previous).toHaveAttribute("aria-disabled", "true");
+    await next.click();
+    await expect(cards.nth(1)).toBeInViewport({ ratio: 0.9 });
+    await expect(previous).toHaveAttribute("aria-disabled", "false");
     await track.evaluate((element) => element.scrollTo({ left: element.scrollWidth, behavior: "instant" }));
     await expect(cards.last()).toBeInViewport({ ratio: 0.5 });
+    await expect(next).toHaveAttribute("aria-disabled", "true");
   }
   await expect.poll(() => cards.locator("img").evaluateAll((images) =>
     images.every((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0),

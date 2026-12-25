@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { pinQuery } from "@/components/motion/ProjectGallery";
 
 // Two elements with the same data-fly are two stops of one picture. Between them a copy travels,
 // placed only by scroll position, so scrolling up plays it backwards. Without JavaScript or with
@@ -9,11 +10,11 @@ import { useEffect, useRef } from "react";
 // Back to front, matching how the screens overlap in the opening and in the deck.
 const paintOrder = ["blue-ribbon-bakery", "trackhire", "hotel-sanwariya", "llm-reliability-lab", "phone"];
 // A picture leaves once its centre is above `leave`, and has landed once the next stop's centre is above `land` (shares of the screen).
-// On upright screens it leaves later, so there is time to swipe through the cards.
-const leave = () => window.innerWidth > window.innerHeight ? 0.45 : 0.2;
+// Where the projects are a row to swipe it leaves later, so there is time for that.
+const leave = () => window.matchMedia(pinQuery).matches ? 0.45 : 0.2;
 const land = 0.58;
 // Stops further apart than this many screens stay put. Less on upright screens, where a picture has no free lane beside the text.
-const reach = () => window.innerWidth > window.innerHeight ? 2.4 : 1.2;
+const reach = () => window.innerWidth > window.innerHeight ? 2.4 : 1.3;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -142,13 +143,14 @@ export function Flights() {
     // Any change of layout can add, hide or move stops: a new width, or a service opened on a phone.
     const observer = new ResizeObserver(collect);
     observer.observe(document.body);
-    window.addEventListener("scroll", request, { passive: true });
+    // Capture also hears the row of projects being swiped.
+    window.addEventListener("scroll", request, { passive: true, capture: true });
     window.addEventListener("resize", request);
     motionAllowed.addEventListener("change", collect);
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("scroll", request);
+      window.removeEventListener("scroll", request, { capture: true });
       window.removeEventListener("resize", request);
       motionAllowed.removeEventListener("change", collect);
       reset();

@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, useInView, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent } from "react";
 import { ProjectVisual } from "@/components/ui/ProjectVisual";
 import type { Project } from "@/types";
 
 // Keep in step with the pinned block in gallery.css, which sets the section height before hydration.
-const pinQuery = "(min-width: 1024px) and (min-height: 640px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+export const pinQuery = "(min-width: 1024px) and (min-height: 640px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => t * t * (3 - 2 * t);
 
@@ -58,6 +58,7 @@ function Card({ project, index, count, at, pinned, active, near, onFocus }: Card
 
 export function ProjectGallery({ projects }: { projects: Project[] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLUListElement>(null);
   const [pinned, setPinned] = useState(false);
   const [active, setActive] = useState(0);
   const last = projects.length - 1;
@@ -82,6 +83,13 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
   });
   useMotionValueEvent(at, "change", (value) => setActive(Math.round(value)));
 
+  const { scrollXProgress: swiped } = useScroll({ container: track });
+  const share = useTransform(swiped, (value) => (value * last + 1) / projects.length);
+  const [end, setEnd] = useState<"first" | "last" | null>("first");
+  useMotionValueEvent(swiped, "change", (value) => setEnd(value < 0.01 ? "first" : value > 0.99 ? "last" : null));
+  // One card further, and the track snaps to it.
+  const step = (direction: number) => track.current?.scrollBy({ left: direction * track.current.children[0].clientWidth });
+
   const show = (index: number) => {
     const section = ref.current;
     if (!section) return;
@@ -103,12 +111,17 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
           <h2 id="work-heading"><span className="accent">Proof</span> of our work.</h2>
           <Link className="section-link" href="/work">View all work <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
-        <ul className="gallery-track">
+        <ul className="gallery-track" ref={track}>
           {projects.map((project, index) => (
             <Card key={project.slug} project={project} index={index} count={projects.length} at={at} pinned={pinned} active={index === active} near={near} onFocus={bringIntoView(index)} />
           ))}
         </ul>
-        <div className="gallery-rail" aria-hidden="true"><motion.i style={{ scaleX: smooth }} /></div>
+        <div className="gallery-rail" aria-hidden="true"><motion.i style={{ scaleX: pinned ? smooth : share }} /></div>
+        {/* aria-disabled, not disabled: at the last project the button keeps its focus, and a press does nothing. */}
+        <div className="gallery-arrows">
+          <button type="button" aria-label="Previous project" aria-disabled={end === "first"} onClick={() => step(-1)}><ArrowLeft size={20} aria-hidden="true" /></button>
+          <button type="button" aria-label="Next project" aria-disabled={end === "last"} onClick={() => step(1)}><ArrowRight size={20} aria-hidden="true" /></button>
+        </div>
       </div>
     </div>
   );
