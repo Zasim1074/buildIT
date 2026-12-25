@@ -64,7 +64,7 @@ export function ProcessSteps() {
           <ol>
             {processSteps.map(([title, copy, need], index) => (
               <li key={title} data-current={index === current || undefined}>
-                <h3><button type="button" aria-current={index === current ? "step" : undefined} onClick={() => show(index, "smooth")} onFocus={(event) => event.currentTarget.matches(":focus-visible") && show(index, "instant")}>{title}</button></h3>
+                <h2><button type="button" aria-current={index === current ? "step" : undefined} onClick={() => show(index, "smooth")} onFocus={(event) => event.currentTarget.matches(":focus-visible") && show(index, "instant")}>{title}</button></h2>
                 <div className="process-copy"><div><p>{copy}</p><p><span>From you:</span> {need}</p></div></div>
               </li>
             ))}

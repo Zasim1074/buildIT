@@ -5,7 +5,6 @@ import { ContactBlock } from "@/components/sections/ContactBlock";
 import { Container } from "@/components/ui/Container";
 import { Flights } from "@/components/motion/Flights";
 import { HeroWork } from "@/components/motion/HeroWork";
-import { ProcessSteps } from "@/components/motion/ProcessSteps";
 import { ProjectGallery } from "@/components/motion/ProjectGallery";
 import { Reveal } from "@/components/motion/Reveal";
 import { ServiceScenes } from "@/components/motion/ServiceScenes";
@@ -44,10 +43,13 @@ export default function Home() {
       </Container>
       <ServiceScenes items={[...shown, ...services.filter(service => !shown.includes(service))].map(service => ({ service, examples: shownBy(service) }))} />
     </section>
-    <section className="section process-section"><Container><Reveal className="services-intro"><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>
     <section className="section faq-section" aria-labelledby="faq-heading">
       <Container className="faq-layout">
-        <Reveal><h2 id="faq-heading">Before you <span className="accent">ask.</span></h2></Reveal>
+        <Reveal className="faq-intro">
+          <h2 id="faq-heading">Before you <span className="accent">ask.</span></h2>
+          <p>See how a project goes, step by step, from the first problem to the live page.</p>
+          <ButtonLink href="/process" variant="ghost">How we come up with a solution</ButtonLink>
+        </Reveal>
         <Reveal className="faq-list">
           {faqs.map(({ question, answer }) => (
             <details key={question}>

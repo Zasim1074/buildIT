@@ -101,6 +101,7 @@ main{position:relative}
 
 /* ---------- Home: FAQ ---------- */
 .faq-layout{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:var(--spacing-6) 10%;align-items:start}
+.faq-intro p{max-width:36ch;margin-block:var(--spacing-4) var(--spacing-5);color:var(--color-copy)}
 .faq-list details{border-top:1px solid var(--color-line)}
 .faq-list details:last-child{border-bottom:1px solid var(--color-line)}
 .faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:var(--spacing-5);min-height:72px;font-size:18px;font-weight:500;cursor:pointer;list-style:none}

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { BreadcrumbItem } from "@/lib/structured-data";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Container } from "./Container";
@@ -7,7 +8,7 @@ export function PageHero({
   copy,
   breadcrumbs,
 }: {
-  title: string;
+  title: ReactNode;
   copy: string;
   breadcrumbs?: BreadcrumbItem[];
 }) {

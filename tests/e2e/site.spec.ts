@@ -5,6 +5,7 @@ const publicRouteImages = {
   "/": "/og-card.png",
   "/services": "/og-card.png",
   "/work": "/og-card.png",
+  "/process": "/og-card.png",
   "/about": "/og-card.png",
   "/contact": "/og-card.png",
   "/work/trackhire": "/projects/trackhire-jobs.webp",
@@ -140,7 +141,7 @@ test("header hides on scroll down and returns on scroll up", async ({ page }) =>
 
 test("process steps track the scroll position", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/");
+  await page.goto("/process");
   const steps = page.locator(".process-steps li");
   await page.locator(".process-steps").evaluate((element) => window.scrollTo({ top: element.getBoundingClientRect().bottom + window.scrollY - window.innerHeight, behavior: "instant" }));
   await expect(steps.last()).toHaveAttribute("data-current", "true");
@@ -149,7 +150,7 @@ test("process steps track the scroll position", async ({ page }) => {
 
 test("every reveal is readable with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  for (const route of ["/", "/services", "/work", "/about", "/work/trackhire"]) {
+  for (const route of ["/", "/services", "/work", "/process", "/about", "/work/trackhire"]) {
     await page.goto(route);
     const hidden = await page.locator("[data-reveal]").evaluateAll((elements) =>
       elements.filter((element) => getComputedStyle(element).opacity !== "1" || getComputedStyle(element).transform !== "none").length);
@@ -277,7 +278,7 @@ test("desktop fixed navigation scrolls to homepage sections without changing rou
 });
 
 test("primary routes render headings without horizontal overflow", async ({ page }) => {
-  for (const route of ["/", "/services", "/work", "/about", "/contact"]) {
+  for (const route of ["/", "/services", "/work", "/process", "/about", "/contact"]) {
     await page.goto(route);
     await expect(page.locator("h1, h2").first()).toBeVisible();
     const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
@@ -432,8 +433,16 @@ test("homepage follows the agreed order", async ({ page }) => {
   await page.goto("/");
   const order = await page.locator("main > section, main > div").evaluateAll((sections) =>
     sections.map((section) => section.className.match(/hero|services|work|process|founders|faq|contact/)?.[0]));
-  expect(order).toEqual(["hero", "work", "services", "process", "faq", "contact"]);
+  expect(order).toEqual(["hero", "work", "services", "faq", "contact"]);
   await expect(page.locator(".scene h3")).toHaveText(["Business websites", "SaaS products", "Backend systems", "Redesigns", "Custom software", "Mobile apps"]);
+});
+
+test("the button in Before you ask opens the process page", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".faq-section").getByRole("link", { name: "How we come up with a solution" }).click();
+  await expect(page).toHaveURL(/\/process$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How we come up with a solution.");
+  await expect(page.locator(".process-steps li")).toHaveCount(6);
 });
 
 test("the menu and footer open the About page, which introduces both founders", async ({ page }) => {

@@ -1,15 +1,17 @@
-/* ---------- Home: process ---------- */
+/* ---------- How we come up with a solution (/process) ---------- */
 .process-steps{--side:minmax(0,.62fr) minmax(0,1fr)}
 .process-panel{display:grid;gap:var(--spacing-6)}
 .process-list{position:relative}
 .process-list ol{list-style:none;display:grid;gap:var(--spacing-4)}
-.process-list h3{font-size:clamp(26px,2.5vw,38px);font-weight:400;line-height:1.15;letter-spacing:-.045em}
+.process-list h2{font-size:clamp(26px,2.5vw,38px);font-weight:400;line-height:1.15;letter-spacing:-.045em}
 .process-list button{min-height:44px;text-align:left;cursor:pointer}
 .process-copy p{max-width:42ch;color:var(--color-copy);line-height:1.5}
 .process-copy div{padding-top:4px}
 .process-copy p+p{margin-top:8px;color:var(--color-text)}
 .process-copy span{color:var(--color-red-bright)}
 .process-line{display:none}
+.process-next{display:grid;justify-items:center;gap:var(--spacing-5);margin-top:var(--spacing-7);text-align:center}
+.process-next h2{max-width:16ch}
 .process-steps figure{min-width:0;margin:0}
 .process-steps figcaption{margin-top:var(--spacing-3);font-size:14px;color:var(--color-muted);text-align:center}
 @media(min-width:1025px){.process-panel{grid-template-columns:var(--side);align-items:center;gap:var(--spacing-7)}}
@@ -107,6 +109,7 @@
 
 /* Pinned: the panel holds still while the page scrolls through the steps. */
 @media(min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .process-section{padding-top:0}
   .process-steps{height:calc(100svh + 6*42svh)}
   .process-panel{position:sticky;top:0;align-content:center;height:100svh;padding-top:73px}
   .process-list button{color:#8b8d96;transition:color .35s}

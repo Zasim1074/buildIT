@@ -16,6 +16,10 @@ export const pageSeo = {
     title: "Selected Web & Software Projects",
     description: "See how Build IT designed and built a hotel website, a hiring platform, a bakery storefront and an AI testing workspace.",
   },
+  process: {
+    title: "How We Work, Step by Step",
+    description: "The six steps Build IT takes from your problem to a live product: what we do in each one and what we need from you.",
+  },
   about: {
     title: "About Our Technology Studio",
     description: "Meet the two-person founding team behind Build IT and learn how we approach product design, software engineering and delivery.",
@@ -24,7 +28,7 @@ export const pageSeo = {
     title: "Discuss Your Software Project",
     description: "Tell Build IT about your website, custom software, or mobile application project and receive a practical next step from the founding team.",
   },
-} satisfies Record<"home" | "services" | "work" | "about" | "contact", SeoEntry>;
+} satisfies Record<"home" | "services" | "work" | "process" | "about" | "contact", SeoEntry>;
 
 export const serviceSeo = {
   "saas-development": {
