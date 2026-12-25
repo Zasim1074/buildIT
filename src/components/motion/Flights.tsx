@@ -13,7 +13,7 @@ const paintOrder = ["blue-ribbon-bakery", "trackhire", "hotel-sanwariya", "llm-r
 const leave = () => window.innerWidth > window.innerHeight ? 0.45 : 0.2;
 const land = 0.58;
 // Stops further apart than this many screens stay put. Less on upright screens, where a picture has no free lane beside the text.
-const reach = () => window.innerWidth > window.innerHeight ? 2.4 : 1.1;
+const reach = () => window.innerWidth > window.innerHeight ? 2.4 : 1.2;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (t: number) => t * t * (3 - 2 * t);

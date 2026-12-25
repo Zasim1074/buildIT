@@ -118,6 +118,7 @@ test("a service card opens its details, and every card leaves the screen", async
 
   await scrollTo(page, ring + page.viewportSize()!.height);
   for (const card of await page.locator(".service-tile").all()) await expect(card).not.toBeInViewport();
+  await expect(page.locator("#services-heading")).not.toBeInViewport();
   await scrollTo(page, ring + 20);
   for (const card of await page.locator(".service-tile").all()) await expect(card).toBeInViewport();
 });

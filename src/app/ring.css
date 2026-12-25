@@ -38,7 +38,8 @@
 /* The ring: near-black, lit from behind the heading, with the ribbons running around it and behind the cards. */
 @media(min-width:1025px) and (min-height:600px){
   #services{scroll-margin-top:0}
-  .services-section{padding-block:0}
+  .services-section{z-index:1;padding-block:0}
+  .service-ring{position:relative}
   .ring-stage{position:relative;isolation:isolate;container-type:size;width:100%;max-width:none;height:100svh;overflow:clip;background:radial-gradient(ellipse 44% 56% at 50% 55%,color-mix(in srgb,var(--color-primary) 26%,transparent),transparent)}
   /* 36px is half the header, so the ring is centred on what is visible. */
   .ring-stage::before,.ring-stage::after{left:50%;top:calc(50% + 36px);width:62vw;height:calc(100svh - 96px);translate:-50% -50%}
@@ -47,7 +48,11 @@
   .ring-copy{position:absolute;left:50%;top:calc(50% + 36px);width:min(33cqw,540px);translate:-50% -50%;text-align:center}
   .ring-copy .accent{display:block}
   .ring-copy p{max-width:34ch;margin:18px auto 0}
-  .ring-tiles,.ring-tiles>li{display:contents}
+  /* The cards lie over the heading and let the pointer through to it. */
+  .ring-track{position:absolute;inset:0;pointer-events:none}
+  .ring-tiles{position:relative;isolation:isolate;container-type:size;display:block;width:100%;max-width:none;height:100svh;margin:0;overflow:clip}
+  .ring-tiles>li{display:contents}
+  .tile-place,.service-pop{pointer-events:auto}
   .service-tile h3{font-size:clamp(17px,1.35vw,24px)}
   .ring-tiles>li{--h:min((100cqh - 200px)/3,15.5cqw);--w:max(var(--h)*1.42,236px);--x:12.5%}
   .tile-place{--text:64px;position:absolute;top:calc(50% + 36px - var(--h)/2 + var(--row)*(var(--h) + 4cqh));width:var(--w);height:var(--h);aspect-ratio:auto}
@@ -64,7 +69,7 @@
   .ring-tiles>li:is(:nth-child(2),:nth-child(3),:nth-child(6))>.service-pop{--glow:var(--color-secondary)}
   .ring-tiles>li[data-open]>.service-pop{visibility:visible;opacity:1}
   .ring-copy{transition:opacity var(--hover)}
-  .ring-stage:has([data-open]) .ring-copy{opacity:.2}
+  .service-ring:has([data-open]) .ring-copy{opacity:.2}
   .service-pop :is(p,li){font-size:clamp(16px,1vw,19px);text-wrap:pretty}
   .service-pop p{color:var(--color-copy)}
   .service-pop .pop-title{margin-bottom:var(--spacing-2);color:var(--color-text);font-size:clamp(23px,2vw,34px);line-height:1.12;font-weight:550;letter-spacing:-.03em}
@@ -81,10 +86,11 @@
 }
 /* A short window has no room for the last block, and needs wider lines. */
 @media(max-height:760px){.pop-audience{display:none}.service-pop{width:clamp(620px,56cqw,860px);padding-block:18px}}
-/* It waits one screen: the cards rest, then leave. */
+/* Everything rests for 26svh. Then the heading scrolls up with the page, and the cards stay 60svh longer to fly out. */
 @media(min-width:1025px) and (min-height:600px) and (prefers-reduced-motion:no-preference) and (scripting:enabled){
-  .service-ring{height:200svh}
-  .ring-stage{position:sticky;top:0}
+  .service-ring{height:126svh}
+  .ring-track{height:186svh}
+  .ring-stage,.ring-tiles{position:sticky;top:0}
   .service-pop{scale:.92;transition:opacity .16s,visibility .16s,scale .16s}
   .ring-tiles>li[data-open]>.service-pop{scale:1;transition:opacity .2s,visibility .2s,scale .45s var(--ease-brand)}
 }

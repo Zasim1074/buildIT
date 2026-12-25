@@ -11,10 +11,10 @@ import type { Project, Service } from "@/types";
 
 type Item = { service: Service; examples: Project[] };
 
-// Shares of the scroll. The ring fills the screen after one screen of two (keep in step with ring.css),
-// rests for a moment, and then the cards leave.
-const settled = 1 / 2;
-const leaving = 0.63;
+// Shares of the scroll, in step with ring.css: the ring fills the screen after 100 of 186, rests for 26,
+// and then the cards leave while the heading scrolls up.
+const settled = 100 / 186;
+const leaving = 126 / 186;
 
 function Tile({ item: { service, examples }, index, progress }: { item: Item; index: number; progress: MotionValue<number> }) {
   // Two columns of three: -1 is left or top, 1 is right or bottom.
@@ -112,14 +112,17 @@ export function ServiceRing({ items }: { items: Item[] }) {
   };
 
   return (
-    <div className="service-ring" ref={ref}>
-      <div className="ring-stage container" data-landing>
+    <div className="service-ring">
+      <div className="ring-stage container">
         <div className="ring-copy">
           <h2 id="services-heading"><span className="accent">Services</span> we provide.</h2>
           <p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p>
           <Link className="section-link" href="/services">See what each one includes <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </div>
-        <ul className="ring-tiles">
+      </div>
+      {/* The cards stay on the screen longer than the heading, so they have their own track. */}
+      <div className="ring-track" ref={ref}>
+        <ul className="ring-tiles container" data-landing>
           {items.map((item, index) => (
             <li
               key={item.service.slug}
