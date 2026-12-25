@@ -22,7 +22,7 @@
 .scene-stage{position:relative;min-width:0;height:clamp(380px,62vw,640px)}
 /* Whole screenshots, as large as the space allows. --shape is the outline of the group: the screen plus what hangs off its corner. */
 .scene-stage:has(.scene-work){container-type:size;display:grid;place-items:center;height:auto;aspect-ratio:1.45;margin-bottom:var(--spacing-6)}
-.scene-work{--shape:1.6;position:relative;width:min(100cqw,calc(100cqh*var(--shape)));aspect-ratio:var(--shape)}
+.scene-work{--shape:1.6;position:relative;isolation:isolate;width:min(100cqw,calc(100cqh*var(--shape)));aspect-ratio:var(--shape)}
 .scene-work[data-with]{--shape:1.45}
 .scene-screen{left:0;top:0;width:100%;aspect-ratio:1.6}
 .scene-work[data-with] .scene-screen{width:91%}

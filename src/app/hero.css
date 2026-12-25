@@ -35,15 +35,15 @@
 .hero-hidden{position:absolute;left:6%;bottom:18%;width:70%;aspect-ratio:1.6;border-radius:16px;pointer-events:none}
 .hero-phone{right:1%;bottom:0;width:25%;aspect-ratio:.5;border:5px solid #1b1e29;border-radius:clamp(14px,1.5vw,22px)}
 
-/* The picture under the pointer comes to the top, whole frame and all, and the others step back.
+/* The picture under the pointer comes to the top, whole frame and all, and the others step back. Shared with the services scenes.
    It grows from its bottom edge, so it never slips out from under the pointer. */
 @media(hover:hover) and (pointer:fine){
-  .hero-work .hero-screen{transform-origin:50% 100%;transition:scale var(--reveal) var(--ease-brand),filter var(--reveal) var(--ease-brand),box-shadow var(--reveal) var(--ease-brand),border-color var(--reveal) var(--ease-brand)}
-  .hero-work:has(.hero-screen:is(:hover,:focus-visible)) .hero-screen{filter:brightness(.6)}
-  .hero-work .hero-screen:is(:hover,:focus-visible){z-index:1;filter:brightness(1)!important;border-color:transparent;background-clip:padding-box;box-shadow:0 30px 90px rgba(240,68,50,.45)}
-  .hero-work .hero-phone:is(:hover,:focus-visible){border-color:#1b1e29;box-shadow:0 30px 90px rgba(49,92,255,.55)}
+  :is(.hero-work,.scene-work) .hero-screen{transform-origin:50% 100%;transition:scale var(--reveal) var(--ease-brand),filter var(--reveal) var(--ease-brand),box-shadow var(--reveal) var(--ease-brand),border-color var(--reveal) var(--ease-brand)}
+  :is(.hero-work,.scene-work):has(.hero-screen:is(:hover,:focus-visible)) .hero-screen{filter:brightness(.6)}
+  :is(.hero-work,.scene-work) .hero-screen:is(:hover,:focus-visible){z-index:1;filter:brightness(1)!important;border-color:transparent;background-clip:padding-box;box-shadow:0 30px 90px rgba(240,68,50,.45)}
+  :is(.hero-work,.scene-work) .hero-phone:is(:hover,:focus-visible){border-color:#1b1e29;box-shadow:0 30px 90px rgba(49,92,255,.55)}
 }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-work .hero-screen:is(:hover,:focus-visible){scale:1.045}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){:is(.hero-work,.scene-work) .hero-screen:is(:hover,:focus-visible){scale:1.045}}
 
 @media(max-width:1024px){
   /* On small screens it stays in the corner, above the headline. */
