@@ -400,7 +400,7 @@ test("contact form has accessible labels and validates required input", async ({
   const email = page.getByLabel("Email", { exact: true });
   await expect(name).toHaveAttribute("required", "");
   await expect(page.getByRole("group", { name: /at least one/ }).getByRole("textbox")).toHaveCount(2);
-  await expect(page.getByLabel("What do you need?").locator("option")).toHaveCount(8);
+  await expect(page.locator("#service-options").getByRole("checkbox")).toHaveCount(0);
   await expect(page.getByLabel("Message", { exact: true })).not.toHaveAttribute("required");
   await expect(page.getByLabel("Business name")).toBeHidden();
   await page.getByText("Add details (optional)").click();
@@ -409,7 +409,16 @@ test("contact form has accessible labels and validates required input", async ({
   await page.getByRole("button", { name: /Send enquiry/ }).click();
   await expect(name).toBeFocused();
   await name.fill("Alex Example");
-  await page.getByLabel("What do you need?").selectOption("SaaS Product Development");
+  await page.getByRole("button", { name: /Send enquiry/ }).click();
+  await expect(page.locator("#service-error")).toContainText("at least one");
+  const services = page.getByRole("button", { name: /What do you need/ });
+  await expect(services).toBeFocused();
+  await services.click();
+  await expect(page.locator("#service-options").getByRole("checkbox")).toHaveCount(7);
+  await page.getByRole("checkbox", { name: "SaaS Product Development" }).check();
+  await page.keyboard.press("Escape");
+  await expect(services).toBeFocused();
+  await expect(services).toHaveAttribute("aria-expanded", "false");
   await page.getByRole("button", { name: /Send enquiry/ }).click();
   await expect(page.locator("#email-error")).toContainText("email or your phone");
   await expect(email).toBeFocused();
@@ -423,7 +432,8 @@ test("contact form explains a bad contact and an empty brief", async ({ page }) 
   const message = page.getByLabel("Message", { exact: true });
   const submit = page.getByRole("button", { name: "Send enquiry" });
   await page.getByLabel("Name", { exact: true }).fill("Alex Example");
-  await page.getByLabel("What do you need?").selectOption("Not sure yet");
+  await page.getByRole("button", { name: /What do you need/ }).click();
+  await page.getByRole("checkbox", { name: "Not sure yet" }).check();
   await email.fill("alex@");
   await phone.fill("abc");
   await submit.click();
@@ -453,7 +463,9 @@ for (const [kind, label, value] of [["phone", "Phone", "+91 9876543210"], ["emai
     await page.goto("/#contact");
     await page.getByLabel("Name", { exact: true }).fill("Alex Example");
     await page.getByLabel(label, { exact: true }).fill(value);
-    await page.getByLabel("What do you need?").selectOption("SaaS Product Development");
+    await page.getByRole("button", { name: /What do you need/ }).click();
+    await page.getByRole("checkbox", { name: "SaaS Product Development" }).check();
+    await page.getByRole("checkbox", { name: "Redesigns & improvements" }).check();
     await page.getByText("Add details (optional)").click();
     await page.getByLabel("Estimated budget").fill("Flexible");
     await page.getByRole("button", { name: "Send enquiry" }).click();
@@ -464,7 +476,7 @@ for (const [kind, label, value] of [["phone", "Phone", "+91 9876543210"], ["emai
     expect(text).toContain(value);
     expect(text).toContain("Estimated budget: Flexible");
     expect(text).not.toContain(kind === "phone" ? "Email:" : "Phone:");
-    expect(payload).toMatchObject({ name: "Alex Example", budget: "Flexible", services: ["SaaS Product Development"], email: "", phone: "", [kind]: value });
+    expect(payload).toMatchObject({ name: "Alex Example", budget: "Flexible", services: ["SaaS Product Development", "Redesigns & improvements"], email: "", phone: "", [kind]: value });
   });
 }
 

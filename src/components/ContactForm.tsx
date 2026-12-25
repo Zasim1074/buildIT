@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import { ServicePicker } from "@/components/ServicePicker";
 import { BrandSpinner } from "@/components/ui/BrandSpinner";
 import { founders, services } from "@/data/data";
 
@@ -9,7 +10,7 @@ const notSure = "Not sure yet";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phonePattern = /^[+0-9 ()-]{7,20}$/;
 
-type CheckedField = "email" | "phone" | "description";
+type CheckedField = "service" | "email" | "phone" | "description";
 
 export function ContactForm() {
   const [whatsappLink, setWhatsappLink] = useState<string | null>(null);
@@ -38,6 +39,8 @@ export function ContactForm() {
       setError({ field, text });
       (form.elements.namedItem(field) as HTMLElement).focus();
     };
+    const picked = formData.getAll("services").map(String);
+    if (!picked.length) return fail("service", "Choose at least one. “Not sure yet” is fine too.");
     const email = value("email");
     const phone = value("phone");
     if (!email && !phone) return fail("email", "Add your email or your phone number, so we can reply.");
@@ -45,7 +48,7 @@ export function ContactForm() {
     if (phone && !phonePattern.test(phone)) return fail("phone", "Enter a phone number with 7 to 20 digits.");
     const business = value("business");
     const budget = value("budget");
-    const selectedServices = value("service") === notSure ? [] : [value("service")];
+    const selectedServices = picked.filter((service) => service !== notSure);
     const description = value("description");
     if (!selectedServices.length && description.length < 30) return fail("description", "Tell us a little more, in at least 30 characters, so we can point you to the right service.");
     setError(null);
@@ -93,14 +96,7 @@ export function ContactForm() {
         Name
         <input name="name" required minLength={2} maxLength={80} autoComplete="name" />
       </label>
-      <label>
-        What do you need?
-        <select name="service" required defaultValue="">
-          <option value="" disabled>Choose one</option>
-          {services.map((service) => <option key={service.slug}>{service.title}</option>)}
-          <option>{notSure}</option>
-        </select>
-      </label>
+      <ServicePicker options={services.map((service) => service.title)} none={notSure} invalid={invalid("service")}>{errorText("service")}</ServicePicker>
       <fieldset className="form-reply">
         <legend className="sr-only">How should we reply? Fill in at least one.</legend>
         <div>
