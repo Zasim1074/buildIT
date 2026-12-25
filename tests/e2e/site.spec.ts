@@ -123,44 +123,70 @@ test("About reveals existing copy from the requested directions and respects red
 test("project links stay keyboard accessible in the scrolling showcase", async ({ page }) => {
   await page.goto("/#work");
   const section = page.getByRole("region", { name: "Proof of our work." });
-  const projects = section.locator(".project-slide");
-  await expect(projects).toHaveCount(4);
-  const link = projects.last().getByRole("link", { name: "View Blue Ribbon Bakery case study" });
-  await link.focus();
-  await expect(link).toBeFocused();
-  await expect(link).toBeInViewport();
+  const cards = section.locator(".gallery-card");
+  await expect(cards).toHaveCount(4);
+  await section.getByRole("link", { name: "View all work" }).focus();
+  for (const card of await cards.all()) {
+    await page.keyboard.press("Tab");
+    await expect(card.getByRole("link")).toBeFocused();
+    await expect(card).toBeInViewport({ ratio: 0.9 });
+  }
+  const link = cards.last().getByRole("link", { name: /Blue Ribbon Bakery/ });
   await link.press("Enter");
   await expect(page).toHaveURL(/\/work\/blue-ribbon-bakery$/);
 });
 
-test("vertical scrolling drives horizontal project effects with a static reduced-motion layout", async ({ page }, testInfo) => {
+test("project gallery pins on desktop with no dead scroll and swipes elsewhere", async ({ page }, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const rail = page.locator(".project-stack");
-  const track = rail.locator(".project-stack-frame");
-  const second = rail.locator(".project-slide").nth(1);
+  const gallery = page.locator(".gallery");
+  const track = gallery.locator(".gallery-track");
+  const cards = gallery.locator(".gallery-card");
   const desktop = testInfo.project.name === "desktop-chromium";
-  const moving = desktop ? track : second.locator(".project-screenshot");
+  await expect(gallery).toHaveAttribute("data-pinned", String(desktop));
 
   if (desktop) {
-    await expect(rail).toHaveAttribute("data-horizontal", "");
-  } else {
-    await expect(rail).not.toHaveAttribute("data-horizontal", "");
-    await expect(moving).not.toHaveCSS("transform", "none");
-  }
+    const size = await gallery.evaluate((element) => {
+      const trackElement = element.querySelector(".gallery-track") as HTMLElement;
+      return { scroll: element.clientHeight - window.innerHeight, travel: trackElement.scrollWidth - element.clientWidth };
+    });
+    expect(Math.abs(size.scroll - size.travel)).toBeLessThanOrEqual(1);
 
-  const before = await moving.evaluate((element) => getComputedStyle(element).transform);
-  await (desktop ? rail : second).evaluate((element, wide) => window.scrollTo({
-    top: element.getBoundingClientRect().top + window.scrollY
-      + (wide ? 300 : -window.innerHeight * 0.48),
-    behavior: "instant",
-  }), desktop);
-  await expect(moving).not.toHaveCSS("transform", before);
+    const margin = await page.locator(".services-section .container").evaluate((element) => {
+      const { left, right } = element.getBoundingClientRect();
+      return { left, right };
+    });
+    const scrollToEdge = (edge: "start" | "end") => gallery.evaluate((element, to) => window.scrollTo({
+      top: element.getBoundingClientRect().top + window.scrollY + (to === "end" ? element.clientHeight - window.innerHeight : 0),
+      behavior: "instant",
+    }), edge);
+    const edgeOf = (card: typeof cards, side: "left" | "right") =>
+      card.evaluate((element, key) => element.getBoundingClientRect()[key], side);
+
+    await scrollToEdge("start");
+    await expect.poll(async () => Math.abs(await edgeOf(cards.first(), "left") - margin.left)).toBeLessThanOrEqual(1);
+    const gapBelow = await cards.first().evaluate((element) => window.innerHeight - element.getBoundingClientRect().bottom);
+    expect(gapBelow).toBeLessThan(90);
+    await scrollToEdge("end");
+    await expect.poll(async () => Math.abs(await edgeOf(cards.last(), "right") - margin.right)).toBeLessThanOrEqual(1);
+  } else {
+    await gallery.scrollIntoViewIfNeeded();
+    await gallery.locator(".gallery-viewport").evaluate((element) => element.scrollTo({ left: element.scrollWidth, behavior: "instant" }));
+    await expect(cards.last()).toBeInViewport({ ratio: 0.5 });
+  }
+  await expect.poll(() => cards.locator("img").evaluateAll((images) =>
+    images.every((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0),
+  )).toBe(true);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(rail).not.toHaveAttribute("data-horizontal", "");
-  await expect(moving).toHaveCSS("transform", "none");
-  await expect(track).toHaveCSS("display", "grid");
+  await page.reload();
+  await expect(gallery).toHaveAttribute("data-pinned", "false");
+  await expect(track).toHaveCSS("transform", "none");
+});
+
+test("deep links land on their section after the gallery pins", async ({ page }) => {
+  await page.goto("/#contact");
+  await expect(page.locator("#contact")).toBeInViewport();
 });
 
 test("header logo returns to the top of the homepage", async ({ page }) => {
@@ -214,7 +240,7 @@ test("compact navigation opens with an opaque panel and scrolls to a section", a
 
 test("Hotel Sanwariya appears in work and has a case-study route", async ({ page }) => {
   await page.goto("/#work");
-  await page.getByRole("link", { name: "View Hotel Sanwariya case study" }).click();
+  await page.getByRole("link", { name: /Hotel Sanwariya.*Read case study/ }).click();
   await expect(page).toHaveURL(/\/work\/hotel-sanwariya$/);
   await expect(page.getByRole("heading", { level: 1, name: "Hotel Sanwariya" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Hotel Sanwariya website preview" })).toBeVisible();

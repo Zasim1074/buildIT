@@ -22,8 +22,11 @@
 * {
   box-sizing: border-box;
 }
-html {
+/* Set after hydration, so a deep link jumps straight to its section and cannot be interrupted. */
+html[data-hydrated] {
   scroll-behavior: smooth;
+}
+html {
   background: var(--bg);
 }
 body {
@@ -384,34 +387,6 @@ a {
 }
 .work-section {
   background: #090a0a;
-}
-.project-feature {
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 7vw;
-  align-items: center;
-  padding: 72px 0;
-  border-top: 1px solid var(--line);
-}
-.project-feature.reverse {
-  grid-template-columns: 0.75fr 1.25fr;
-}
-.project-feature.reverse > a {
-  order: 2;
-}
-.project-feature h3 {
-  font-size: clamp(48px, 6vw, 88px);
-  font-weight: 350;
-  letter-spacing: -0.055em;
-  margin: 20px 0;
-}
-.project-feature p {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 17px;
-}
-.project-feature .button {
-  margin-top: 22px;
 }
 .project-visual {
   aspect-ratio: 1.25/1;
@@ -1176,13 +1151,6 @@ footer {
   .service-row {
     grid-template-columns: 40px 0.8fr 1fr 30px;
   }
-  .project-feature,
-  .project-feature.reverse {
-    grid-template-columns: 1fr;
-  }
-  .project-feature.reverse > a {
-    order: 0;
-  }
   .founder-grid article {
     grid-template-columns: 1fr;
   }
@@ -1289,10 +1257,6 @@ footer {
   }
   .service-row h3 {
     font-size: 30px;
-  }
-  .project-feature {
-    padding: 48px 0;
-    gap: 38px;
   }
   .project-visual {
     border-radius: 16px;
@@ -1645,9 +1609,6 @@ body {
     ),
     #090a0d;
 }
-.project-feature {
-  gap: clamp(44px, 7vw, 110px);
-}
 .project-visual {
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow:
@@ -1899,10 +1860,6 @@ footer {
   font-size: 13px;
   line-height: 1.55;
 }
-.project-lead {
-  font-size: 20px !important;
-  color: #d0d0ce !important;
-}
 .project-facts {
   margin: 30px 0;
   border-top: 1px solid var(--line);
@@ -2142,7 +2099,6 @@ footer {
 }
 @supports (animation-timeline: view()) {
   .section-heading,
-  .project-feature,
   .value-grid article,
   .industry-list article,
   .service-panel {
@@ -2248,7 +2204,7 @@ footer {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html[data-hydrated] {
     scroll-behavior: auto;
   }
   *,

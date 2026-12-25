@@ -1,16 +1,2 @@
 @import "tailwindcss";
 @source not inline("container");
-
-@layer components {
-  .route-loading {
-    min-height: 100dvh;
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 1.125rem;
-    color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-}

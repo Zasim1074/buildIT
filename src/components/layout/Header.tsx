@@ -26,6 +26,10 @@ export function Header() {
   };
 
   useEffect(() => {
+    document.documentElement.dataset.hydrated = "";
+  }, []);
+
+  useEffect(() => {
     const header = headerRef.current;
     if (!header) return;
     const update = () => {

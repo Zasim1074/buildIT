@@ -15,6 +15,7 @@ import "./seo.css";
 import "./revamp.css";
 import "./studio.css";
 import "./tech.css";
+import "./gallery.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 export const metadata: Metadata = createRootMetadata(pageSeo.home);

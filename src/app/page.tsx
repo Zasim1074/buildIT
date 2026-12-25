@@ -7,7 +7,7 @@ import { ContactBlock } from "@/components/sections/ContactBlock";
 import { Container } from "@/components/ui/Container";
 import Magnet from "@/components/motion/Magnet";
 import { ProcessSteps } from "@/components/motion/ProcessSteps";
-import { ProjectStack } from "@/components/motion/ProjectStack";
+import { ProjectGallery } from "@/components/motion/ProjectGallery";
 import { TravellingHeroArt } from "@/components/motion/TravellingHeroArt";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { hero, services, projects } from "@/data/data";
@@ -54,7 +54,7 @@ export default function Home() {
         <div className="services-footer"><Link className="section-link" href="/services">View all services <ArrowUpRight aria-hidden="true" size={17}/></Link></div>
       </Container>
     </section>
-    <section className="section work-section" id="work" aria-labelledby="work-heading"><Container><ProjectStack projects={featured} /></Container></section>
+    <section className="section work-section" id="work" aria-labelledby="work-heading"><ProjectGallery projects={featured} /></section>
     <section className="section process-section"><Container className="home-process"><div><span className="eyebrow">How it feels to work with us</span><h2>How we come<br />up with a <span>solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></div><ProcessSteps /></Container></section>
     <div className="contact-page"><ContactBlock /></div>
     <JsonLd data={[websiteSchema(), webPageSchema({path:"/",name:pageSeo.home.title,description:pageSeo.home.description,mainEntity:{"@id":absoluteUrl("/#organization")},about:{"@id":absoluteUrl("/#organization")}})]} />
