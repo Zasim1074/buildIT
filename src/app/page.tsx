@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { FounderProfiles } from "@/components/FounderProfiles";
@@ -9,7 +8,8 @@ import { Flights } from "@/components/motion/Flights";
 import { HeroWork } from "@/components/motion/HeroWork";
 import { ProcessSteps } from "@/components/motion/ProcessSteps";
 import { ProjectGallery } from "@/components/motion/ProjectGallery";
-import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
+import { Reveal } from "@/components/motion/Reveal";
+import { ServicePanels } from "@/components/motion/ServicePanels";
 import { ScrollText } from "@/components/motion/ScrollText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { about, faqs, hero, services, projects } from "@/data/data";
@@ -42,30 +42,7 @@ export default function Home() {
           <div><h2 id="services-heading"><span className="accent">Services</span> we provide.</h2><p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p></div>
           <Link className="section-link" href="/services">See what each one includes <ArrowUpRight size={17} aria-hidden="true" /></Link>
         </Reveal>
-        <RevealGroup className="service-grid">
-          {[...shown, ...services.filter(service => !shown.includes(service))].map(service => {
-            const examples = shownBy(service);
-            return (
-              <RevealItem key={service.slug} className={`service-cell${examples.length > 1 ? " is-wide" : examples.length ? "" : " is-plain"}`}>
-                <Link className="service-card" href={`/services#${service.slug}`}>
-                  {examples.length > 0 && (
-                    <span className="service-shots">{examples.map(item => (
-                      <span key={item.slug} className="service-shot">
-                        <span className="service-screen" data-fly={item.slug}><Image src={item.image} alt="" fill sizes="(max-width: 700px) 85vw, (max-width: 1024px) 45vw, 310px" /></span>
-                        <small>{item.title} · {item.status}</small>
-                      </span>
-                    ))}</span>
-                  )}
-                  <div className="service-copy">
-                    <h3>{service.title}<ArrowUpRight aria-hidden="true" /></h3>
-                    <p>{service.benefit}</p>
-                  </div>
-                  {examples.length === 0 && <ul>{service.deliverables.map(item => <li key={item}>{item}</li>)}</ul>}
-                </Link>
-              </RevealItem>
-            );
-          })}
-        </RevealGroup>
+        <Reveal><ServicePanels items={[...shown, ...services.filter(service => !shown.includes(service))].map(service => ({ service, examples: shownBy(service) }))} /></Reveal>
       </Container>
     </section>
     <section className="section process-section"><Container className="home-process"><Reveal><h2>How we come<br />up with a <span className="accent">solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></Reveal><ProcessSteps /></Container></section>

@@ -1,4 +1,4 @@
-.site-header{position:fixed;z-index:50;isolation:isolate;width:100%;background:rgba(17,17,17,.96);border-bottom:1px solid var(--color-line);transition:transform .3s var(--ease-brand)}
+.site-header{position:fixed;z-index:50;isolation:isolate;width:100%;background:#111;border-bottom:1px solid var(--color-line);transition:transform .3s var(--ease-brand)}
 .site-header.menu-open{background:var(--color-bg)}
 /* Hides on scroll down, returns on scroll up. */
 .site-header[data-hidden]:not(.menu-open){transform:translateY(-100%)}

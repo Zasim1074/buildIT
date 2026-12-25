@@ -58,7 +58,10 @@ export function Flights() {
         [...journeys].sort(([a], [b]) => paintOrder.indexOf(a) - paintOrder.indexOf(b))
           .forEach(([, stops]) => stops.slice(1).forEach((to, index) => hops.push({ from: stops[index], to, group: [stops[index], to].map((stop) => stop.closest("section")?.className).join(">") })));
       }
-      request();
+      // At once, not next frame: otherwise every stop would flash its picture.
+      until = performance.now() + 500;
+      cancelAnimationFrame(frame);
+      place();
     };
 
     const place = () => {
@@ -136,13 +139,8 @@ export function Flights() {
       if (!frame) frame = requestAnimationFrame(place);
     };
 
-    let width = 0;
-    const observer = new ResizeObserver(() => {
-      // Height changes (an opened answer) only move stops; a new width can add or remove them.
-      if (width === window.innerWidth) return request();
-      width = window.innerWidth;
-      collect();
-    });
+    // Any change of layout can add, hide or move stops: a new width, or a service opened on a phone.
+    const observer = new ResizeObserver(collect);
     observer.observe(document.body);
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
