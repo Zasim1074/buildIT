@@ -1,17 +1,25 @@
-/* Ribbons: a thin slice of a ring in brand red running into blue, with its glow in the same mask.
-   --turn aims the coloured part, --band is its thickness. */
+/* Ribbons: a thin slice of a ring in brand red running out into white, with its glow in the same mask.
+   --turn aims the coloured part, --band is its thickness. On a red background --r1 to --r3 turn it pale. */
 .spotlight::after,.hero-inner::before,.hero-inner::after,.scene::before,.scene::after,.founders-section::before,.process-hero figure::before{
   --band:clamp(24px,3.8vw,58px);--halo:clamp(20px,3.4vw,54px);
   content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
-  background:conic-gradient(from var(--turn,190deg),transparent 0 41%,var(--color-red) 57%,var(--color-red-bright) 61%,var(--color-blue) 65%,transparent 69%);
+  background:conic-gradient(from var(--turn,190deg),transparent 0 41%,var(--r1,var(--color-red)) 57%,var(--r2,var(--color-red-soft)) 61%,var(--r3,var(--color-red-pale)) 65%,transparent 69%);
   mask:radial-gradient(farthest-side,transparent calc(100% - 2*var(--halo) - var(--band)),rgba(0,0,0,.17) calc(100% - var(--halo) - var(--band) - 1px),#000 calc(100% - var(--halo) - var(--band)),#000 calc(100% - var(--halo) - 1px),rgba(0,0,0,.17) calc(100% - var(--halo)),transparent)
 }
 @media(prefers-reduced-motion:no-preference){.spotlight::after,.hero-inner::before,.hero-inner::after{animation:ribbon-drift 11s var(--ease-brand) infinite alternate}}
 @keyframes ribbon-drift{to{translate:26px -20px}}
 
-/* The dark, ember-lit opening every page shares. */
-.spotlight{position:relative;isolation:isolate;overflow:clip;background:#0b080c}
-.spotlight::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 44% 48% at 80% 62%,rgba(240,68,50,.24),transparent),linear-gradient(180deg,rgba(255,255,255,.016),transparent 35%)}
+/* White running into red. Beside each other: words on the white, pictures on the red. Stacked: the red comes up from below.
+   Used by the opening of every page, every other service and the contact section. */
+@media(min-width:1025px){
+  :is(.spotlight,.founders-section,.process-hero,.contact-block,.scenes>li:nth-child(odd) .scene){--r1:#ff9384;--r2:#ffd9d3;--r3:#fff;--color-muted:var(--color-copy);background:linear-gradient(105deg,var(--wash))}
+}
+@media(max-width:1024px){
+  :is(.hero,.process-hero,.scenes>li:nth-child(odd) .scene){background:var(--color-bg) linear-gradient(var(--wash)) bottom/100% 64% no-repeat}
+  .contact-block{background:linear-gradient(var(--wash))}
+}
+/* Its small words can end up on the red, where only black is readable. */
+.spotlight{--color-copy:var(--color-text);--color-muted:var(--color-text);position:relative;isolation:isolate;overflow:clip}
 .spotlight::after{--turn:92deg;left:max(62%,780px);top:64px;width:820px;height:820px}
 /* Home: one ribbon comes down between the headline and the work, one passes over it, one runs out beneath. */
 .hero.spotlight::after{--turn:170deg;left:calc(50% - 170px);top:94px;width:980px;height:980px}
@@ -27,11 +35,11 @@
 .hero-actions{display:flex;flex-wrap:wrap;gap:var(--spacing-3)}
 
 .hero-work{position:relative;isolation:isolate;top:5.5svh;justify-self:end;width:94%;aspect-ratio:1.12}
-.hero-screen{position:absolute;overflow:hidden;background:var(--color-surface);border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.hero-screen{position:absolute;overflow:hidden;background:var(--color-surface);border:1px solid var(--color-line);border-radius:16px;box-shadow:var(--shadow-picture)}
 .hero-screen img{object-fit:cover;object-position:left top}
 /* Every screenshot is 1.6:1, and so is every frame that holds one: nothing is cropped. */
 .hero-front{left:0;bottom:13%;width:82%;aspect-ratio:1.6}
-.hero-back{right:0;top:3%;width:70%;aspect-ratio:1.6;filter:brightness(.62)}
+.hero-back{right:0;top:3%;width:70%;aspect-ratio:1.6;filter:brightness(.82)}
 .hero-hidden{position:absolute;left:6%;bottom:18%;width:70%;aspect-ratio:1.6;border-radius:16px;pointer-events:none}
 .hero-phone{right:1%;bottom:0;width:25%;aspect-ratio:.5;border:5px solid #1b1e29;border-radius:clamp(14px,1.5vw,22px)}
 
@@ -39,16 +47,16 @@
    It grows from its bottom edge, so it never slips out from under the pointer. */
 @media(hover:hover) and (pointer:fine){
   :is(.hero-work,.scene-work) .hero-screen{transform-origin:50% 100%;transition:scale var(--reveal) var(--ease-brand),filter var(--reveal) var(--ease-brand),box-shadow var(--reveal) var(--ease-brand),border-color var(--reveal) var(--ease-brand)}
-  :is(.hero-work,.scene-work):has(.hero-screen:is(:hover,:focus-visible)) .hero-screen{filter:brightness(.6)}
-  :is(.hero-work,.scene-work) .hero-screen:is(:hover,:focus-visible){z-index:1;filter:brightness(1)!important;border-color:transparent;background-clip:padding-box;box-shadow:0 30px 90px rgba(240,68,50,.45)}
-  :is(.hero-work,.scene-work) .hero-phone:is(:hover,:focus-visible){border-color:#1b1e29;box-shadow:0 30px 90px rgba(49,92,255,.55)}
+  :is(.hero-work,.scene-work):has(.hero-screen:is(:hover,:focus-visible)) .hero-screen{filter:brightness(.8)}
+  :is(.hero-work,.scene-work) .hero-screen:is(:hover,:focus-visible){z-index:1;filter:brightness(1)!important;border-color:transparent;background-clip:padding-box;box-shadow:0 30px 90px rgba(120,20,10,.5)}
+  :is(.hero-work,.scene-work) .hero-phone:is(:hover,:focus-visible){border-color:#1b1e29;box-shadow:0 30px 90px rgba(120,20,10,.5)}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){:is(.hero-work,.scene-work) .hero-screen:is(:hover,:focus-visible){scale:1.045}}
 
 @media(max-width:1024px){
   /* On small screens it stays in the corner, above the headline. */
   .spotlight::after{--turn:5deg;left:auto;right:-46vw;top:-48vw;width:92vw;height:92vw}
-  .hero.spotlight::after{--turn:190deg;left:auto;right:-34%;top:auto;bottom:-8%;width:min(124vw,820px);height:min(124vw,820px)}
+  .hero.spotlight::after{--r1:#ff9384;--r2:#ffd9d3;--r3:#fff;--turn:190deg;left:auto;right:-34%;top:auto;bottom:-8%;width:min(124vw,820px);height:min(124vw,820px)}
   .hero-inner::before{content:none}
   .hero-inner::after{--turn:5deg;left:auto;right:-46vw;top:-54vw;width:92vw;height:92vw;rotate:none}
   .hero-inner{grid-template-columns:minmax(0,1fr);align-content:start;min-height:0;padding-block:128px 56px}

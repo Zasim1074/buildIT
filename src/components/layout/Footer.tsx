@@ -10,7 +10,7 @@ export function Footer() {
     <footer>
       <Container className="footer-grid">
         <div className="footer-lead">
-          <Logo />
+          <Logo light />
           <p>Thoughtful websites and digital products for growing businesses.</p>
           <Link className="footer-cta" href="/contact">Let’s talk <span aria-hidden="true">↗</span></Link>
         </div>

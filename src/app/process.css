@@ -1,22 +1,22 @@
 /* ---------- How we come up with a solution (/process) ---------- */
-.process-hero{overflow-x:clip;padding-block:clamp(112px,10vw,150px) clamp(56px,6vw,96px);background:#0b080c radial-gradient(ellipse 48% 62% at 72% 56%,rgba(240,68,50,.2),transparent)}
+.process-hero{overflow-x:clip;padding-block:clamp(112px,10vw,150px) clamp(56px,6vw,96px)}
 .process-hero>.container{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1fr);align-items:center;gap:var(--spacing-7)}
 .process-hero .breadcrumbs{margin-bottom:var(--spacing-3)}
 .process-hero h1{font-size:clamp(40px,4.7vw,72px)}
 .process-hero .container>div>p{max-width:40ch;margin-block:var(--spacing-5) var(--spacing-6);font-size:18px;color:var(--color-copy)}
 .process-hero figure{position:relative;isolation:isolate;min-width:0;margin:0}
 .process-hero figure::before{--turn:180deg;left:7%;top:-20%;width:86%;aspect-ratio:1;rotate:-42deg}
-.process-hero figcaption{position:relative;margin-top:var(--spacing-4);font-size:14px;color:var(--color-muted);text-align:right}
+.process-hero figcaption{position:relative;width:fit-content;margin:var(--spacing-4) 0 0 auto;padding:6px 14px;border-radius:var(--radius-pill);background:var(--color-bg);font-size:14px}
 @media(max-width:1024px){
   .process-hero>.container{grid-template-columns:minmax(0,1fr);gap:var(--spacing-8)}
   .process-hero figure::before{top:-8%}
-  .process-hero figcaption{text-align:center}
+  .process-hero figcaption{margin-inline:auto}
 }
 @media(max-width:700px){.process-hero .process-stage{aspect-ratio:1}}
 
 /* Six steps, all visible: the picture says it first, one sentence explains it. */
 .process-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-8) var(--spacing-5)}
-.process-steps .process-picture{padding:clamp(18px,2vw,28px);border:1px solid var(--color-card-line);border-radius:var(--radius-card);background:#0b080c radial-gradient(ellipse at 50% 100%,rgba(240,68,50,.16),transparent 70%)}
+.process-steps .process-picture{padding:clamp(18px,2vw,28px);border-radius:var(--radius-card);background:var(--color-red);overflow:clip}
 .process-steps .process-stage{aspect-ratio:1.16}
 .process-steps h3{margin-block:var(--spacing-5) var(--spacing-2);font-size:clamp(26px,2.5vw,36px);font-weight:400;letter-spacing:-.045em}
 .process-steps h3 span{margin-right:.2em;color:var(--color-red)}
@@ -28,19 +28,19 @@
 
 /* The stage is one picture. Three boxes and a window change place and look from step to step. They move with
    translate, so browsers do not count it as layout shift, and really change size, so text and corners stay sharp. */
-.process-stage{--ink:#14161f;--soft:#565b6b;--edge:#e2e5ee;--tint:#f2f4f9;--move:.75s var(--ease-brand);container-type:size;position:relative;isolation:isolate;aspect-ratio:1.4;font-size:14px;line-height:1.3}
+.process-stage{--ink:var(--color-text);--soft:var(--color-muted);--edge:#eae3e1;--tint:#f8f3f2;--move:.75s var(--ease-brand);container-type:size;position:relative;isolation:isolate;aspect-ratio:1.4;font-size:14px;line-height:1.3}
 .process-stage p{font-size:inherit;line-height:inherit;letter-spacing:normal}
 .process-stage svg{flex:none;width:1.15em;height:1.15em}
 .process-window,.process-part{position:absolute;left:0;top:0;translate:calc(var(--x)*1cqw) calc(var(--y)*1cqh);width:var(--w);height:var(--h);transition:translate var(--move),width var(--move),height var(--move),background-color .45s,border-color .45s,opacity .45s,box-shadow .45s}
-.process-window{--x:0;--y:0;--w:100%;--h:100%;border:1.5px solid transparent;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.process-window{--x:0;--y:0;--w:100%;--h:100%;border:1.5px solid transparent;border-radius:18px;background:#fff;color:var(--ink);box-shadow:var(--shadow-picture)}
 .process-window>*{position:absolute;transition:opacity .4s}
 .process-window>strong{top:7%;left:7%;font-size:clamp(17px,3.5cqw,27px);font-weight:600;letter-spacing:-.04em;opacity:0}
 .process-window>small{left:7%;bottom:7%;font-size:inherit;color:var(--soft);opacity:0}
 .process-bar{inset:0 0 auto;display:flex;align-items:center;gap:6px;height:9.5%;padding-inline:16px;color:var(--soft)}
-.process-bar i{width:9px;height:9px;border-radius:50%;background:#d3d8e4}
-.process-bar span{display:flex;justify-content:center;align-items:center;gap:6px;width:40%;height:62%;margin-left:auto;border-radius:99px;background:#eff1f6}
+.process-bar i{width:9px;height:9px;border-radius:50%;background:#dcd3d1}
+.process-bar span{display:flex;justify-content:center;align-items:center;gap:6px;width:40%;height:62%;margin-left:auto;border-radius:99px;background:#f6f0ef}
 .process-bar span svg{width:.9em;height:.9em}
-.process-bar b{margin-right:auto;padding:2px 10px;border-radius:99px;background:var(--color-blue-fill);color:#fff;font-size:13px}
+.process-bar b{margin-right:auto;padding:2px 10px;border-radius:99px;background:var(--color-red-text);color:#fff;font-size:13px}
 .process-banner{inset:9.5% -1px auto;height:28.5%;overflow:hidden;background:#2a1d16;color:#fff}
 .process-banner img{object-fit:cover;transition:opacity .5s}
 .process-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,17,11,.86),rgba(28,17,11,.55) 38%,rgba(28,17,11,.08) 75%);transition:opacity .5s}
@@ -57,10 +57,10 @@
 [data-part=coming]{--x:62;--y:71;--w:33%;--h:23.5%}
 .process-part .is-said{display:flex;flex-direction:column;justify-content:center;padding-inline:clamp(12px,4cqw,16px);font-size:clamp(12px,3.9cqw,18px)}
 .process-part .is-said b{margin-bottom:3px;font-size:13px;font-weight:500;color:var(--color-muted)}
-.process-part mark{background:linear-gradient(var(--color-red),var(--color-red)) 0 100%/100% 2px no-repeat;color:#fff}
+.process-part mark{background:linear-gradient(var(--color-red),var(--color-red)) 0 100%/100% 2px no-repeat;color:var(--ink)}
 .process-part .is-agreed{display:flex;align-items:center;gap:10px;padding-inline:clamp(9px,3.6cqw,14px);font-size:clamp(12px,3.9cqw,17px);font-weight:600;color:var(--ink);white-space:nowrap}
-.process-part .is-agreed svg{padding:2px;border-radius:50%;background:var(--color-blue);color:#fff;stroke-width:3}
-.process-part .is-drawn{display:grid;place-items:center;color:#c9cede}
+.process-part .is-agreed svg{padding:2px;border-radius:50%;background:var(--color-red);color:#fff;stroke-width:3}
+.process-part .is-drawn{display:grid;place-items:center;color:var(--ink)}
 .process-part .is-made{--clay:#a8431f;display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1.9cqw,14px);padding:0 clamp(10px,2.2cqw,18px);border-radius:12px;opacity:1}
 .is-made b{font-size:clamp(13px,2.1cqw,16px)}
 .is-made p>span{display:block;margin-top:2px}
@@ -85,7 +85,7 @@
 .process-stage p>i:nth-child(4){--face:#d6dff7;--name:#27418a}
 .process-stage p>i:nth-child(5),.process-toast{--face:#e6d9f2;--name:#56307a}
 .process-part .is-tested,.process-toast{inset:auto;display:flex;align-items:center;gap:7px;width:max-content;padding:6px 11px;border-radius:99px;background:var(--ink);color:#fff;font-size:13px;font-weight:550;box-shadow:0 10px 26px rgba(20,22,31,.3);transition:opacity .35s,translate .5s var(--ease-brand)}
-.is-tested svg{color:#7d93ff;stroke-width:3}
+.is-tested svg{color:var(--color-red-soft);stroke-width:3}
 .process-part .is-tested{right:-10px;bottom:-18px;translate:0 8px}
 [data-part=timetable] .is-tested{right:auto;left:-10px}
 .process-stage .process-toast{position:absolute;z-index:2;right:-26px;top:11.5%;gap:11px;padding:9px 18px 9px 10px;border-radius:14px;outline:1px solid rgba(255,255,255,.14);color:#c9cede;font-weight:400;line-height:1.35}
@@ -96,7 +96,7 @@
 /* 1 Talk: only what people say. */
 [data-step="0"]{
   .process-window{--x:12;--y:8;--w:76%;--h:84%;opacity:0}
-  .process-part{border-color:var(--color-card-line);box-shadow:none;border-radius:20px 20px 20px 5px;background:#1c202d;color:var(--color-copy)}
+  .process-part{border-color:transparent;box-shadow:none;border-radius:20px 20px 20px 5px;color:var(--color-copy)}
   [data-part=timetable]{--x:0;--y:10;--w:60%;--h:21%}
   [data-part=booking]{--x:34;--y:39;--w:66%;--h:21%}
   [data-part=coming]{--x:9;--y:68;--w:58%;--h:21%}
@@ -112,15 +112,15 @@
 }
 /* 3 Design: the same three, drawn as places on a page. */
 [data-step="2"]{
-  .process-window{border:1.5px dashed rgba(255,255,255,.4);background:#0d1018 radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.5px) 0 0/22px 22px;color:#c9cede;box-shadow:none}
-  .process-bar{color:#c9cede;i{background:rgba(255,255,255,.3)}span{background:rgba(255,255,255,.08)}}
-  .process-banner{border-block:1.5px dashed rgba(255,255,255,.4);background:none;color:#c9cede;img,&::after{opacity:0}small{opacity:1}p span{color:inherit}}
-  .process-part{border:1.5px dashed #7d93ff;box-shadow:none;background:#111a38}
+  .process-window{background:#fff radial-gradient(rgba(241,68,50,.3) 1px,transparent 1.5px) 0 0/22px 22px;box-shadow:none}
+  .process-bar{i{background:var(--color-red-pale)}span{background:#ffece8}}
+  .process-banner{border-block:1.5px dashed var(--color-red);background:none;color:var(--ink);img,&::after{opacity:0}small{opacity:1}p span{color:inherit}}
+  .process-part{border:1.5px dashed var(--color-red);box-shadow:none;background:#fff1ee}
 }
 /* 4 Build: in small parts. Two stand, the third is still a drawing. */
 [data-step="3"]{
   [data-part=booking],[data-part=booking]>*{transition-delay:.25s}
-  [data-part=coming]{border:1.5px dashed var(--color-blue);background:#eef2ff;.is-drawn{opacity:1;color:var(--soft)}.is-made{opacity:0}}
+  [data-part=coming]{border:1.5px dashed var(--color-red);background:#fff1ee;.is-drawn{opacity:1;color:var(--soft)}.is-made{opacity:0}}
 }
 [data-step="0"] .is-said,[data-step="1"] .is-agreed,[data-step="2"] .is-drawn,[data-step="4"] .is-tested{opacity:1}
 .process-picture:is([data-step="0"],[data-step="1"],[data-step="2"]) .is-made{opacity:0}
