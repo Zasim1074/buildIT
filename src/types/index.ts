@@ -1,4 +1,5 @@
 export type ServiceSlug =
+  | "saas-development"
   | "business-websites"
   | "redesigns"
   | "website-development"
@@ -16,6 +17,8 @@ export type Service = {
   slug: ServiceSlug;
   title: string;
   shortTitle: string;
+  /** One line for the homepage card: up to about 32 characters. */
+  benefit: string;
   summary: string;
   audience: string;
   value: string;
@@ -26,24 +29,28 @@ export type Service = {
   faqs: ServiceFaq[];
 };
 
+export type Picture = { src: string; alt: string; width: number; height: number };
+
 export type Project = {
   slug: ProjectSlug;
   title: string;
   type: string;
-  status: "Client project" | "Independent project" | "Concept study";
+  status: "Client project" | "Independent project";
   summary: string;
-  mobileSummary: string;
+  /** What Build IT did. */
+  role: string;
   problem: string;
-  challenge: string;
-  solution: string;
+  /** What was built and why, each checked against the project's own code. */
+  decisions: { title: string; body: string; picture?: Picture }[];
   architecture: string;
-  features: string[];
-  implementation: string[];
   technologies: string[];
-  theme: "gold" | "ember" | "cyan";
-  image?: string;
-  imageAlt?: string;
-  imageWidth?: number;
-  imageHeight?: number;
+  /** What a reader should know about the limits of this project. */
+  note?: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  /** Whole-page captures that scroll inside the case study. */
+  tour: { desktop: Picture; phone?: Picture };
   liveUrl?: string;
 };

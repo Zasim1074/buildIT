@@ -1,28 +1,101 @@
+@layer theme, base, components, utilities;
 @import "tailwindcss";
+@import "./globals.css" layer(components);
+@import "./header.css" layer(components);
+@import "./hero.css" layer(components);
+@import "./gallery.css" layer(components);
+@import "./ring.css" layer(components);
+@import "./process.css" layer(components);
+@import "./contact.css" layer(components);
+@import "./case.css" layer(components);
+@import "./services.css" layer(components);
+@source not inline("container");
 
-@layer components {
-  .route-loading {
-    min-height: 100dvh;
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: 1.125rem;
-    color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
+/* The only place design values are defined. */
+@theme static {
+  /* Primary: red. "button" is a touch deeper, so white text on it reaches 4.5:1. */
+  --color-primary: #f04432;
+  --color-primary-bright: #ff5a46;
+  --color-primary-button: #dc3725;
+  --color-primary-hover: #c22d1d;
 
-  .route-loading-mark {
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--line);
-    border-top-color: var(--red);
-    border-radius: 999px;
-    animation: route-spin 800ms linear infinite;
-  }
+  /* Secondary: blue. */
+  --color-secondary: #315cff;
+  --color-secondary-button: #4a66ee;
+
+  /* Backgrounds */
+  --color-bg: #08090d;
+  --color-bg-red: #0b080c;
+  --color-bg-blue: #090b13;
+  --color-band: #10121a;
+  --color-surface: #11141c;
+  --color-card: #141720;
+
+  /* Text and lines */
+  --color-white: #fff;
+  --color-text: #f2f0ea;
+  --color-copy: #c5c2bd;
+  --color-muted: #b6b7bd;
+  --color-line: rgba(242, 240, 234, .16);
+  --color-card-line: rgba(255, 255, 255, .1);
+  --color-picture-line: rgba(255, 255, 255, .14);
+
+  /* The contact form: red glass from deep to bright, lit violet from the top right, with darker fields */
+  --color-form-deep: #b83530;
+  --color-form: #cd392f;
+  --color-form-bright: #ec4839;
+  --color-form-light: #c364c2;
+  --color-form-line: rgba(255, 255, 255, .3);
+  --color-field: rgba(7, 8, 11, .42);
+  --color-field-line: rgba(255, 255, 255, .42);
+  --color-placeholder: rgba(255, 255, 255, .76);
+
+  /* Messages */
+  --color-success: #7bdfa4;
+  --color-success-bg: #123524;
+  --color-success-line: #3c9862;
+  --color-error: #ffaaa0;
+  --color-error-bg: #351a1b;
+  --color-error-line: #aa5b58;
+  --color-whatsapp-bg: #172a20;
+  --color-whatsapp-line: #497a5e;
+
+  /* Drawn examples: phone frames, and the light screens inside the demos */
+  --color-phone: #1b1e29;
+  --color-demo-ink: #14161f;
+  --color-demo-soft: #565b6b;
+  --color-demo-line: #e2e5ee;
+  --color-demo-tint: #f2f4f9;
+
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 24px;
+  --spacing-6: 32px;
+  --spacing-7: 48px;
+  --spacing-8: 64px;
+  --spacing-9: 96px;
+  --spacing-10: 128px;
+  --spacing-section: 128px;
+
+  --text-h1: clamp(44px, 6.4vw, 96px);
+  --text-h2: clamp(36px, 5vw, 76px);
+  --text-h3: clamp(22px, 2vw, 28px);
+  --text-body: 16px;
+  --text-small: 13px;
+
+  --radius-field: 10px;
+  --radius-card: 18px;
+  --radius-pill: 99px;
+
+  /* Motion. Values mirror src/components/motion/tokens.ts. */
+  --ease-brand: cubic-bezier(.22, 1, .36, 1);
+  --hover: .2s;
+  --reveal: .6s;
+  --hero: .9s;
 }
-
-@keyframes route-spin {
-  to { transform: rotate(360deg); }
+@layer theme {
+  @media (max-width: 1024px) { :root { --spacing-section: 96px; } }
+  @media (max-width: 680px) { :root { --spacing-section: 72px; } }
 }

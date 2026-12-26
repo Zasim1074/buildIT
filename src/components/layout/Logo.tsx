@@ -17,7 +17,7 @@ export function Logo({
       className={`brand ${compact ? "brand-compact" : ""}`}
       aria-label={`${site.displayName} home`}
     >
-      <span className="brand-image"><Image src="/build-it-wordmark.png" alt="" width={2134} height={737} priority /></span>
+      <span className="brand-image"><Image src="/build-it-wordmark.png" alt="" width={560} height={143} priority /></span>
     </Link>
   );
 }

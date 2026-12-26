@@ -1,41 +1,58 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { AbstractVisual } from "@/components/visuals/AbstractVisual";
+import { Plus } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { ContactBlock } from "@/components/sections/ContactBlock";
 import { Container } from "@/components/ui/Container";
-import { ProcessSteps } from "@/components/motion/ProcessSteps";
-import { ProjectStack } from "@/components/motion/ProjectStack";
+import { Flights } from "@/components/motion/Flights";
+import { HeroWork } from "@/components/motion/HeroWork";
+import { ProjectGallery } from "@/components/motion/ProjectGallery";
+import { Reveal } from "@/components/motion/Reveal";
+import { ServiceRing } from "@/components/motion/ServiceRing";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { hero, services, projects } from "@/data/data";
+import { faqs, hero, services, projects, shownBy } from "@/data/data";
+import type { ProjectSlug } from "@/types";
 import { absoluteUrl } from "@/config/seo";
 import { pageSeo } from "@/config/seo-content";
 import { webPageSchema, websiteSchema } from "@/lib/structured-data";
 
+const project = (slug: ProjectSlug) => projects.find((item) => item.slug === slug)!;
+
+// Services with real work to show come first, the one with most examples leading.
+const shown = services.filter((service) => shownBy(service).length).sort((a, b) => shownBy(b).length - shownBy(a).length);
+
 export default function Home() {
-  const featured = [...projects].sort((a, b) => Number(b.status === "Client project") - Number(a.status === "Client project"));
   return <>
-    <section className="hero"><Container className="hero-inner">
-      <div className="hero-label"><span>Websites · Digital products · Software</span></div><div className="hero-copy"><h1><span>{hero.heading}</span>{" "}<span className="hero-heading-emphasis">{hero.headingEmphasis}</span></h1><p>{hero.description}</p><div className="hero-actions"><ButtonLink href="/#contact">{hero.primaryCta}</ButtonLink><ButtonLink href="/work" variant="ghost">{hero.secondaryCta}</ButtonLink></div></div>
-      <div className="hero-art"><AbstractVisual /></div>
+    <section className="hero spotlight"><Container className="hero-inner">
+      <div>
+        <p className="hero-label">{hero.label}</p>
+        <h1><span className="hero-line">You imagine it.</span>{" "}<span className="hero-line accent">We build IT.</span></h1>
+        <p className="hero-copy">{hero.description}</p>
+        <div className="hero-actions"><ButtonLink href="/#contact">{hero.primaryCta}</ButtonLink><ButtonLink href="/work" variant="ghost">{hero.secondaryCta}</ButtonLink></div>
+      </div>
+      <HeroWork front={project("hotel-sanwariya")} back={project("blue-ribbon-bakery")} phone={project("trackhire")} />
     </Container></section>
-    <section className="studio-intro" id="about" aria-labelledby="studio-intro-heading">
-      <Container>
-        <div className="studio-intro-heading"><span className="eyebrow">About Build IT</span><h2 id="studio-intro-heading"><span>Know us</span> before you <span>work with us.</span></h2><div className="studio-values" aria-label="Our approach"><div><span>01 / LISTEN</span><p>Understand the idea.</p></div><div><span>02 / CREATE</span><p>Make every detail count.</p></div><div><span>03 / DELIVER</span><p>Build for the real world.</p></div></div></div>
-        <div className="studio-intro-copy"><p className="studio-intro-lead">We’re a small team building meaningful digital experiences for ambitious ideas.</p><p>Build IT is a two-founder studio creating websites, digital products and software. We work closely with you from the first conversation to the final handover, turning your goals into practical tools people want to use.</p></div>
-      </Container>
-    </section>
+    <section className="section work-section" id="work" aria-labelledby="work-heading"><ProjectGallery projects={projects} /></section>
     <section className="section services-section" id="services" aria-labelledby="services-heading">
-      <Container>
-        <div className="services-intro"><div><span className="eyebrow">What we do</span><h2 id="services-heading"><span>Services</span><br />we provide.</h2></div><p>Whether you’re starting fresh or building on what you have, we’ll help you create something that works for your business.</p></div>
-        <div className="home-services">{services.map(service => <div className="service-compact" key={service.slug}><ServiceIcon slug={service.slug} /><span>{service.title}</span></div>)}</div>
-        <div className="services-footer"><Link className="section-link" href="/services">View all services <ArrowUpRight aria-hidden="true" size={17}/></Link></div>
+      <ServiceRing items={[...shown, ...services.filter(service => !shown.includes(service))].map(service => ({ service, examples: shownBy(service) }))} />
+    </section>
+    <section className="section faq-section" aria-labelledby="faq-heading">
+      <Container className="faq-layout">
+        <Reveal className="faq-intro">
+          <h2 id="faq-heading">Before you <span className="accent">ask.</span></h2>
+          <p>See how a project goes, step by step, from the first problem to the live page.</p>
+          <ButtonLink href="/process" variant="ghost">How we come up with a solution</ButtonLink>
+        </Reveal>
+        <Reveal className="faq-list">
+          {faqs.map(({ question, answer }) => (
+            <details key={question}>
+              <summary>{question}<Plus size={20} aria-hidden="true" /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </Reveal>
       </Container>
     </section>
-    <section className="section work-section" id="work"><Container><ProjectStack projects={featured} /></Container></section>
-    <section className="section process-section"><Container className="home-process"><div><span className="eyebrow">How it feels to work with us</span><h2>How we come<br />up with a <span>solution.</span></h2><p>Know what happens next, what we need from you and what the work involves.</p></div><ProcessSteps /></Container></section>
     <div className="contact-page"><ContactBlock /></div>
+    <Flights />
     <JsonLd data={[websiteSchema(), webPageSchema({path:"/",name:pageSeo.home.title,description:pageSeo.home.description,mainEntity:{"@id":absoluteUrl("/#organization")},about:{"@id":absoluteUrl("/#organization")}})]} />
   </>;
 }

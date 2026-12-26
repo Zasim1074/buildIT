@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": {
-    "name": "calystr-studio-site",
+    "name": "build-it-site",
     "productType": "premium software engineering studio",
     "stack": [
       "nextjs",
@@ -11,7 +11,7 @@
   },
   "sources": {
     "tokens": [
-      "src/app/globals.css"
+      "src/app/tailwind.css"
     ],
     "components": [
       "src/components/ui"
@@ -26,34 +26,29 @@
   "design": {
     "colorMode": "dark",
     "colors": {
-      "--muted": {
-        "value": "#a7a9b3",
-        "source": "src/app/globals.css"
+      "--color-muted": {
+        "value": "#b6b7bd",
+        "source": "src/app/tailwind.css"
       }
     },
     "typography": {
-      "--text": {
+      "--color-text": {
         "value": "#f2f0ea",
-        "source": "src/app/globals.css"
+        "source": "src/app/tailwind.css"
       }
     },
-    "spacing": {
-      "--container": {
-        "value": "1440px",
-        "source": "src/app/globals.css"
-      }
-    },
+    "spacing": {},
     "radius": {
-      "--radius": {
-        "value": "24px",
-        "source": "src/app/globals.css"
+      "--radius-card": {
+        "value": "18px",
+        "source": "src/app/tailwind.css"
       }
     },
     "shadows": {},
     "motion": {
-      "--ease": {
+      "--ease-brand": {
         "value": "cubic-bezier(.22,1,.36,1)",
-        "source": "src/app/globals.css"
+        "source": "src/app/tailwind.css"
       }
     },
     "density": "unknown"
@@ -70,7 +65,7 @@
   },
   "constraints": {
     "must": [
-      "Preserve the CALYSTR red-led dark technical identity",
+      "Preserve the Build IT red-led dark technical identity",
       "Use existing tokens and primitives before adding alternatives",
       "Maintain visible focus, keyboard access, and reduced-motion support"
     ],
@@ -101,11 +96,11 @@
     },
     {
       "fact": "design.colorMode:light",
-      "source": "src/app/globals.css"
+      "source": "src/app/tailwind.css"
     },
     {
       "fact": "design.tokens",
-      "source": "src/app/globals.css"
+      "source": "src/app/tailwind.css"
     },
     {
       "fact": "project.instructions",

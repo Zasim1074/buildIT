@@ -5,7 +5,7 @@ Generated from project sources at 2026-11-21T09:56:55.772Z.
 
 ## Project
 
-- Name: calystr-studio-site
+- Name: build-it-site
 - Product type: Premium software engineering studio
 - Stack: nextjs, react, tailwind-v4
 - Color mode: dark
@@ -13,7 +13,7 @@ Generated from project sources at 2026-11-21T09:56:55.772Z.
 
 ## Sources
 
-- Tokens: src/app/globals.css
+- Tokens: src/app/tailwind.css
 - Components: src/components/ui
 - Assets: assets
 - Instructions: AGENTS.md
@@ -27,29 +27,25 @@ Generated from project sources at 2026-11-21T09:56:55.772Z.
 
 ### Colors
 
-- `--muted`: `#a7a9b3` (src/app/globals.css)
+- `--color-muted`: `#b6b7bd` (src/app/tailwind.css)
 
 ### Typography
 
-- `--text`: `#f2f0ea` (src/app/globals.css)
-
-### Spacing
-
-- `--container`: `1440px` (src/app/globals.css)
+- `--color-text`: `#f2f0ea` (src/app/tailwind.css)
 
 ### Radius
 
-- `--radius`: `24px` (src/app/globals.css)
+- `--radius-card`: `18px` (src/app/tailwind.css)
 
 ### Motion
 
-- `--ease`: `cubic-bezier(.22,1,.36,1)` (src/app/globals.css)
+- `--ease-brand`: `cubic-bezier(.22,1,.36,1)` (src/app/tailwind.css)
 
 ## Constraints
 
 ### Must
 
-- Preserve the CALYSTR red-led dark technical identity
+- Preserve the Build IT red-led dark technical identity
 - Use existing tokens and primitives before adding alternatives
 - Maintain visible focus, keyboard access, and reduced-motion support
 

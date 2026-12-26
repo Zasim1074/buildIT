@@ -10,23 +10,31 @@ export const pageSeo = {
   },
   services: {
     title: "Website & Software Development Services",
-    description: "Explore Build IT's website, application, software, mobile, and backend engineering services for businesses in India.",
+    description: "Explore Build IT's SaaS, website, custom software, mobile and backend engineering services for businesses in India.",
   },
   work: {
     title: "Selected Web & Software Projects",
-    description: "Explore Build IT client work and concept studies for hospitality and bakery businesses.",
+    description: "See how Build IT designed and built a hotel website, a hiring platform, a bakery storefront and an AI testing workspace.",
+  },
+  process: {
+    title: "How We Work, Step by Step",
+    description: "The six steps Build IT takes from your problem to a live product: what we do in each one and what we need from you.",
   },
   about: {
     title: "About Our Technology Studio",
-    description: "Meet the two-person founding team behind Build IT and learn how we approach product design, software engineering and delivery.",
+    description: "Meet the two of us behind Build IT and learn how we approach product design, software engineering and delivery.",
   },
   contact: {
     title: "Discuss Your Software Project",
-    description: "Tell Build IT about your website, custom software, or mobile application project and receive a practical next step from the founding team.",
+    description: "Tell us about your website, custom software or mobile application project, and we will reply with a practical next step.",
   },
-} satisfies Record<"home" | "services" | "work" | "about" | "contact", SeoEntry>;
+} satisfies Record<"home" | "services" | "work" | "process" | "about" | "contact", SeoEntry>;
 
 export const serviceSeo = {
+  "saas-development": {
+    title: "SaaS Product Development",
+    description: "Take a SaaS idea from first scope to a live product, with customer accounts, subscription billing, dashboards and the backend behind them.",
+  },
   "business-websites": { title: "Business Websites & Landing Pages", description: "Business websites and landing pages designed to connect with customers." },
   "redesigns": { title: "Website Redesigns & Improvements", description: "Improve an existing website with focused design, usability and performance updates." },
   "website-development": {

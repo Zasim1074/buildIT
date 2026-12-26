@@ -1,9 +1,10 @@
-import { PageHero } from "@/components/ui/PageHero";
-import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { ServiceDesk } from "@/components/motion/ServiceDesk";
+import { serviceDrawings } from "@/components/motion/ServiceDrawings";
+import { ContactBlock } from "@/components/sections/ContactBlock";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { ButtonLink } from "@/components/ui/ButtonLink";
-import { services } from "@/data/data";
+import { projects, services, shownBy } from "@/data/data";
 import { pageSeo } from "@/config/seo-content";
 import { createPageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, webPageSchema } from "@/lib/structured-data";
@@ -18,37 +19,21 @@ const breadcrumbs = [
 export default function ServicesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Services"
-        title="Engineering capability, focused on business outcomes."
-        copy="From a high-performing website to a custom operating system, we design the experience and engineer the system behind it."
-        breadcrumbs={breadcrumbs}
-      />
-      <section className="section services-catalog">
-        <Container>
-          <div className="catalog-intro">
-            <span className="eyebrow">{services.length} connected capabilities</span>
-            <p>Engage us for one focused requirement or for the full path from product definition to deployment and ongoing care.</p>
+      <section className="services-hero">
+        <Container className="service-desk">
+          <div className="desk-head">
+            <Breadcrumbs items={breadcrumbs} />
+            <h1>What we build, <span className="accent">and what you get.</span></h1>
+            <p>Choose a service to see what is included and how the work runs.</p>
           </div>
-          <div className="service-grid">
-            {services.map((service, index) => (
-              <article className={`service-card service-card-${(index % 4) + 1}`} key={service.slug}>
-                <div className="service-card-head">
-                  <ServiceIcon slug={service.slug} />
-                </div>
-                <h2>{service.title}</h2>
-                <p>{service.summary}</p>
-                <div className="service-commercial">
-                  <div><b>Problem</b><span>{service.problems[0]}</span></div>
-                  <div><b>Value</b><span>{service.value}</span></div>
-                  <div><b>Includes</b><span>{service.deliverables.slice(0, 2).join(" · ")}</span></div>
-                </div>
-                <ButtonLink href="/#contact" variant="ghost">Discuss this service</ButtonLink>
-              </article>
-            ))}
-          </div>
+          <ServiceDesk items={services.map((service) => ({
+            service,
+            pictures: serviceDrawings[service.slug] ? [] : shownBy(service),
+            proof: projects.filter((project) => service.relatedProjectSlugs.includes(project.slug)),
+          }))} />
         </Container>
       </section>
+      <div className="contact-page"><ContactBlock /></div>
       <JsonLd
         data={[
           webPageSchema({

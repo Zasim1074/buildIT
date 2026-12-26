@@ -1,0 +1,70 @@
+/* Three open orbital loops meet at a common center, each on its own
+   tilted plane. The 120-degree azimuths echo the supplied sketch. */
+.spinner {
+  --spinner-size: 5rem;
+  --ring-size: 72%;
+  --stroke: calc(var(--spinner-size) * .045);
+  --travel: calc(var(--spinner-size) * .13);
+  --assembly-time: .55s;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--spinner-size);
+  height: var(--spinner-size);
+  vertical-align: middle;
+  perspective: calc(var(--spinner-size) * 4);
+}
+.page { --spinner-size: 5rem; }
+.inline { --spinner-size: 1.5rem; }
+
+.globe {
+  position: relative;
+  display: block;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  transform-style: preserve-3d;
+  animation: globe-spin 1.4s linear var(--assembly-time) infinite;
+}
+.arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  /* An open loop, not a third of one flat ring. The gap makes the three
+     intersecting orbits legible when they pass in front of one another. */
+  background: conic-gradient(
+    from 56deg,
+    transparent 0deg,
+    var(--color-secondary) 8deg,
+    var(--color-primary-bright) 28deg,
+    var(--color-primary) 105deg 215deg,
+    var(--color-primary-bright) 260deg,
+    var(--color-secondary) 280deg,
+    transparent 292deg 360deg
+  );
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke)), #000 0);
+  transform: rotateZ(var(--angle)) rotateX(58deg);
+  animation: join-globe var(--assembly-time) var(--ease-brand) both;
+  backface-visibility: visible;
+}
+.first { --angle: 0deg; }
+.second { --angle: 120deg; }
+.third { --angle: 240deg; }
+
+@keyframes join-globe {
+  from {
+    transform: rotateZ(var(--angle)) translateY(calc(-1 * var(--travel))) rotateX(58deg);
+    opacity: .35;
+  }
+  to {
+    transform: rotateZ(var(--angle)) translateY(0) rotateX(58deg);
+    opacity: 1;
+  }
+}
+@keyframes globe-spin {
+  from { transform: rotate3d(.8, 1, .35, 0deg); }
+  to { transform: rotate3d(.8, 1, .35, 360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe, .arc { animation: none; }
+}

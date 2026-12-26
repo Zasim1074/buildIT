@@ -1,4 +1,6 @@
-const productionSiteUrl = "https://calyster.vercel.app";
+// Vercel names its own production domain, so canonical links stay right if the domain changes.
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const productionSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelDomain ? `https://${vercelDomain}` : "https://build-it-ruddy-eight.vercel.app");
 const isProductionDeployment = process.env.VERCEL_ENV
   ? process.env.VERCEL_ENV === "production"
   : process.env.NODE_ENV === "production";
@@ -18,7 +20,7 @@ export const seoConfig = {
   locale: "en_IN",
   titleTemplate: "%s | Build IT",
   defaultTitle: "Build IT | Web & Software Development",
-  defaultDescription: "Build IT designs and engineers high-performance websites, custom software, and mobile applications for businesses in India.",
+  defaultDescription: "Build IT designs and engineers high-performance websites, SaaS products, custom software and mobile applications for businesses in India.",
   twitterCard: "summary_large_image" as const,
   publicContact: {
     email: null,

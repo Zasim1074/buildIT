@@ -1,0 +1,62 @@
+/* ---------- Case study ---------- */
+.project-detail-hero{padding-bottom:var(--spacing-7)}
+.case-facts{display:flex;flex-wrap:wrap;gap:var(--spacing-5) var(--spacing-8);margin-top:var(--spacing-7)}
+.case-facts dt{margin-bottom:var(--spacing-1);font-size:14px;color:var(--color-muted)}
+.case-facts dd{font-weight:500}
+
+/* The stage stays put while the pages inside the two frames scroll. */
+.tour{position:relative;height:300svh}
+.tour-stage{position:sticky;top:0;display:flex;align-items:center;height:100svh}
+.tour-desktop,.tour-phone{container-type:size;overflow:hidden;background:var(--color-surface);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.tour-desktop{width:min(86%,calc(82svh*1.6));aspect-ratio:1.6;border-radius:var(--radius-card)}
+.tour-phone{position:absolute;right:0;bottom:7svh;width:clamp(170px,19%,250px);aspect-ratio:.47;border:6px solid var(--color-phone);border-radius:34px}
+.tour-page img{display:block;width:100%;height:auto}
+.tour[data-still]{height:auto}
+.tour[data-still] .tour-stage{position:static;height:auto}
+.tour[data-still] .tour-desktop{width:100%;height:auto}
+@media(max-width:700px){
+  .tour[data-phone]{height:260svh}
+  .tour[data-phone] .tour-stage{justify-content:center}
+  .tour[data-phone] .tour-desktop{display:none}
+  .tour-phone{position:static;width:min(74vw,calc(78svh*.47))}
+}
+@media(min-width:701px) and (max-width:1100px) and (orientation:portrait) and (prefers-reduced-motion:no-preference){.tour-stage{top:calc(50svh - 40vw);height:80vw}}
+@media(prefers-reduced-motion:reduce),(scripting:none){
+  .tour,.tour[data-phone]{height:auto}
+  .tour-stage{position:relative;height:auto}
+  .tour-page{transform:none!important}
+  .tour-phone{bottom:-24px}
+}
+
+.case-body h2{max-width:22ch}
+.case-body p{color:var(--color-copy)}
+.case-problem{display:grid;grid-template-columns:.35fr 1fr;gap:5vw}
+.case-problem h3{color:var(--color-muted);font-size:var(--text-body);letter-spacing:0}
+.case-problem p{max-width:26em;font-size:clamp(22px,2.7vw,40px);line-height:1.3;letter-spacing:-.03em;color:var(--color-text)}
+.case-decisions{display:grid;gap:clamp(64px,9vw,128px);margin-block:var(--spacing-section)}
+.case-decision{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:5vw;align-items:center}
+.case-decision:nth-child(even):has(img){grid-template-columns:minmax(0,1fr) minmax(0,.62fr)}
+.case-decision:nth-child(even) .case-picture{order:-1}
+.case-decision h2{margin-bottom:var(--spacing-4);font-size:clamp(28px,3vw,44px);line-height:1.1}
+.case-decision p{max-width:34em}
+.case-decision:not(:has(img)){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;padding-top:var(--spacing-6);border-top:1px solid var(--color-line)}
+.case-decisions:has(>.case-decision:not(:has(img))+.case-decision:not(:has(img)))>.case-decision:not(:has(img))+.case-decision:not(:has(img)){margin-top:calc(-.5*clamp(64px,9vw,128px))}
+.case-picture{overflow:hidden;border-radius:var(--radius-card);background:var(--color-surface)}
+.case-picture img{display:block;width:100%;height:auto}
+/* A tall picture, such as a form, keeps a sensible size. */
+.case-picture[data-tall]{justify-self:center;width:min(100%,520px)}
+.case-under{display:grid;grid-template-columns:.35fr 1fr;gap:var(--spacing-5) 5vw;padding-top:var(--spacing-6);border-top:1px solid var(--color-line)}
+.case-under h2{font-size:var(--text-body);font-weight:500;letter-spacing:0;line-height:1.65;color:var(--color-muted)}
+.case-under p{max-width:44em}
+.case-under p+p{margin-top:var(--spacing-4)}
+.case-tech{color:var(--color-text)!important}
+.case-next{padding-block:var(--spacing-section);border-top:1px solid var(--color-line)}
+.case-next .container{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--spacing-6)}
+.case-next a:first-child span{display:block;margin-bottom:var(--spacing-2);color:var(--color-muted)}
+.case-next strong{display:flex;align-items:center;gap:.3em;font-size:var(--text-h2);font-weight:450;line-height:1.06;letter-spacing:-.045em}
+.case-next strong svg{width:.6em;height:.6em;color:var(--color-muted);transition:transform var(--hover) var(--ease-brand)}
+.case-next a:hover strong svg{transform:translate(4px,-4px)}
+@media(max-width:900px){
+  .case-problem,.case-under,.case-decision,.case-decision:nth-child(even):has(img),.case-decision:not(:has(img)){grid-template-columns:minmax(0,1fr);gap:var(--spacing-5)}
+  .case-decision:nth-child(even) .case-picture{order:0}
+}

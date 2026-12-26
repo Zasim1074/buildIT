@@ -1,0 +1,29 @@
+.site-header{position:fixed;z-index:50;isolation:isolate;width:100%;background:var(--color-bg);border-bottom:1px solid var(--color-line);transition:transform .3s var(--ease-brand)}
+.site-header.menu-open{background:var(--color-bg)}
+/* Hides on scroll down, returns on scroll up. */
+.site-header[data-hidden]:not(.menu-open){transform:translateY(-100%)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+
+.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:650;letter-spacing:.01em}
+.brand-image{flex:none;width:140px}
+.nav-scroll-progress{position:fixed;z-index:51;top:0;left:0;width:100%;height:1.5px;overflow:hidden;pointer-events:none}
+.nav-scroll-progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--color-primary),var(--color-secondary));transform-origin:left center;transform:scaleX(var(--scroll-progress,0))}
+
+.desktop-nav{display:flex;align-items:center;gap:var(--spacing-6);font-size:14px}
+.desktop-nav>a:not(.nav-cta){display:inline-flex;align-items:center;min-height:44px;color:var(--color-text);transition:color var(--hover)}
+.desktop-nav>a:not(.nav-cta):hover,.site-header nav>a[aria-current]{color:var(--color-primary)}
+.nav-cta{padding:13px 20px;background:linear-gradient(120deg,var(--color-primary-button),var(--color-secondary-button));color:var(--color-white);font-weight:600;border-radius:var(--radius-pill)}
+.nav-cta:hover{background:var(--color-primary-button)}
+
+/* Links in the middle, the call to action at the edge. */
+@media(min-width:901px){.desktop-nav{flex:1}.desktop-nav>a:first-child{margin-left:auto}.nav-cta{margin-left:auto}}
+.menu-button{display:none}
+@media(max-width:900px){
+  .desktop-nav{display:none}
+  .menu-button{display:grid;place-items:center;width:44px;height:44px}
+  .mobile-nav{position:fixed;inset:73px 0 0;z-index:60;display:flex;flex-direction:column;min-height:calc(100dvh - 73px);padding:20px;overflow-y:auto;overscroll-behavior:contain;background:var(--color-bg);box-shadow:inset 0 1px var(--color-line)}
+  .mobile-nav a{position:relative;z-index:1;display:flex;align-items:center;gap:20px;min-height:56px;padding-block:16px;border-bottom:1px solid var(--color-line);font-size:clamp(23px,5vw,30px)}
+  .mobile-nav span{font-size:10px;color:var(--color-muted)}
+}
+@media(min-width:901px){.mobile-nav{display:none}}
+

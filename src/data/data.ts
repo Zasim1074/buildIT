@@ -26,16 +26,31 @@ export const brand = {
 } as const;
 
 export const navigation = [
-  { label: "About", href: "#about" }, { label: "Work", href: "#work" },
-  { label: "Services", href: "#services" }, { label: "Contact us", href: "#contact" },
+  { label: "Work", href: "#work" }, { label: "Services", href: "#services" },
+  { label: "About", href: "/about" }, { label: "Contact us", href: "#contact" },
 ];
 
 export const hero = {
-  eyebrow: "Build IT · Delhi, India",
-  heading: "You imagine it.",
-  headingEmphasis: "We build IT.",
-  description: "We build websites and digital products designed to help your business reach more customers, work smarter and grow. Clear scope, thoughtful delivery and a direct line to the people building it.",
-  primaryCta: "Discuss your product", secondaryCta: "View our work",
+  label: "Websites · Digital products · Software",
+  description: "Websites, SaaS products and custom software that help your business reach more customers, work smarter and grow.",
+  primaryCta: "Discuss your project", secondaryCta: "View our work",
+};
+
+export const about = "We’re a two-person studio creating websites, digital products and software. We work closely with you from the first conversation to the final handover. We listen first, make every detail count and build for the real world.";
+
+const saasService: Service = {
+  slug: "saas-development",
+  title: "SaaS Product Development",
+  shortTitle: "SaaS products",
+  benefit: "From idea to live product.",
+  summary: "We take a SaaS idea from first scope to a live product: accounts, billing, dashboards and the backend behind them.",
+  audience: "Founders and teams turning a product idea into software customers can sign up for.",
+  value: "A focused first release that customers can sign in to and pay for, on a base you can extend.",
+  problems: ["An idea with no clear first release"],
+  deliverables: ["Product scope and MVP plan", "Sign-in, roles and customer accounts", "Subscription billing setup", "Admin dashboard", "Deployment and support"],
+  deliverySteps: ["Agree the users, the core job and the first release", "Design the product flows and data model", "Build accounts, billing and the core product in increments", "Launch, document and support the live product"],
+  relatedProjectSlugs: ["trackhire"],
+  faqs: [],
 };
 
 const legacyServices: Service[] = [
@@ -43,6 +58,7 @@ const legacyServices: Service[] = [
     slug: "website-development",
     title: "Website Development",
     shortTitle: "Websites",
+    benefit: "A fast, credible site that explains your offer.",
     summary: "Fast, distinctive marketing websites built to clarify your offer and turn attention into qualified conversations.",
     audience: "Businesses whose current website no longer reflects the quality of their work.",
     value: "A credible, fast digital presence designed to create trust and support measurable demand.",
@@ -59,13 +75,14 @@ const legacyServices: Service[] = [
     slug: "custom-software",
     title: "Custom Software Development",
     shortTitle: "Custom software",
+    benefit: "One system, no spreadsheets.",
     summary: "Purpose-built business software for operations that cannot be solved well by a generic subscription tool.",
     audience: "Growing teams whose processes have become constrained by spreadsheets, manual handoffs or inflexible software.",
     value: "A maintainable system shaped around your operation, reducing repetitive work and giving the business greater control.",
     problems: ["Core workflows split across disconnected tools", "Important operational knowledge living in spreadsheets", "Off-the-shelf software forcing inefficient processes"],
     deliverables: ["Workflow discovery and product specification", "System architecture and interface design", "Full-stack implementation, testing and deployment"],
     deliverySteps: ["Map the workflow, users and constraints", "Define product scope, data and system boundaries", "Build and validate in focused increments", "Prepare deployment and document the system"],
-    relatedProjectSlugs: [],
+    relatedProjectSlugs: ["trackhire"],
     faqs: [
       { question: "When is custom software worth considering?", answer: "It is worth evaluating when important workflows are held back by disconnected tools or repeated manual work. Discovery should compare a custom build with process changes and integrations before committing." },
       { question: "Do requirements need to be fully documented before a project starts?", answer: "No. We can begin by mapping the current workflow, users and constraints, then turn the findings into a clear scope and delivery plan." },
@@ -75,6 +92,7 @@ const legacyServices: Service[] = [
     slug: "web-applications",
     title: "Web Application Development",
     shortTitle: "Web applications",
+    benefit: "Dashboards and portals shaped around how people work.",
     summary: "Dashboards, portals and customer-facing products shaped around the way people actually work.",
     audience: "Teams launching a digital product or modernizing an important browser-based workflow.",
     value: "A responsive, secure product foundation that can evolve as users and business requirements change.",
@@ -91,6 +109,7 @@ const legacyServices: Service[] = [
     slug: "mobile-applications",
     title: "Mobile Application Development",
     shortTitle: "Mobile apps",
+    benefit: "One app for iPhone and Android.",
     summary: "Focused iOS and Android experiences built for reliability in real-world use.",
     audience: "Businesses that need customer or operational workflows available on mobile.",
     value: "One coherent cross-platform experience with a codebase designed for efficient iteration and support.",
@@ -107,13 +126,14 @@ const legacyServices: Service[] = [
     slug: "api-backend-development",
     title: "Backend & API Engineering",
     shortTitle: "Backend systems",
+    benefit: "The engine behind your app.",
     summary: "Dependable APIs and data systems that give customer-facing products a strong technical core.",
     audience: "Product teams modernizing brittle services or building a new platform foundation.",
     value: "A stable technical core that makes integrations, new product channels and future development safer.",
     problems: ["Unreliable integrations and slow endpoints", "Inconsistent data and unclear service boundaries", "Scaling and deployment constraints"],
     deliverables: ["API and data model design", "Authentication, testing and documentation", "Containerized deployment and monitoring"],
     deliverySteps: ["Map consumers, integrations and data ownership", "Design contracts, authentication and data models", "Implement APIs with validation and automated tests", "Document, deploy and monitor the service"],
-    relatedProjectSlugs: [],
+    relatedProjectSlugs: ["trackhire", "llm-reliability-lab"],
     faqs: [
       { question: "Can you integrate an API with systems we already use?", answer: "Yes, when the existing system exposes a suitable interface and the required access is available. Integration constraints are reviewed during discovery." },
       { question: "Can you improve a backend without replacing the whole product?", answer: "Yes. The current system can be assessed first, then improved in focused steps where that is safer and more practical than a rewrite." },
@@ -123,6 +143,7 @@ const legacyServices: Service[] = [
     slug: "maintenance-deployment",
     title: "Maintenance & Deployment",
     shortTitle: "Care & deployment",
+    benefit: "Steady releases and technical care after launch.",
     summary: "Ongoing technical care for software that the business cannot afford to neglect.",
     audience: "Teams that need dependable releases and accountable technical ownership after launch.",
     value: "Continuity after launch, fewer release surprises and a technical partner who already understands the system.",
@@ -138,10 +159,10 @@ const legacyServices: Service[] = [
 ];
 
 export const businessValues = [
-  { title:"Direct senior ownership", description:"The founders stay close to discovery, technical decisions, delivery and communication. Context does not disappear into account-management layers." },
-  { title:"Business before technology", description:"We begin with the operational or commercial outcome, then choose the smallest credible technical approach that can deliver it." },
-  { title:"Engineered for change", description:"Clear architecture, typed interfaces and documented decisions make the product easier to extend after the first release." },
-  { title:"Honest delivery", description:"Trade-offs, risks and progress stay visible. We do not manufacture certainty, metrics or theatre where evidence is still developing." },
+  { title:"Work directly with us", description:"We handle discovery, technical decisions, delivery and communication ourselves, so nothing gets lost in between." },
+  { title:"Business before technology", description:"We start with the result your business needs, then choose the simplest technical approach that can deliver it." },
+  { title:"Built to change", description:"Clear structure and documented decisions make your product easier to extend after the first release." },
+  { title:"Honest delivery", description:"You see the trade-offs, risks and progress as we go. If we don’t know something yet, we say so." },
 ];
 
 export const industries = [
@@ -152,87 +173,106 @@ export const industries = [
 
 export const projects: Project[] = [
   {
+    slug: "hotel-sanwariya", title: "Hotel Sanwariya", type: "Hospitality website", status: "Client project",
+    summary: "A website for a hotel in Indore that shows every room with its price and sends booking requests straight to the hotel’s WhatsApp.",
+    role: "Design and development",
+    problem: "Guests need to see the rooms, know the price and reach the hotel without hunting through booking sites.",
+    decisions: [
+      { title: "Bookings arrive on WhatsApp", body: "The guest picks a room, dates and number of people. The site turns that into a ready-written WhatsApp message to the hotel. There is no booking dashboard to learn or maintain.", picture: { src: "/projects/hotel-sanwariya/booking.webp", alt: "Booking form asking for name, phone, room type, guests and dates", width: 894, height: 941 } },
+      { title: "Every room has a price", body: "Single, double and triple rooms, with and without AC, are shown side by side with a photo and a nightly rate. Guests can compare before they call.", picture: { src: "/projects/hotel-sanwariya/rooms.webp", alt: "Six hotel rooms shown with photos and nightly prices", width: 1320, height: 1000 } },
+      { title: "Ready for local search", body: "Hotel details such as address, price range and check-in times are published in the format search engines read, with links to maps and the hotel’s listings on Agoda, OYO and MakeMyTrip." },
+    ],
+    architecture: "A Next.js and TypeScript website. Room types, prices and contact numbers live in one file, so an update happens in one place.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    image: "/projects/hotel-sanwariya.webp", imageAlt: "Hotel Sanwariya website preview", imageWidth: 1424, imageHeight: 890,
+    tour: {
+      desktop: { src: "/projects/hotel-sanwariya/page.webp", alt: "Hotel Sanwariya homepage on a computer", width: 1440, height: 3700 },
+      phone: { src: "/projects/hotel-sanwariya/phone.webp", alt: "Hotel Sanwariya homepage on a phone", width: 600, height: 5400 },
+    },
+    liveUrl: "https://sanwariyahotel.com/",
+  },
+  {
+    // No live link: the hosted copy cannot reach its API yet.
     slug: "trackhire", title: "TrackHire", type: "Hiring platform", status: "Independent project",
-    summary: "A hiring platform connecting candidate applications with recruiter workflows.",
-    mobileSummary: "A hiring platform for applicants and recruiters.",
-    problem: "Candidates and recruiters need clear ways to manage applications and hiring activity.",
-    challenge: "Bring candidate and recruiter workflows together in one application.",
-    solution: "A platform for finding jobs, tracking applications and managing applicants and interviews.",
-    architecture: "A React frontend backed by a FastAPI and PostgreSQL API.",
-    features: ["Candidate and recruiter workflows", "Application and interview tracking", "Role-based access"],
-    implementation: ["Job discovery and application tracking", "Recruiter tools for jobs and applicants", "Private resume access and authentication"],
-    technologies: ["React", "FastAPI", "PostgreSQL"], theme: "ember",
-    image: "/projects/trackhire-jobs.png", imageAlt: "TrackHire job search interface", liveUrl: "https://track-hire-jq.vercel.app/",
+    summary: "One platform where candidates find and track jobs, and recruiters publish roles, review applicants and schedule interviews.",
+    role: "Product design, frontend and backend",
+    problem: "Candidates rarely know where an application stands, and recruiters lose track of applicants across inboxes and spreadsheets.",
+    decisions: [
+      { title: "A résumé match that explains itself", body: "Candidates see which skills match a role, which are missing and how to improve. The score is labelled as an estimate, not a hiring decision.", picture: { src: "/projects/trackhire/match.webp", alt: "TrackHire job page with a résumé match score, skills found and skills to strengthen", width: 1425, height: 1040 } },
+      { title: "One application, seen from both sides", body: "Candidates save jobs, apply with a chosen résumé and follow each status change. Recruiters work from the same record to review applicants, schedule interviews and leave feedback." },
+      { title: "Résumés stay private", body: "Files are kept out of public reach. Each upload is checked for type, size and real file contents, and every download checks that the person is allowed to see it." },
+    ],
+    architecture: "A React interface on a FastAPI and PostgreSQL backend, with role and company permissions. Automated tests cover both the interface and the API.",
+    technologies: ["React", "FastAPI", "PostgreSQL", "SQLAlchemy"],
+    note: "TrackHire is our own product. The companies, jobs and people shown are demo data.",
+    image: "/projects/trackhire-jobs.webp", imageAlt: "TrackHire job search interface", imageWidth: 1425, imageHeight: 890,
+    tour: {
+      desktop: { src: "/projects/trackhire/page.webp", alt: "TrackHire job search on a computer", width: 1425, height: 2900 },
+      phone: { src: "/projects/trackhire/phone.webp", alt: "TrackHire job details on a phone", width: 360, height: 1900 },
+    },
+  },
+  {
+    slug: "blue-ribbon-bakery", title: "Blue Ribbon Bakery", type: "Bakery storefront", status: "Client project",
+    summary: "A storefront for a neighbourhood bakery in Old Delhi, built around browsing cakes and ordering a custom one.",
+    role: "Design and development",
+    problem: "Choosing a cake is visual, and ordering a custom one takes a long back-and-forth. Both should be easy on a phone.",
+    decisions: [
+      { title: "Shop by occasion or by name", body: "Cakes, pastries and bakery items sit behind clear tabs. Filters and search narrow the cakes by birthday, anniversary or style, with prices visible throughout.", picture: { src: "/projects/blue-ribbon-bakery/shop.webp", alt: "Bakery menu with category tabs, filters and priced cakes", width: 1440, height: 900 } },
+      { title: "A custom order in one form", body: "Occasion, delivery date, size, tiers and flavour are asked once, in order, so the bakery has what it needs to reply.", picture: { src: "/projects/blue-ribbon-bakery/custom.webp", alt: "Custom cake order form with three steps explained above it", width: 1440, height: 900 } },
+    ],
+    architecture: "A Next.js storefront. The catalogue and bakery details live in one file, separate from the design.",
+    technologies: ["Next.js", "React", "Responsive design"],
+    note: "Online ordering is still in demo mode: it prepares a WhatsApp message to the bakery and takes no payment. The customer reviews on the site are sample text.",
+    image: "/projects/blue-ribbon-bakery/home.webp", imageAlt: "Blue Ribbon Bakery storefront homepage", imageWidth: 1440, imageHeight: 900,
+    tour: {
+      desktop: { src: "/projects/blue-ribbon-bakery/page.webp", alt: "Blue Ribbon Bakery homepage on a computer", width: 1440, height: 1500 },
+      phone: { src: "/projects/blue-ribbon-bakery/phone.webp", alt: "Blue Ribbon Bakery homepage on a phone", width: 600, height: 1298 },
+    },
+    liveUrl: "https://blue-ribbon-bakery.vercel.app/",
   },
   {
     slug: "llm-reliability-lab", title: "LLM Reliability Lab", type: "AI engineering workspace", status: "Independent project",
-    summary: "A local-first workspace for investigating the reliability of LLM applications.",
-    mobileSummary: "Tools for testing LLM reliability.",
-    problem: "Teams need ways to explore model behavior, performance and adversarial inputs.",
-    challenge: "Bring evaluation and diagnostic tools into one accessible workspace.",
-    solution: "A workspace for cache benchmarks, model evaluation, bias diagnostics and prompt-injection tests.",
-    architecture: "A Next.js interface with a Python and FastAPI backend.",
-    features: ["Cache benchmarks", "Model evaluation", "Prompt-injection diagnostics"],
-    implementation: ["Experiment history and reports", "Clearly labelled demo evaluation scores", "Pattern-based prompt-injection tests"],
-    technologies: ["Next.js", "Python", "FastAPI"], theme: "cyan",
-    image: "/projects/llm-lab.png", imageAlt: "LLM Reliability Lab interface",
-  },
-  {
-    slug: "blue-ribbon-bakery", title: "Blue Ribbon Bakery", type: "Bakery storefront", status: "Concept study",
-    summary: "A custom-cake-led storefront concept for a neighborhood bakery.",
-    mobileSummary: "A storefront concept for custom cakes.",
-    problem: "A bakery needs a welcoming digital storefront that makes its cakes and custom orders easy to explore.",
-    challenge: "Translate the warmth of a local bakery into a clear shopping and enquiry experience.",
-    solution: "A responsive storefront concept with a cake catalogue, product details, a cart and a custom cake enquiry flow.",
-    architecture: "A Next.js storefront with reusable components and a central catalogue.",
-    features: ["Cake catalogue and product details", "Shopping cart and simulated checkout", "Custom cake enquiry experience"],
-    implementation: ["Responsive storefront and product browsing", "Interactive cart with simulated checkout", "Custom cake enquiry flow"],
-    technologies: ["Next.js", "React", "Responsive design"], theme: "gold",
-    image: "/projects/blue-ribbon-bakery.webp", imageAlt: "Blue Ribbon Bakery storefront concept imagery", imageWidth: 2940, imageHeight: 1620,
-  },
-  {
-    slug: "hotel-sanwariya",
-    title: "Hotel Sanwariya",
-    type: "Hospitality website",
-    status: "Client project",
-    summary: "A clear, responsive hotel website designed to present the property, rooms and guest essentials while making booking enquiries easy to start.",
-    mobileSummary: "A hotel website for browsing rooms and making enquiries.",
-    problem: "Prospective guests need a trustworthy way to understand the stay, compare room options and contact the hotel without relying on fragmented listing information.",
-    challenge: "Bring atmosphere, practical details and a direct enquiry path together in a fast experience that works well on mobile.",
-    solution: "A focused hospitality website with structured room information, property highlights, location context and prominent booking actions.",
-    architecture: "A responsive Next.js website with structured property content and direct booking enquiry paths.",
-    features: ["Room and property information", "Responsive accommodation and amenity pages", "Direct booking and contact actions"],
-    implementation: ["Responsive, mobile-first accommodation and amenity pages", "Clear booking and contact paths across the visitor journey", "Structured content and technical SEO foundations"],
-    technologies: ["Next.js", "React", "TypeScript", "SEO"],
-    theme: "gold",
-    image: "/projects/hotel-sanwariya.png",
-    imageAlt: "Hotel Sanwariya website preview",
-    imageWidth: 1440,
-    imageHeight: 900,
-    liveUrl: "https://sanwariyahotel.com/",
+    summary: "A workspace for testing an AI feature before customers rely on it: answer quality, bias, cost and prompt attacks.",
+    role: "Product design, frontend and backend",
+    problem: "An AI feature can look right in a demo and still fail with real users. Teams need a repeatable way to check it.",
+    decisions: [
+      { title: "Attack it before someone else does", body: "A set of prompt-injection tests runs against the detection rules and shows what was blocked, which rule caught it and what slipped through.", picture: { src: "/projects/llm-reliability-lab/security.webp", alt: "Security test results listing blocked and allowed prompts with the matching rule", width: 1130, height: 560 } },
+      { title: "Measure what caching saves", body: "Benchmarks report hits, misses and lookup time, and keep measured numbers apart from estimated savings.", picture: { src: "/projects/llm-reliability-lab/cache.webp", alt: "Cache benchmark results with hits, misses and lookup times", width: 1130, height: 640 } },
+      { title: "Clear about its limits", body: "Demo scores are labelled as demo scores, and each result says what it does not prove. Every run is saved, so changes can be compared." },
+    ],
+    architecture: "A Next.js interface on a Python and FastAPI service, using SQLite locally and PostgreSQL when hosted.",
+    technologies: ["Next.js", "Python", "FastAPI", "SQLAlchemy"],
+    note: "This is an engineering project that runs locally. The screens show runs with its built-in demo provider.",
+    image: "/projects/llm-reliability-lab/page.webp", imageAlt: "LLM Reliability Lab interface", imageWidth: 1440, imageHeight: 900,
+    tour: { desktop: { src: "/projects/llm-reliability-lab/page.webp", alt: "LLM Reliability Lab overview with saved test runs", width: 1440, height: 900 } },
   },
 ];
 
 export const founders = [
-  { id:"jaseem", initials:"JQ", name:"Jaseem Quraishi", role:"Co-Founder & Technical Lead", email:"jaseem1quraishi@gmail.com", linkedin:"https://www.linkedin.com/in/jaseem-quraishi/", phone:"+91 9555917856", whatsapp:"919555917856", description:"Jaseem leads technical direction from early architecture through production. His work spans frontend and backend engineering, AI integration, deployment and technical quality, with an emphasis on maintainable systems and clear engineering trade-offs." },
-  { id:"dhruv", initials:"DMV", name:"Dhruv Moses Vats", role:"Co-Founder & Business Development Lead", email:"dhruvmoses15@gmail.com", linkedin:"https://www.linkedin.com/in/dhruvmoses/", phone:"+91 9555985754", whatsapp:"919555985754", description:"Dhruv leads business development and client discovery, helping clarify goals, users and constraints before work begins. He coordinates requirements and communication through delivery so scope, decisions and next steps stay clear." },
+  { id:"jaseem", initials:"JQ", name:"Jaseem Quraishi", role:"Co-Founder & Technical Lead", email:"jaseem1quraishi@gmail.com", linkedin:"https://www.linkedin.com/in/jaseem-quraishi/", phone:"+91 9555917856", whatsapp:"919555917856", description:"Leads the technical work from early architecture to production: frontend, backend, AI integration and deployment." },
+  { id:"dhruv", initials:"DMV", name:"Dhruv Moses Vats", role:"Co-Founder & Business Development Lead", email:"dhruvmoses15@gmail.com", linkedin:"https://www.linkedin.com/in/dhruvmoses/", phone:"+91 9555985754", whatsapp:"919555985754", description:"Leads client discovery, then keeps scope, decisions and next steps clear all the way through delivery." },
 ] as const;
 
+/** What happens in each step, and what it needs from the client. */
 export const processSteps = [
-  ["Discover","Understand the business, users, constraints and why this matters now."],
-  ["Define","Turn the opportunity into scope, priorities and a shared definition of done."],
-  ["Design","Shape the experience and technical direction before expensive decisions harden."],
-  ["Build","Deliver in focused increments with visible progress and direct feedback."],
-  ["Validate","Test behavior, accessibility, performance and the edge cases that carry risk."],
-  ["Launch & support","Release carefully, document the system and stay available after launch."],
+  { title: "Talk", copy: "You tell us what goes wrong today. We ask until we understand it.", need: "the problem, in your own words." },
+  { title: "Plan", copy: "We agree what to build first, what it costs and when it is ready.", need: "a yes before any work begins." },
+  { title: "Design", copy: "You see how it will look before we build it, while changes are easy.", need: "your honest opinion." },
+  { title: "Build", copy: "We build one part at a time and show you each one.", need: "quick feedback on each part." },
+  { title: "Test", copy: "We check that it works, that it is fast and that everyone can use it.", need: "a try with your own team." },
+  { title: "Launch", copy: "It goes live. We write down how it works and stay available.", need: "the go-ahead." },
 ];
 
 export const faqs = [
   { question:"What kinds of projects are a good fit?", answer:"Projects where software has a clear business job: generating demand, improving an operation, launching a product or adding a well-defined AI capability." },
-  { question:"Who will we work with?", answer:"Directly with the two founders. Technical decisions stay with Jaseem; discovery, communication and coordination stay with Dhruv." },
+  { question:"Who will we work with?", answer:"Directly with us. Technical decisions stay with Jaseem; discovery, communication and coordination stay with Dhruv." },
   { question:"Can you work with an existing product?", answer:"Yes. We can audit an existing codebase, stabilize it and improve it incrementally when a full rebuild is not justified." },
+  { question:"How much will it cost, and how long will it take?", answer:"It depends on the scope, so we don’t publish a price list. We agree the scope, timing and cost with you before any work begins." },
+  { question:"What happens after launch?", answer:"We release carefully, document the system and stay available for support after launch." },
   { question:"How do engagements begin?", answer:"With a focused conversation about the business problem, users, current systems, constraints and desired outcome. We then recommend a practical next step." },
 ];
+
+export const nextSteps = ["Tell us the problem", "We reply", "We talk it through", "We agree scope, timing and cost"];
 
 export const inquiry = {
   heading:"Let’s build the right thing, properly.",
@@ -242,7 +282,7 @@ export const inquiry = {
 export const homeContent = {
   intro: { eyebrow: "A small studio for big ideas", title: "Made with care. Built to work.", description: "From the first conversation to the final handover, we turn your business needs into a digital experience people want to use." },
   services: { eyebrow: "What we do", title: "The right tools for what comes next.", description: "Whether you are starting fresh or improving what you have, we begin with the problem and build around your goals." },
-  work: { eyebrow: "Selected work", title: "Ideas, made real.", description: "A selection of client work, independent projects and concepts. Each is clearly labelled." },
+  work: { eyebrow: "Selected work", title: "Ideas, made real.", description: "A selection of client work and independent projects. Each is clearly labelled." },
   process: { eyebrow: "How we work", title: "A clear path from idea to launch.", description: "Direct communication, thoughtful decisions and a scope you can understand." },
   budget: { eyebrow: "Working together", title: "A good fit starts with a conversation.", description: "We work with growing businesses to define a suitable scope. Timing and costs are agreed before work begins." },
 } as const;
@@ -255,9 +295,12 @@ export const homeServices = [
 ] as const;
 
 export const homeServiceDetails: Service[] = [
-  { ...legacyServices[0], slug: "business-websites", title: "Business websites & landing pages", shortTitle: "Business websites", summary: homeServices[0].description },
-  { ...legacyServices[0], slug: "redesigns", title: "Redesigns & improvements", shortTitle: "Redesigns", summary: homeServices[1].description, audience: "Businesses looking to improve an existing website.", value: "A clearer, more effective website that builds on what already works.", problems: ["Outdated design and unclear messaging", "Difficult navigation or poor mobile experience", "Slow or hard-to-maintain pages"], deliverables: ["Existing website review", "Design and usability improvements", "Responsive implementation and validation"], deliverySteps: ["Review the current website", "Agree on priorities and scope", "Design and implement improvements", "Validate the updated experience"] },
+  { ...legacyServices[0], slug: "business-websites", title: "Business websites & landing pages", shortTitle: "Business websites", benefit: "Show people what you offer.", summary: homeServices[0].description },
+  { ...legacyServices[0], slug: "redesigns", relatedProjectSlugs: [], title: "Redesigns & improvements", shortTitle: "Redesigns", benefit: "Keep what works, fix the rest.", summary: homeServices[1].description, audience: "Businesses looking to improve an existing website.", value: "A clearer, more effective website that builds on what already works.", problems: ["Outdated design and unclear messaging", "Difficult navigation or poor mobile experience", "Slow or hard-to-maintain pages"], deliverables: ["Existing website review", "Design and usability improvements", "Responsive implementation and validation"], deliverySteps: ["Review the current website", "Agree on priorities and scope", "Design and implement improvements", "Validate the updated experience"] },
 ];
 
-export const services: Service[] = [...homeServiceDetails, ...legacyServices.filter(service => ["website-development", "custom-software", "mobile-applications", "api-backend-development"].includes(service.slug))];
+export const services: Service[] = [saasService, ...homeServiceDetails, ...legacyServices.filter(service => ["custom-software", "mobile-applications", "api-backend-development"].includes(service.slug))];
 export const allServices: Service[] = [...services, ...legacyServices.filter(service => !services.some(current => current.slug === service.slug))];
+
+/** Each project's picture stands for the first service it is listed under, and only that one. */
+export const shownBy = (service: Service) => projects.filter((item) => services.find((other) => other.relatedProjectSlugs.includes(item.slug)) === service);
